@@ -13,12 +13,22 @@
             display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
             gap: 8px; padding-bottom: 8px; width: 100%; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent;
         }
+        /* Explicit fallback for frosted glassmorphism in embedded previews/iframes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.82);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden w-full">
+<body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden w-full relative bg-slate-900">
 
-    <!-- Header -->
-    <div class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <!-- Fixed Full-Screen Background Image (updates dynamically per guide) -->
+    <div id="pageBg" class="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-500"></div>
+    <div class="fixed inset-0 z-0 bg-slate-950/40 backdrop-blur-md"></div>
+
+    <!-- Header (Frosted Glass) -->
+    <div class="glass-panel border-b border-white/50 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-3">
                 <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-md">
@@ -29,21 +39,21 @@
                     <span class="text-xs text-slate-500 font-medium">Your Global Visa & Migration Resource</span>
                 </div>
             </a>
-            <a href="index.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center">
+            <a href="index.html" class="bg-white/80 hover:bg-white text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center border border-slate-200/70 shadow-sm">
                 <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Home
             </a>
         </div>
     </div>
 
-    <!-- Main Guide Content Container -->
-    <main class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow">
-        <div id="guideContainer" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
+    <!-- Main Guide Content Container (Frosted Glassmorphism Card) -->
+    <main class="relative z-10 py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow">
+        <div id="guideContainer" class="glass-panel border border-white/60 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
             <!-- Dynamically loaded guide content goes here -->
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-white py-8 text-center text-xs text-slate-400">
+    <footer class="relative z-10 bg-slate-900/85 backdrop-blur-md text-white py-8 text-center text-xs text-slate-300 border-t border-white/10">
         <p>© 2026 Mamae Knows Borders. All rights reserved.</p>
     </footer>
 
@@ -68,27 +78,30 @@
                 return;
             }
 
+            // Set the fixed page background to match this guide's image
+            document.getElementById('pageBg').style.backgroundImage = `url('${g.image}')`;
+
             document.title = `${g.title} — Mamae Knows Borders`;
 
             let categoriesHtml = '';
             if (g.categories && g.categories.length > 0) {
                 categoriesHtml = `
-                    <div class="mb-6 guide-tabs-scroll border-b border-slate-200">
+                    <div class="mb-6 guide-tabs-scroll border-b border-slate-300/60">
                         ${g.categories.map((cat, idx) => `
-                            <button onclick="switchCategory('${cat.name.replace(/'/g, "\\'")}', this)" class="category-btn flex-shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${idx === 0 ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                            <button onclick="switchCategory('${cat.name.replace(/'/g, "\\'")}', this)" class="category-btn flex-shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${idx === 0 ? 'bg-blue-600 text-white shadow-md' : 'bg-white/70 hover:bg-white text-slate-700'}">
                                 ${cat.name}
                             </button>
                         `).join('')}
                     </div>
-                    <div id="categoryContent" class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-slate-800 text-sm sm:text-base leading-relaxed">
+                    <div id="categoryContent" class="glass-panel p-6 rounded-2xl border border-white/60 text-slate-800 text-sm sm:text-base leading-relaxed shadow-inner">
                         ${g.categories[0].content}
                     </div>
                 `;
             } else {
                 categoriesHtml = `
-                    <div class="space-y-3 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="space-y-3 glass-panel p-6 rounded-2xl border border-white/60 shadow-inner">
                         ${g.steps.map((step, idx) => `
-                            <div class="flex items-start space-x-3 pb-3 border-b border-slate-200 last:border-0 last:pb-0">
+                            <div class="flex items-start space-x-3 pb-3 border-b border-slate-200/70 last:border-0 last:pb-0">
                                 <div class="bg-blue-600 text-white font-bold text-xs w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5">${idx + 1}</div>
                                 <div class="flex-grow text-sm sm:text-base leading-relaxed">
                                     <span>${step}</span>
@@ -100,22 +113,22 @@
             }
 
             container.innerHTML = `
-                <a href="index.html" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition">
+                <a href="index.html" class="inline-flex items-center text-sm font-bold text-blue-700 hover:text-blue-900 transition">
                     <i class="fa-solid fa-arrow-left mr-2"></i> Back to Featured Guides
                 </a>
-                <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden shadow-sm">
+                <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
                     <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/30 to-transparent flex flex-col justify-end p-6 text-white">
                         <span class="bg-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase w-max mb-2">${g.badge}</span>
-                        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">${g.title}</h1>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight break-words min-w-0">${g.title}</h1>
                         <span class="text-xs text-slate-300 mt-2">Last Updated: ${g.lastUpdated}</span>
                     </div>
                 </div>
-                <div class="space-y-4 text-slate-700">
+                <div class="space-y-4 text-slate-800">
                     <p class="text-base sm:text-lg font-medium">${g.shortDesc}</p>
                     <h3 class="font-bold text-slate-950 text-lg pt-2">Detailed Guide & Sections</h3>
                     ${categoriesHtml}
-                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mt-6">
+                    <div class="bg-amber-50/85 backdrop-blur-sm border border-amber-200/80 rounded-2xl p-5 mt-6">
                         <h4 class="font-bold text-amber-900 text-sm mb-1 flex items-center">
                             <i class="fa-solid fa-lightbulb text-amber-600 mr-2"></i> Mamae's Real-Talk Tip:
                         </h4>
@@ -130,7 +143,7 @@
                 document.getElementById('categoryContent').innerHTML = cat.content;
                 document.getElementById('tipText').innerHTML = cat.tip || g.tip;
                 document.querySelectorAll('.category-btn').forEach(b => {
-                    b.className = "category-btn flex-shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700";
+                    b.className = "category-btn flex-shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/70 hover:bg-white text-slate-700";
                 });
                 btn.className = "category-btn flex-shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-md";
             };
