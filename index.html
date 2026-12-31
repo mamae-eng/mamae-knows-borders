@@ -42,58 +42,58 @@
             <strong>Disclaimer:</strong> Mamae Knows Borders is an independent informational guide. Not affiliated with any recruitment, travel, or government agency.
         </div>
         
-        <!-- Navigation Bar -->
-        <header class="bg-white border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-auto sm:h-20 py-3 sm:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
-                <div class="flex items-center space-x-3 cursor-pointer flex-shrink-0" onclick="closeCountryPage(); closeQAPage(); returnToMainSections();">
-                    <img src="images/mkb.png" alt="Mamae Knows Borders Logo" class="w-12 h-12 rounded-xl object-contain flex-shrink-0">
-                    <div>
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">Mamae Knows <span class="text-blue-600">Borders</span></span>
-                        <span class="text-xs text-slate-500 font-medium whitespace-nowrap">Coffee in hand. Passport ready. Borders made easier.</span>
-                    </div>
-                </div>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center space-x-4 text-sm font-semibold text-slate-600">
-                    <a href="#categories" class="whitespace-nowrap hover:text-blue-600 transition">Featured Guides</a>
-                    <button onclick="openChecklistsModal()" class="whitespace-nowrap hover:text-blue-600 transition font-semibold">Essential Checklists</button>
-                    <a href="directory.html" class="whitespace-nowrap hover:text-blue-600 transition text-blue-600 font-bold">Country Directory</a>
-                    <button onclick="openAboutModal()" class="whitespace-nowrap hover:text-blue-600 transition font-semibold">About Mamae</button>
-                </nav>
-
-                <!-- Action Buttons -->
-                <div class="hidden sm:flex items-center space-x-2 flex-shrink-0">
-                    <button onclick="openUpdatesModal()" class="whitespace-nowrap inline-flex items-center bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold px-3.5 py-1.5 rounded-lg shadow-xs text-xs transition">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block mr-1.5 animate-pulse"></span> 
-                        Travel Updates/ <span class="ml-1.5 bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded-full font-extrabold">News</span>
-                    </button>
-                    <button onclick="openQAModal()" class="whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3.5 py-1.5 rounded-lg shadow-sm text-xs transition">
-                        Ask a Question
-                    </button>
-                </div>
-
-                <!-- Mobile Hamburger Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden text-slate-700 hover:text-blue-600 text-2xl p-2 focus:outline-none">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+      <!-- Navigation Bar -->
+<header class="bg-[#0f3564] border-b border-sky-900/50 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-auto sm:h-20 py-3 sm:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-3 cursor-pointer flex-shrink-0" onclick="closeCountryPage(); closeQAPage(); returnToMainSections();">
+            <img src="images/mkb.png" alt="Mamae Knows Borders Logo" class="w-12 h-12 rounded-xl object-contain flex-shrink-0 bg-white p-1 shadow-sm">
+            <div>
+                <span class="text-xl font-extrabold tracking-tight text-white block leading-none">Mamae Knows <span class="text-sky-300">Borders</span></span>
+                <span class="text-xs text-sky-100/90 font-medium whitespace-nowrap">Coffee in hand. Passport ready. Borders made easier.</span>
             </div>
+        </div>
 
-            <!-- Mobile Dropdown Menu -->
-            <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 shadow-lg">
-                <a href="#categories" onclick="toggleMobileMenu(); closeCountryPage(); closeQAPage();" class="block text-sm font-semibold text-slate-700 hover:text-blue-600 py-1">Featured Guides</a>
-                <button onclick="toggleMobileMenu(); openChecklistsModal();" class="w-full text-left text-sm font-semibold text-slate-700 hover:text-blue-600 py-1">Essential Checklists</button>
-                <button onclick="toggleMobileMenu(); openDirectoryModal();" class="w-full text-left text-sm font-semibold text-blue-600 py-1 font-bold">Country Directory</button>
-                <button onclick="toggleMobileMenu(); openAboutModal();" class="w-full text-left text-sm font-semibold text-slate-700 hover:text-blue-600 py-1">About Mamae</button>
-                <div class="pt-2 border-t border-slate-100 flex flex-col space-y-2">
-                    <button onclick="toggleMobileMenu(); openUpdatesModal();" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center transition">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block mr-1.5 animate-pulse"></span> Travel Updates / News
-                    </button>
-                    <button onclick="toggleMobileMenu(); openQAModal();" class="w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg text-xs transition">
-                        Ask a Question
-                    </button>
-                </div>
-            </div>
-        </header>
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-4 text-sm font-semibold text-sky-100">
+            <a href="#categories" class="whitespace-nowrap hover:text-white transition">Featured Guides</a>
+            <button onclick="openChecklistsModal()" class="whitespace-nowrap hover:text-white transition font-semibold">Essential Checklists</button>
+            <a href="directory.html" class="whitespace-nowrap hover:text-white transition text-sky-300 font-bold">Country Directory</a>
+            <button onclick="openAboutModal()" class="whitespace-nowrap hover:text-white transition font-semibold">About Mamae</button>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center space-x-2 flex-shrink-0">
+            <button onclick="openUpdatesModal()" class="whitespace-nowrap inline-flex items-center bg-sky-950/70 hover:bg-sky-950 text-sky-100 border border-sky-300/30 font-bold px-3.5 py-1.5 rounded-lg shadow-xs text-xs transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> 
+                Travel Updates/ <span class="ml-1.5 bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-extrabold">News</span>
+            </button>
+            <button onclick="openQAModal()" class="whitespace-nowrap bg-blue-500 hover:bg-blue-400 text-white font-semibold px-3.5 py-1.5 rounded-lg shadow-sm text-xs transition">
+                Ask a Question
+            </button>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-sky-200 text-2xl p-2 focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0c2a50] border-t border-sky-800/60 px-6 py-4 space-y-3 shadow-lg text-sky-100">
+        <a href="#categories" onclick="toggleMobileMenu(); closeCountryPage(); closeQAPage();" class="block text-sm font-semibold hover:text-white py-1">Featured Guides</a>
+        <button onclick="toggleMobileMenu(); openChecklistsModal();" class="w-full text-left text-sm font-semibold hover:text-white py-1">Essential Checklists</button>
+        <button onclick="toggleMobileMenu(); openDirectoryModal();" class="w-full text-left text-sm font-semibold text-sky-300 py-1 font-bold">Country Directory</button>
+        <button onclick="toggleMobileMenu(); openAboutModal();" class="w-full text-left text-sm font-semibold hover:text-white py-1">About Mamae</button>
+        <div class="pt-2 border-t border-sky-800/60 flex flex-col space-y-2">
+            <button onclick="toggleMobileMenu(); openUpdatesModal();" class="w-full bg-sky-950/70 hover:bg-sky-950 text-sky-100 border border-sky-300/30 font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> Travel Updates / News
+            </button>
+            <button onclick="toggleMobileMenu(); openQAModal();" class="w-full text-center bg-blue-500 hover:bg-blue-400 text-white font-semibold py-2 rounded-lg text-xs transition">
+                Ask a Question
+            </button>
+        </div>
+    </div>
+</header>
     </div>
 
     <!-- Spacer to offset fixed top container height -->
