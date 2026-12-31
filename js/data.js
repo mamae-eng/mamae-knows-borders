@@ -4,7 +4,7 @@ const guides = [
         badge: "Travel & Identity",
         lastUpdated: "October 27, 2026",
         title: "Philippine Passport Application Guide",
-        image: "pasaporte.jpeg",
+        image: "images/phembassy.jpg",
         shortDesc: "Complete step-by-step instructions for first-time adult applications, renewals, supporting documents, and appointment rules.",
         quickBadges: [
             "Validity: 10 Years (Adults 18+) | 5 Years (Minors)",
@@ -155,7 +155,7 @@ const guides = [
         badge: "Japan Travel",
         lastUpdated: "October 2026",
         title: "Japan Tourist Visa Guide for Filipinos",
-        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80",
+        image: "mages/japansnow.jpg",
         shortDesc: "Complete walkthrough for Japanese Temporary Visitor visas, core documents, financial proof, JVAC submission, and approval tips.",
         quickBadges: [
             "🇯🇵 Visa Type: Temporary Visitor (Tourism)",
@@ -227,7 +227,7 @@ const guides = [
         badge: "Visa-Free Travel",
         lastUpdated: "October 2026",
         title: "ASEAN Visa-Free Checklist for Filipinos",
-        image: "https://images.unsplash.com/photo-1508248467877-aec1b08de376?auto=format&fit=crop&w=800&q=80",
+        image: "singaporegarden.jpg",
         shortDesc: "Easy checklist for traveling visa-free to Singapore, Thailand, Malaysia, Vietnam, and Hong Kong.",
         steps: [
             "<strong>1. Passport Expiry Check:</strong> Ensure your passport is valid for at least 6 months before your departure date.",
@@ -300,7 +300,7 @@ const guides = [
         badge: "Taiwan Travel",
         lastUpdated: "October 2026",
         title: "Taiwan Visa-Free Entry Guide",
-        image: "https://images.unsplash.com/photo-1508873696983-2df5c920ac9c?auto=format&fit=crop&w=800&q=80",
+        image: "101.jpg",
         shortDesc: "Simple steps for Philippine passport holders visiting Taiwan visa-free for up to 14 days.",
         quickBadges: [
             "Stay Limit: Up to 14 Days",
@@ -360,7 +360,7 @@ const guides = [
         badge: "Latin America Travel",
         lastUpdated: "October 2026",
         title: "South America Travel Guide for Filipino Travelers",
-        image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80",
+        image: "images/pasaporte2.jpg",
         shortDesc: "Comprehensive guide for PH passport holders visiting visa-free nations, consular visa requirements, and US/Schengen transit rules.",
         quickBadges: [
             "🇧🇷 Brazil, 🇨🇴 Colombia, 🇵🇪 Peru, 🇧🇴 Bolivia: Visa-Free (Up to 90–183 Days)",
@@ -501,7 +501,7 @@ const guides = [
         badge: "U.S. Pathways",
         lastUpdated: "October 2026",
         title: "Pathway to the American Dream (US Immigration)",
-        image: "IMG_6797.jpeg",
+        image: "images/passport1.jpg",
         shortDesc: "Exploring legitimate legal pathways to U.S. permanent residency: family sponsorship, Form I-130 Complete Guide, Removal of Conditions, and Naturalization.",
         quickBadges: [
             "🇺🇸 Goal: U.S. Permanent Residency (Green Card)",
