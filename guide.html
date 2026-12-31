@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guide — Mamae Knows Borders</title>
+    <link rel="icon" type="image/png" href="images/mkb.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -12,7 +13,7 @@
 
         /* Frosted glass container matching your mockups */
         .frosted-guide-card {
-    background: rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.32);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.65);
@@ -21,38 +22,34 @@
 
         /* Inner readable panel for long text/checklists */
         .frosted-inner-panel {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.65);
             -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
         }
 
         /* Connected dark-navy segmented tab bar */
-        .segmented-tabs {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            background: #0f3564;
-            border-radius: 9999px;
-            padding: 3px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            scrollbar-width: none;
-        }
-        .segmented-tabs::-webkit-scrollbar { display: none; }
+       .segmented-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    background: #0f3564;
+    border-radius: 1rem;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
         .seg-btn {
             flex: 1 0 auto;
             white-space: nowrap;
-            padding: 0.65rem 1.15rem;
+            padding: 0.55rem 0.9rem;
             font-size: 0.8rem;
             font-weight: 700;
             color: rgba(255, 255, 255, 0.88);
-            border-radius: 9999px;
+            border-radius: 0.75rem;
             transition: all 0.2s ease;
-            border-right: 1px solid rgba(255, 255, 255, 0.28);
         }
-        .seg-btn:last-child { border-right: none; }
         .seg-btn.active {
-            background: rgba(255, 255, 255, 0.22);
+            background: #2563eb;
             color: #ffffff;
             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
         }
@@ -68,9 +65,7 @@
     <header class="bg-[#1b77a8] text-white sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-3 flex-shrink-0">
-    <div class="bg-white rounded-xl p-1 shadow-sm flex-shrink-0">
-        <img src="images/mkb.png" alt="Mamae Knows Borders" class="h-10 w-10 object-contain block">
-    </div>
+        <img src="images/mkb.png" alt="Mamae Knows Borders" class="h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] flex-shrink-0">
     <div class="hidden sm:block">
         <span class="text-base font-extrabold tracking-tight block leading-none text-white">Mamae Knows Borders</span>
         <span class="text-[11px] text-sky-100 font-medium whitespace-nowrap">Your Journey Across Borders Starts Here</span>
@@ -97,6 +92,30 @@
                 <div id="guideContainer" class="frosted-guide-card rounded-3xl p-5 sm:p-8 shadow-xl space-y-6">
                     <!-- Dynamic content loads here -->
                 </div>
+                <!-- Compact Coffee Support Card -->
+                <div class="mt-6 bg-amber-50/95 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm backdrop-blur-sm">
+                    <div class="flex items-center gap-3 text-center sm:text-left">
+                        <img src="images/kape.png" alt="Mamae Knows Borders Coffee Logo" class="w-12 h-12 object-contain flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Did this guide save you stress or agency fees?</p>
+                            <p class="text-xs text-slate-600">Mamae Knows Borders is 100% free and independent. If this helped, consider treating me to a warm cup of coffee!</p>
+                        </div>
+                    </div>
+                    <a href="index.html#coffee" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition whitespace-nowrap flex items-center gap-2">
+                        <img src="images/kape.png" alt="" class="w-4 h-4 object-contain">
+                        Buy Mamae a Coffee
+                    </a>
+                </div>
+
+                <!-- Bottom Navigation Bar -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <a href="directory.html" class="bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                        ← Back to Guides Directory
+                    </a>
+                    <a id="nextGuideBtn" href="directory.html" class="bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                        Next Guide →
+                    </a>
+                </div>
             </div>
         </div>
     </main>
@@ -112,7 +131,8 @@
             const params = new URLSearchParams(window.location.search);
             const guideId = params.get('id');
             const container = document.getElementById('guideContainer');
-            const g = guides.find(item => item.id === guideId);
+            const currentIndex = guides.findIndex(item => item.id === guideId);
+            const g = currentIndex !== -1 ? guides[currentIndex] : null;
 
             if (!g) {
                 container.innerHTML = `
@@ -128,6 +148,14 @@
             // Apply this guide's photo as the full-bleed background
             document.getElementById('pageBg').style.backgroundImage = `url('${g.image}')`;
             document.title = `${g.title} — Mamae Knows Borders`;
+
+            // Point "Next Guide →" to the next guide in js/data.js (loops back to the first)
+            const nextGuide = guides[(currentIndex + 1) % guides.length];
+            const nextBtn = document.getElementById('nextGuideBtn');
+            if (nextBtn && nextGuide) {
+                nextBtn.href = `guide.html?id=${nextGuide.id}`;
+                nextBtn.textContent = `Next Guide: ${nextGuide.title} →`;
+            }
 
             let categoriesHtml = '';
             if (g.categories && g.categories.length > 0) {
@@ -169,7 +197,7 @@
 
                 ${categoriesHtml}
 
-                <div class="bg-amber-50/90 backdrop-blur-sm border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+                <div class="bg-amber-50/90 backdrop-blur-sm border border-amber-200/80 border-l-4 border-l-amber-500 rounded-2xl p-5 shadow-sm">
                     <h4 class="font-bold text-amber-900 text-sm mb-1 flex items-center">
                         <i class="fa-solid fa-lightbulb text-amber-600 mr-2"></i> Mamae's Real-Talk Tip:
                     </h4>
