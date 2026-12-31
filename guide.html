@@ -12,11 +12,12 @@
 
         /* Frosted glass container matching your mockups */
         .frosted-guide-card {
-            background: rgba(255, 255, 255, 0.52);
-            -webkit-backdrop-filter: blur(18px);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.65);
-        }
+    background: rgba(255, 255, 255, 0.38);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1.5rem;
+}
 
         /* Inner readable panel for long text/checklists */
         .frosted-inner-panel {
@@ -89,7 +90,7 @@
         <div class="relative rounded-3xl overflow-hidden shadow-2xl min-h-[75vh] bg-slate-800">
             <!-- Dynamic background image for the current guide -->
             <div id="pageBg" class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"></div>
-            <div class="absolute inset-0 bg-slate-900/15 backdrop-blur-[4px]"></div>
+            <div class="absolute inset-0 bg-slate-900/10 backdrop-blur-[2px]"></div>
 
             <!-- Frosted Glass Card sitting inside the frame -->
             <div class="relative z-10 p-4 sm:p-8">
