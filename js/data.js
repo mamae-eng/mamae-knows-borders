@@ -61,6 +61,14 @@ const guides = [
                         <li><strong>Strict Payment Window:</strong> Pay within the reference deadline using authorized payment channels. Appointments are strictly non-refundable, non-transferable, and non-reusable if you miss your schedule.</li>
                         <li><strong>Courtesy Lane (No Online Slot Needed in PH):</strong> Available for seniors (60+), PWDs, pregnant women, solo parents, OFWs, and children 7 years old and below (with immediate parents).</li>
                     </ol>
+                    <div class='bg-blue-50/80 border border-blue-200 rounded-2xl p-4 mt-4'>
+                        <h5 class='font-bold text-blue-950 text-sm mb-2 flex items-center'><i class='fa-solid fa-file-pdf text-blue-600 mr-2'></i> How to Handle Your Appointment Packet & Form</h5>
+                        <ul class='list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700'>
+                            <li>When you book online, DFA emails your Confirmed Appointment Packet PDF (includes checklist, barcoded application form, and 2 e-Receipt copies).</li>
+                            <li><strong>Important:</strong> DO NOT sign or thumbmark the form at home! You must sign it in front of the DFA processing officer during your appointment.</li>
+                            <li><strong>Paper requirement:</strong> Must be printed single-sided on clean A4 bond paper with clear, unsmudged barcodes.</li>
+                        </ul>
+                    </div>
                 `
             },
             {
@@ -107,6 +115,12 @@ const guides = [
                         <li>Valid School ID (for school-age children) or Certificate of Enrollment with photo</li>
                         <li>Original valid passport (if renewal) + data page photocopy</li>
                     </ul>
+                    <h5 class='font-bold text-slate-800 mt-3 mb-1'>Accompaniment Rules:</h5>
+                    <ul class='list-disc pl-5 space-y-1 text-slate-700 mb-4'>
+                        <li><strong>Married Parents:</strong> Either parent may accompany the child, presenting their valid primary ID + copy of the marriage certificate.</li>
+                        <li><strong>Unmarried Parents:</strong> Philippine law grants sole parental authority to the mother. The mother must accompany the child. If someone else accompanies the child, they must present a notarized Special Power of Attorney (SPA) executed by the mother.</li>
+                        <li><strong>Authorized Representative:</strong> Requires a notarized SPA, valid government ID of the companion, and copy of parent’s valid ID.</li>
+                    </ul>
                 `
             },
             {
@@ -118,24 +132,35 @@ const guides = [
                         <li><strong>Lost Valid ePassport:</strong> Submit a Notarized Affidavit of Loss, Police Report, and clear copies of the lost passport (if available). There is a 15-day clearing/verification period and an additional clearing fee of ₱350.</li>
                         <li><strong>Lost Expired Passport:</strong> Requires a Notarized Affidavit of Loss; treated as a first-time application requiring a PSA birth certificate.</li>
                         <li><strong>Mutilated or Damaged Passport:</strong> Present the damaged passport booklet and submit a notarized Affidavit of Explanation. Do not attempt DIY repairs (no tape, glue, or re-stapling).</li>
+                        <li><strong>Late Registered Birth Certificate:</strong> If registered late, DFA may ask for 2 supporting documents (e.g., Form 137 / school records, baptismal certificate, or voter's registration record) to confirm identity.</li>
+                        <li><strong>Discrepancies in Name/Birthplace:</strong> Must be resolved through a formal annotated PSA certificate (e.g., clerical error correction under RA 9048/RA 10172) before applying.</li>
                     </ul>
                 `
             },
             {
                 name: "7. Abroad & New York",
-                tip: "Kung sa <a href='https://newyorkpcg.org/pcgny/' target='_blank' rel='noopener noreferrer' class='text-amber-900 underline font-bold'>PCG New York</a> ka mag-aapply, dumaan muna sa US Post Office bago pumunta sa Fifth Avenue! Bilhin ang USPS Priority Mail Flat Rate envelope na may tracking number at postage stamp.",
+                tip: "Kung sa <a href='https://newyorkpcg.org/pcgny/' target='_blank' rel='noopener noreferrer' class='text-amber-900 underline font-bold'>PCG New York</a> ka mag-aapply, dumaan muna sa US Post Office bago pumunta sa Fifth Avenue! Bilhin ang USPS Priority Mail Flat Rate envelope na may tracking number at postage stamp. Hindi nagbebenta ng stamp o sobre sa loob ng konsulado.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Overseas Processing & PCG New York Procedures</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li><strong>Consulate Location:</strong> Philippine Consulate General in New York at <strong>556 Fifth Avenue, New York, NY 10036</strong>.</li>
-                        <li><strong>Appointment Booking:</strong> Book via the official <a href='https://newyorkpcg.org/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>PCG New York Online Appointment Portal</a>.</li>
-                        <li><strong>Passport Mailing Return Requirements:</strong> Applicants must bring their own self-addressed, stamped USPS Priority Mail or Priority Mail Express Flat Rate envelope with tracking number.</li>
+                        <li><strong>Appointment Booking:</strong> Book via the official <a href='https://newyorkpcg.org/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>PCG New York Online Appointment Portal</a>. Arrive 5 to 15 minutes before your scheduled slot.</li>
+                        <li><strong>Proof of Philippine Citizenship (Mandatory for Overseas):</strong>
+                            <ul class='list-disc pl-5 mt-1 space-y-1'>
+                                <li>Valid Philippine passport</li>
+                                <li>Green Card / Permanent Resident Card</li>
+                                <li>Valid US Visa or work permit</li>
+                                <li>For Dual Citizens (RA 9225): Original and photocopies of Identification Certificate, Order of Approval, and Oath of Allegiance.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Passport Mailing Return Requirements:</strong> Applicants must bring their own self-addressed, stamped USPS Priority Mail or Priority Mail Express Flat Rate envelope with tracking number. (Track status later via the PCG New York Passport Tracker).</li>
+                        <li><strong>Timeline:</strong> Consular passport applications take 4 to 6 weeks (or 6 to 8 weeks in some posts) because booklets are printed at the central DFA facility in the Philippines and dispatched via diplomatic pouch.</li>
                     </ul>
                 `
             },
             {
                 name: "8. Fees & Timeline",
-                tip: "Tandaan ang 6-Month Passport Validity Rule ng mga airline at immigration!",
+                tip: "Tandaan ang 6-Month Passport Validity Rule ng mga airline at immigration! Karamihan sa mga bansa ay hindi magpapasakay kung less than 6 months na lang ang natitira sa passport mo. Mag-renew na agad kapag 8 hanggang 10 months na lang ang validity.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Costs, Planning Timeline & Validity</h4>
                     <div class='w-full overflow-x-auto mb-4 rounded-xl border border-slate-300'>
@@ -143,9 +168,16 @@ const guides = [
                             <tr class='bg-slate-100'><th class='border-b border-r border-slate-300 p-2.5 text-left'>Application Location / Type</th><th class='border-b border-r border-slate-300 p-2.5 text-left'>Official Fee</th><th class='border-b border-slate-300 p-2.5 text-left'>Processing Estimate</th></tr>
                             <tr><td class='border-b border-r border-slate-300 p-2.5'>Philippines — Regular</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>₱950</td><td class='border-b border-slate-300 p-2.5'>10–12 working days</td></tr>
                             <tr><td class='border-b border-r border-slate-300 p-2.5'>Philippines — Expedited</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>₱1,200</td><td class='border-b border-slate-300 p-2.5'>5–7 working days</td></tr>
+                            <tr><td class='border-b border-r border-slate-300 p-2.5'>Lost Valid Passport Penalty Fee</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>+₱350</td><td class='border-b border-slate-300 p-2.5'>+15 days verification</td></tr>
                             <tr><td class='border-b border-r border-slate-300 p-2.5'>PCG New York / US Consulates</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>$60 USD</td><td class='border-b border-slate-300 p-2.5'>4–6 weeks</td></tr>
+                            <tr><td class='border-r border-slate-300 p-2.5'>Lost Valid Passport Fee (Overseas)</td><td class='border-r border-slate-300 p-2.5 font-semibold'>~$150 USD</td><td class='p-2.5'>Case-by-case clearance</td></tr>
                         </table>
                     </div>
+                    <h5 class='font-bold text-slate-800 mt-4 mb-1'>Passport Validity Period:</h5>
+                    <ul class='list-disc pl-5 space-y-1 text-slate-700 mb-4'>
+                        <li><strong>10 Years:</strong> For all Filipino citizens aged 18 and older at the time of issuance.</li>
+                        <li><strong>5 Years:</strong> For all applicants under 18 years of age.</li>
+                    </ul>
                 `
             }
         ]
@@ -155,7 +187,7 @@ const guides = [
         badge: "Japan Travel",
         lastUpdated: "October 2026",
         title: "Japan Tourist Visa Guide for Filipinos",
-        image: "mages/japansnow.jpg",
+        image: "images/japansnow.jpg",
         shortDesc: "Complete walkthrough for Japanese Temporary Visitor visas, core documents, financial proof, JVAC submission, and approval tips.",
         quickBadges: [
             "🇯🇵 Visa Type: Temporary Visitor (Tourism)",
@@ -227,7 +259,7 @@ const guides = [
         badge: "Visa-Free Travel",
         lastUpdated: "October 2026",
         title: "ASEAN Visa-Free Checklist for Filipinos",
-        image: "singaporegarden.jpg",
+        image: "images/singaporegarden.jpg",
         shortDesc: "Easy checklist for traveling visa-free to Singapore, Thailand, Malaysia, Vietnam, and Hong Kong.",
         steps: [
             "<strong>1. Passport Expiry Check:</strong> Ensure your passport is valid for at least 6 months before your departure date.",
@@ -300,7 +332,7 @@ const guides = [
         badge: "Taiwan Travel",
         lastUpdated: "October 2026",
         title: "Taiwan Visa-Free Entry Guide",
-        image: "101.jpg",
+        image: "images/101.jpg",
         shortDesc: "Simple steps for Philippine passport holders visiting Taiwan visa-free for up to 14 days.",
         quickBadges: [
             "Stay Limit: Up to 14 Days",
@@ -431,7 +463,7 @@ const guides = [
         badge: "U.S. Tourist Visa",
         lastUpdated: "October 2026",
         title: "U.S. B1/B2 Tourist Visa Walkthrough",
-        image: "IMG_4170.jpeg",
+        image: "images/IMG_4170.jpeg",
         shortDesc: "A friendly breakdown of filling out the DS-160, paying fees, and preparing for your interview in Manila.",
         quickBadges: [
             "🇺🇸 Visa Type: B1/B2 Tourist & Business",
@@ -540,15 +572,55 @@ const guides = [
                                 Navigate the family-based immigration journey with confidence. Check off your required documents below in real-time, and review the official step-by-step instructions.
                             </p>
                         </div>
-                        <h4 class='text-lg font-bold text-slate-900 mb-2'>Filing Form I-130 (Petition for Alien Relative)</h4>
-                        <p class='text-slate-700 mb-3'>The foundational first step for U.S. citizens or lawful permanent residents looking to bring family members to the United States.</p>
-                        <h5 class='font-bold text-slate-800 mt-4 mb-2'>Key Steps & Tracking Tools:</h5>
-                        <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                            <li>Verify petitioner status (U.S. citizen or Green Card holder).</li>
-                            <li>Gather proof of relationship (birth certificates, marriage certificates).</li>
-                            <li>Submit Form I-130 along with the required filing fees to <a href='https://www.uscis.gov' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS</a>.</li>
-                            <li><strong>Sign Up & Check Status:</strong> Create your account on the <a href='https://my.uscis.gov/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Online Account Portal</a> to file forms electronically, upload evidence, and monitor updates. You can also track standalone progress using the <a href='https://egov.uscis.gov/casestatus/landing.do' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Case Status Online Tool</a>.</li>
-                        </ul>
+
+                        <!-- Interactive Checklist Box -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex justify-between items-center mb-4 pb-4 border-b border-slate-100">
+                                <h4 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-clipboard-list text-indigo-600 mr-2"></i> Interactive Document Checklist</h4>
+                                <span class="bg-indigo-50 text-indigo-900 px-3 py-1 rounded-lg font-bold text-xs border border-indigo-100">
+                                    Completed: <span id="guideProgressText">0</span> / 12 items
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 gap-3" id="embeddedChecklistGrid"></div>
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+                                <button onclick="resetEmbeddedChecklist()" class="text-slate-500 hover:text-slate-800 text-xs font-medium flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-rotate-right"></i> Reset Checklist
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Steps Breakdown -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                            <h4 class="font-bold text-slate-900 text-lg mb-4"><i class="fa-solid fa-list-check text-indigo-600 mr-2"></i> Step-by-Step Filing Walkthrough</h4>
+                            
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <h5 class="font-bold text-indigo-900 text-sm">Step 1: Determine Eligibility & Gather Documents</h5>
+                                <p class="text-xs text-slate-700 leading-relaxed">Before filling out any paperwork, verify your qualifying family relationship and assemble supporting records: U.S. birth certificate/passport or Green Card (front & back), official civil marriage certificate, divorce/annulment decrees for prior marriages, beneficiary birth certificate, passport-style photos, and joint lease/bank statements or utility bills for bona fide marriage evidence.</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <h5 class="font-bold text-indigo-900 text-sm">Step 2: Download and Fill Out Official Forms</h5>
+                                <p class="text-xs text-slate-700 leading-relaxed">Accuracy is critical. Double-check that all names, dates of birth, and employment entries match identically across forms and supporting documents. Do not leave signature fields blank.</p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <a href="https://www.uscis.gov/i-130" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 shadow-xs">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Official Form I-130
+                                    </a>
+                                    <a href="https://www.uscis.gov/sites/default/files/document/forms/i-130instr.pdf" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 shadow-xs">
+                                        <i class="fa-solid fa-file-pdf"></i> Instructions for Form I-130 (PDF)
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <h5 class="font-bold text-indigo-900 text-sm">Step 3: Submit the Petition & Pay Fees</h5>
+                                <p class="text-xs text-slate-700 leading-relaxed">File online through your secure USCIS account ($625) for fastest receipt, or mail your complete physical packet to the correct Lockbox facility ($675 fee). Include Form G-1145 to receive text and email notifications when your case is accepted.</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <h5 class="font-bold text-indigo-900 text-sm">Step 4: USCIS Review, Adjudication & Next Steps</h5>
+                                <p class="text-xs text-slate-700 leading-relaxed">Track your case status using your 13-character tracking number (IOE...) from Form I-797C. Create your account on the <a href="https://my.uscis.gov/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-semibold">USCIS Online Account Portal</a> or check status via the <a href="https://egov.uscis.gov/casestatus/landing.do" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-semibold">USCIS Case Status Online Tool</a>. Promptly respond if USCIS issues a Request for Evidence (RFE). Upon approval, proceed to consular processing via the NVC or adjustment of status.</p>
+                            </div>
+                        </div>
                     </div>
                 `
             },
