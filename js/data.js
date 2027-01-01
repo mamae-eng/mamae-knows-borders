@@ -1,5 +1,5 @@
 const guides = [
-        {
+    {
         id: "ph-passport",
         badge: "Travel & Identity",
         lastUpdated: "January 1, 2027",
@@ -191,141 +191,7 @@ const guides = [
             }
         ]
     },
-
-            {
-                name: "2. Booking & Appointment",
-                tip: "Gamitin ang personal email na ikaw mismo ang may hawak ng password! Huwag gamitin ang email ng kapitbahay o internet shop dahil doon ipadadala ang PDF confirmation at barcode na kailangan mong iprint.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Official Appointment Workflow & Rules</h4>
-                    <ol class='list-decimal pl-5 space-y-3 text-slate-700 mb-4'>
-                        <li><strong>Official Portal Only:</strong> Book exclusively through the <a href='https://www.passport.gov.ph/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>DFA Passport Appointment System</a>.</li>
-                        <li><strong>Prepare Details in Advance:</strong> Have your PSA documents, contact details, valid email address, and old passport number (if renewal) ready before opening the booking portal.</li>
-                        <li><strong>Review Letter-by-Letter:</strong> Verify names, birth date, birthplace, and parents' details before submitting. You cannot edit these online once booked.</li>
-                        <li><strong>Strict Payment Window:</strong> Pay within the reference deadline using authorized payment channels. Appointments are strictly non-refundable, non-transferable, and non-reusable if you miss your schedule.</li>
-                        <li><strong>Courtesy Lane (No Online Slot Needed in PH):</strong> Available for seniors (60+), PWDs, pregnant women, solo parents, OFWs, and children 7 years old and below (with immediate parents).</li>
-                    </ol>
-                    <div class='bg-blue-50/80 border border-blue-200 rounded-2xl p-4 mt-4'>
-                        <h5 class='font-bold text-blue-950 text-sm mb-2 flex items-center'><i class='fa-solid fa-file-pdf text-blue-600 mr-2'></i> How to Handle Your Appointment Packet & Form</h5>
-                        <ul class='list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700'>
-                            <li>When you book online, DFA emails your Confirmed Appointment Packet PDF (includes checklist, barcoded application form, and 2 e-Receipt copies).</li>
-                            <li><strong>Important:</strong> DO NOT sign or thumbmark the form at home! You must sign it in front of the DFA processing officer during your appointment.</li>
-                            <li><strong>Paper requirement:</strong> Must be printed single-sided on clean A4 bond paper with clear, unsmudged barcodes.</li>
-                        </ul>
-                    </div>
-                `
-            },
-            {
-                name: "3. Processing & Claiming",
-                tip: "Wag munang bumili ng plane ticket habang wala pa sa kamay mo ang physical passport booklet! Maski expedited pa yan, pwedeng magka-delay sa printing o courier delivery.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Processing Day, Biometrics & Passport Release</h4>
-                    <ul class='list-disc pl-5 space-y-3 text-slate-700 mb-4'>
-                        <li><strong>Folder Setup:</strong> Organize documents before arriving: printed appointment packet & payment receipt on top, followed by original documents, and photocopies neatly grouped.</li>
-                        <li><strong>Arrival & Dress Code:</strong> Arrive 15–30 minutes ahead of your slot. Collared or smart-casual shirt is recommended. Eyeglasses, earrings, necklaces, and colored contact lenses must be removed during biometric capture.</li>
-                        <li><strong>Encoder Review (Critical):</strong> Before stepping away from the photo booth, the encoder will ask you to review your data on screen. Check every single letter of your name, birthplace, and birth date. Once printed, corrections require a brand new application and fee!</li>
-                        <li><strong>Claiming & Tracking:</strong> Keep your Claim Stub and Official Receipt safe. For courier deliveries, ensure an authorized adult is at home with your valid ID and authorization letter.</li>
-                    </ul>
-                `
-            },
-            {
-                name: "4. Renewals & Name Changes",
-                tip: "Expired na ba ang passport mo nang ilang taon? No problem! Walang penalty ang late renewal. Kahit 5 taon nang expired ang ePassport mo, standard renewal process pa rin basta walang physical damage at may chip icon.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>ePassport Renewals & Surname Guidelines</h4>
-                    <ul class='list-disc pl-5 space-y-3 text-slate-700 mb-4'>
-                        <li><strong>Standard ePassport Renewal:</strong> If your current passport has the electronic chip icon on the cover, you only need:
-                            <ul class='list-disc pl-5 mt-1 space-y-1'>
-                                <li>Printed appointment confirmation packet</li>
-                                <li>Original current ePassport</li>
-                                <li>Clear photocopy of the passport data (biographical) page</li>
-                            </ul>
-                        </li>
-                        <li><strong>Older Passports (Brown, Green, or Non-Chip Machine-Readable):</strong> Treated as First-Time Applications; you must bring your PSA Birth Certificate and primary ID alongside the old booklet.</li>
-                        <li><strong>Adopting Husband’s Surname:</strong> A married woman is not legally required to take her husband’s surname. If you choose to adopt it, present your original PSA Marriage Certificate or Report of Marriage.</li>
-                        <li><strong>Reverting to Maiden Name:</strong> Permitted under RA 11983 due to death of spouse (submit PSA Death Certificate), annulment/divorce (submit annotated PSA Marriage Certificate), or through a one-time notarized affidavit requesting reversion.</li>
-                    </ul>
-                `
-            },
-            {
-                name: "5. Minors (Below 18)",
-                tip: "Iba ang passport application sa DSWD Travel Clearance! Ang passport ay identity document lang. Kung bibiyahe ang bata abroad nang walang kasamang magulang (halimbawa, kasama si lola o tita), kailangan kumuha ng hiwalay na <a href='https://www.dswd.gov.ph/' target='_blank' rel='noopener noreferrer' class='text-amber-900 underline font-bold'>DSWD Minors Traveling Abroad Clearance</a> bago ang flight.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Minor Applications & Legal Accompaniment</h4>
-                    <p class='text-slate-700 mb-2'><strong>Key Rule:</strong> All minors (including newborn babies) require personal appearance and a confirmed appointment. Passports for minors are valid for 5 years only.</p>
-                    <h5 class='font-bold text-slate-800 mt-3 mb-1'>Required Core Documents:</h5>
-                    <ul class='list-disc pl-5 space-y-1 text-slate-700 mb-3'>
-                        <li>PSA Certificate of Live Birth or Report of Birth</li>
-                        <li>Valid School ID (for school-age children) or Certificate of Enrollment with photo</li>
-                        <li>Original valid passport (if renewal) + data page photocopy</li>
-                    </ul>
-                    <h5 class='font-bold text-slate-800 mt-3 mb-1'>Accompaniment Rules:</h5>
-                    <ul class='list-disc pl-5 space-y-1 text-slate-700 mb-4'>
-                        <li><strong>Married Parents:</strong> Either parent may accompany the child, presenting their valid primary ID + copy of the marriage certificate.</li>
-                        <li><strong>Unmarried Parents:</strong> Philippine law grants sole parental authority to the mother. The mother must accompany the child. If someone else accompanies the child, they must present a notarized Special Power of Attorney (SPA) executed by the mother.</li>
-                        <li><strong>Authorized Representative:</strong> Requires a notarized SPA, valid government ID of the companion, and copy of parent’s valid ID.</li>
-                    </ul>
-                `
-            },
-            {
-                name: "6. Special Cases & Problems",
-                tip: "Nabasâ o napunit ba ang passport mo? Huwag mong subukang idikit ng tape o plantsahin! Considered mutilated passport na yan at posibleng harangin ka ng airline sa airport. I-declare agad as damaged at kumuha ng replacement bago mag-book ng trip.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Lost, Damaged, or Inconsistent Records</h4>
-                    <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Lost Valid ePassport:</strong> Submit a Notarized Affidavit of Loss, Police Report, and clear copies of the lost passport (if available). There is a 15-day clearing/verification period and an additional clearing fee of ₱350.</li>
-                        <li><strong>Lost Expired Passport:</strong> Requires a Notarized Affidavit of Loss; treated as a first-time application requiring a PSA birth certificate.</li>
-                        <li><strong>Mutilated or Damaged Passport:</strong> Present the damaged passport booklet and submit a notarized Affidavit of Explanation. Do not attempt DIY repairs (no tape, glue, or re-stapling).</li>
-                        <li><strong>Late Registered Birth Certificate:</strong> If registered late, DFA may ask for 2 supporting documents (e.g., Form 137 / school records, baptismal certificate, or voter's registration record) to confirm identity.</li>
-                        <li><strong>Discrepancies in Name/Birthplace:</strong> Must be resolved through a formal annotated PSA certificate (e.g., clerical error correction under RA 9048/RA 10172) before applying.</li>
-                    </ul>
-                `
-            },
-            {
-                name: "7. Abroad & New York",
-                tip: "Kung sa <a href='https://newyorkpcg.org/pcgny/' target='_blank' rel='noopener noreferrer' class='text-amber-900 underline font-bold'>PCG New York</a> ka mag-aapply, dumaan muna sa US Post Office bago pumunta sa Fifth Avenue! Bilhin ang USPS Priority Mail Flat Rate envelope na may tracking number at postage stamp. Hindi nagbebenta ng stamp o sobre sa loob ng konsulado.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Overseas Processing & PCG New York Procedures</h4>
-                    <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Consulate Location:</strong> Philippine Consulate General in New York at <strong>556 Fifth Avenue, New York, NY 10036</strong>.</li>
-                        <li><strong>Appointment Booking:</strong> Book via the official <a href='https://newyorkpcg.org/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>PCG New York Online Appointment Portal</a>. Arrive 5 to 15 minutes before your scheduled slot.</li>
-                        <li><strong>Proof of Philippine Citizenship (Mandatory for Overseas):</strong>
-                            <ul class='list-disc pl-5 mt-1 space-y-1'>
-                                <li>Valid Philippine passport</li>
-                                <li>Green Card / Permanent Resident Card</li>
-                                <li>Valid US Visa or work permit</li>
-                                <li>For Dual Citizens (RA 9225): Original and photocopies of Identification Certificate, Order of Approval, and Oath of Allegiance.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Passport Mailing Return Requirements:</strong> Applicants must bring their own self-addressed, stamped USPS Priority Mail or Priority Mail Express Flat Rate envelope with tracking number. (Track status later via the PCG New York Passport Tracker).</li>
-                        <li><strong>Timeline:</strong> Consular passport applications take 4 to 6 weeks (or 6 to 8 weeks in some posts) because booklets are printed at the central DFA facility in the Philippines and dispatched via diplomatic pouch.</li>
-                    </ul>
-                `
-            },
-            {
-                name: "8. Fees & Timeline",
-                tip: "Tandaan ang 6-Month Passport Validity Rule ng mga airline at immigration! Karamihan sa mga bansa ay hindi magpapasakay kung less than 6 months na lang ang natitira sa passport mo. Mag-renew na agad kapag 8 hanggang 10 months na lang ang validity.",
-                content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>Costs, Planning Timeline & Validity</h4>
-                    <div class='w-full overflow-x-auto mb-4 rounded-xl border border-slate-300'>
-                        <table class='w-full min-w-[460px] border-collapse text-xs sm:text-sm'>
-                            <tr class='bg-slate-100'><th class='border-b border-r border-slate-300 p-2.5 text-left'>Application Location / Type</th><th class='border-b border-r border-slate-300 p-2.5 text-left'>Official Fee</th><th class='border-b border-slate-300 p-2.5 text-left'>Processing Estimate</th></tr>
-                            <tr><td class='border-b border-r border-slate-300 p-2.5'>Philippines — Regular</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>₱950</td><td class='border-b border-slate-300 p-2.5'>10–12 working days</td></tr>
-                            <tr><td class='border-b border-r border-slate-300 p-2.5'>Philippines — Expedited</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>₱1,200</td><td class='border-b border-slate-300 p-2.5'>5–7 working days</td></tr>
-                            <tr><td class='border-b border-r border-slate-300 p-2.5'>Lost Valid Passport Penalty Fee</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>+₱350</td><td class='border-b border-slate-300 p-2.5'>+15 days verification</td></tr>
-                            <tr><td class='border-b border-r border-slate-300 p-2.5'>PCG New York / US Consulates</td><td class='border-b border-r border-slate-300 p-2.5 font-semibold'>$60 USD</td><td class='border-b border-slate-300 p-2.5'>4–6 weeks</td></tr>
-                            <tr><td class='border-r border-slate-300 p-2.5'>Lost Valid Passport Fee (Overseas)</td><td class='border-r border-slate-300 p-2.5 font-semibold'>~$150 USD</td><td class='p-2.5'>Case-by-case clearance</td></tr>
-                        </table>
-                    </div>
-                    <h5 class='font-bold text-slate-800 mt-4 mb-1'>Passport Validity Period:</h5>
-                    <ul class='list-disc pl-5 space-y-1 text-slate-700 mb-4'>
-                        <li><strong>10 Years:</strong> For all Filipino citizens aged 18 and older at the time of issuance.</li>
-                        <li><strong>5 Years:</strong> For all applicants under 18 years of age.</li>
-                    </ul>
-                `
-            }
-        ]
-    },
-        {
+    {
         id: "japan-tourist-visa",
         badge: "Japan Travel",
         lastUpdated: "January 1, 2027",
@@ -405,7 +271,7 @@ const guides = [
             }
         ]
     },
-        {
+    {
         id: "visa-free-asean",
         badge: "Visa-Free Travel",
         lastUpdated: "January 1, 2027",
@@ -551,7 +417,7 @@ const guides = [
             }
         ]
     },
-        {
+    {
         id: "south-america-visafree",
         badge: "Latin America Travel",
         lastUpdated: "January 1, 2027",
@@ -629,7 +495,7 @@ const guides = [
             }
         ]
     },
-        {
+    {
         id: "us-b1b2",
         badge: "U.S. Tourist Visa",
         lastUpdated: "January 1, 2027",
@@ -707,7 +573,7 @@ const guides = [
             }
         ]
     },
-        {
+    {
         id: "american-dream",
         badge: "U.S. Pathways",
         lastUpdated: "January 1, 2027",
@@ -845,10 +711,11 @@ const guides = [
             },
             {
                 name: "6. Naturalization (Form N-400)",
-                tip: "Maghanda para sa Civics at English test! Maraming libreng reviewers online tulad ng USCIS Civics Test Study Tools. Tandaan din na ang continuous residence at physical presence ang susi.",
+                tip: "Kung nag-file ka on or after Oct 20, 2025, ang 2025 Civics Test (128 questions, 12 out of 20 to pass) ang i-review mo—hindi na ang lumang 100-question reviewer!",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Path to U.S. Citizenship via Naturalization (Form N-400)</h4>
-                    <p class='text-slate-700 mb-3'>Once you have maintained your Green Card for a required period (typically 5 years, or 3 years if married to a U.S. citizen), you can apply for full U.S. citizenship using <a href='https://www.uscis.gov/n-400' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>Form N-400</a> (<strong>$710</strong> online / <strong>$760</strong> paper; starting Jan 19, 2027, only the Jan 30, 2026 edition is accepted).</p>
+                    <p class='text-slate-700 mb-3'>Once you have maintained your Green Card for a required period (typically 5 years, or 3 years if married to a U.S. citizen—you may file up to <strong>90 calendar days early</strong>), you can apply for U.S. citizenship using <a href='https://www.uscis.gov/n-400' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>Form N-400</a>.</p>
+                    <p class='text-slate-700 mb-3'><strong>Current Fees & Edition:</strong> <strong>$710</strong> online / <strong>$760</strong> paper. A <strong>$380 reduced fee</strong> (household income under 400% of Federal Poverty Guidelines) or fee waiver (Form I-912) is available by <strong>paper filing only</strong>. Starting <strong>January 19, 2027</strong>, USCIS accepts only the <strong>01/30/26 edition</strong> of Form N-400. <em>(Note: A DHS proposal to raise N-400 fees and end fee waivers/reduced fees is pending and not yet final.)</em></p>
                     
                     <h5 class='font-bold text-slate-800 mt-4 mb-2'>Check Your Eligibility:</h5>
                     <p class='text-slate-700 mb-3'>Before filing, you can use the official <a href='https://www.uscis.gov/citizenship/continuous-residence-and-physical-presence-calculator' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Naturalization Eligibility Calculator</a> to verify if you meet the continuous residence and physical presence requirements.</p>
@@ -863,14 +730,16 @@ const guides = [
                     <h5 class='font-bold text-slate-800 mt-4 mb-2'>The Interview & Test Process:</h5>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li><strong>Biometrics Appointment:</strong> Fingerprint and background check clearance.</li>
-                        <li><strong>The Civics & English Test:</strong> Oral interview assessing your English skills and U.S. civics knowledge.</li>
+                        <li><strong>The Civics & English Test:</strong> Oral interview assessing your English skills and U.S. civics knowledge. For N-400s filed <strong>on or after October 20, 2025</strong>, USCIS uses the <strong>2025 Civics Test</strong> (128-question bank; officer asks up to 20 questions, <strong>12 correct to pass</strong>). Earlier filings use the 2008 test (100 questions; 6 of 10 to pass). Age/medical exemptions (50/20, 55/15, 65/20, Form N-648) may apply.</li>
                         <li><strong>Oath of Allegiance:</strong> Final ceremony to receive your Certificate of Naturalization.</li>
                     </ul>
                     <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.uscis.gov/n-400' target='_blank' rel='noopener noreferrer' class='underline'>USCIS Form N-400 (01/30/26 Edition Notice)</a> ·
+                        <a href='https://www.uscis.gov/forms/filing-fees/additional-information-on-filing-a-reduced-fee-request' target='_blank' rel='noopener noreferrer' class='underline'>USCIS Reduced Fee ($380)</a> ·
+                        <a href='https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf' target='_blank' rel='noopener noreferrer' class='underline'>2025 Civics Test (128 Questions PDF)</a> ·
                         <a href='https://www.uscis.gov/g-1055' target='_blank' rel='noopener noreferrer' class='underline'>USCIS Fee Schedule (G-1055)</a> ·
                         <a href='https://www.ellisporter.com/articles/i130-fee/' target='_blank' rel='noopener noreferrer' class='underline'>I-130 Fees & Address Update (2026)</a> ·
-                        <a href='https://www.gozellaw.com/blog/i-751-removal-of-conditions-guide' target='_blank' rel='noopener noreferrer' class='underline'>I-751 Guide (2026)</a> ·
-                        <a href='https://lawofficeimmigration.com/blog/hr1-immigration-fees-2026.html' target='_blank' rel='noopener noreferrer' class='underline'>2026–2027 USCIS Fees Overview</a>
+                        <a href='https://www.gozellaw.com/blog/i-751-removal-of-conditions-guide' target='_blank' rel='noopener noreferrer' class='underline'>I-751 Guide (2026)</a>
                     </p>
                 `
             }
