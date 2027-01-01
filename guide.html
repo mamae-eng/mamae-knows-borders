@@ -212,9 +212,11 @@
                 document.getElementById('tipText').innerHTML = cat.tip || g.tip;
                 document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+                if (typeof initEmbeddedChecklist === 'function') initEmbeddedChecklist();
             };
         });
     </script>
    <script src="js/coffee-modal.js"></script> 
+    <script src="js/checklist.js"></script>
 </body>
 </html>
