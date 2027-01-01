@@ -325,23 +325,23 @@ const guides = [
             }
         ]
     },
-    {
+        {
         id: "japan-tourist-visa",
         badge: "Japan Travel",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "Japan Tourist Visa Guide for Filipinos",
         image: "images/japansnow.jpg",
         shortDesc: "Complete walkthrough for Japanese Temporary Visitor visas, core documents, financial proof, JVAC submission, and approval tips.",
         quickBadges: [
             "🇯🇵 Visa Type: Temporary Visitor (Tourism)",
-            "💵 Visa Fee: FREE (Standard service/agency fees apply)",
+            "💵 Visa Fee: FREE (VFS/agency service fees apply)",
             "📍 Submission: Via JVAC (VFS Global) or Accredited Agencies"
         ],
         steps: [
-            { title: "Prepare Core Requirements", body: "Gather your valid signed passport, completed Japan visa application form, 4.5cm x 3.5cm photo, PSA birth/marriage certificates, and schedule of stay." },
-            { title: "Proof of Financial Capacity", body: "Secure an original Bank Certificate (with ADB) and your latest Income Tax Return (ITR / BIR Form 2316)." },
-            { title: "Book Appointment & Submit", body: "Secure an online appointment slot at the Japan Visa Application Centre (JVAC run by VFS Global) or submit through an accredited travel agency." },
-            { title: "Wait for Processing & Collect", body: "Standard processing takes 4 to 5 working days (or longer during peak seasons). Collect your passport once approved." }
+            { title: "Prepare Core Requirements", body: "Gather your valid signed passport, completed Japan visa application form (A4), 4.5cm x 3.5cm photo (taken within 6 months), PSA birth/marriage certificates, and day-by-day schedule of stay." },
+            { title: "Proof of Financial Capacity", body: "Secure an original Bank Certificate (with ADB) and your latest Income Tax Return (ITR / BIR Form 2316), plus employment or business proof." },
+            { title: "Book Appointment & Submit", body: "Secure an online appointment slot at the Japan Visa Application Centre (JVAC run by VFS Global) or submit through an accredited travel agency. Check VFS Global for current service fees." },
+            { title: "Wait for Processing & Collect", body: "Standard processing takes at least 5 working days from Embassy receipt, but tourist visas may take several weeks during high volume. Apply no earlier than 3 months before travel." }
         ],
         tip: "Huwag gumamit ng friction pen o pambura sa Japan visa application form! Kailangan pulido at walang bura ang bawat detalye, o ire-reject agad sa counter.",
         categories: [
@@ -351,11 +351,12 @@ const guides = [
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Essential Application Documents</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Valid Philippine Passport:</strong> Must have two blank pages and be in good condition.</li>
-                        <li><strong>Visa Application Form:</strong> Completely and accurately filled out (typed or handwritten legibly without erasures).</li>
-                        <li><strong>Passport Photo:</strong> Recent 4.5cm x 3.5cm photo with white background attached to the form.</li>
-                        <li><strong>PSA Civil Documents:</strong> Original PSA Birth Certificate and Marriage Certificate (if applicable).</li>
+                        <li><strong>Valid Philippine Passport:</strong> Must have at least two blank pages and be in good condition.</li>
+                        <li><strong>Visa Application Form:</strong> Printed on A4 paper, completely and accurately filled out (no blank items—write N/A if not applicable; no erasures or friction pens).</li>
+                        <li><strong>Passport Photo:</strong> Recent 4.5cm x 3.5cm photo (taken within 6 months) with plain white background. Glue (do not staple) onto the form and write your full name and date of birth on the back.</li>
+                        <li><strong>PSA Civil Documents:</strong> Original PSA Birth Certificate and Marriage Certificate (if applicable), issued within 1 year of application.</li>
                         <li><strong>Schedule of Stay:</strong> Day-by-day itinerary of your activities in Japan.</li>
+                        <li><strong>Document Formatting Rule:</strong> All documents must be in <strong>A4 size</strong> and <strong>never stapled</strong>. Other supporting documents must be issued within 3 months of application.</li>
                     </ul>
                 `
             },
@@ -365,9 +366,9 @@ const guides = [
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Demonstrating Financial Capability</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Bank Certificate:</strong> Original bank certification reflecting account balance and Average Daily Balance (ADB).</li>
-                        <li><strong>Income Tax Return (ITR):</strong> Latest BIR Form 2316 or original ITR document. (If unemployed or sponsored, provide an Affidavit of Support and sponsor's financial documents).</li>
-                        <li><strong>Employment Proof:</strong> Certificate of Employment (COE) with salary details and approved leave of absence.</li>
+                        <li><strong>Bank Certificate:</strong> Original bank certification reflecting account balance and Average Daily Balance (ADB). (There is no official fixed minimum balance—your savings should reasonably match your income and trip length.)</li>
+                        <li><strong>Income Tax Return (ITR):</strong> Latest BIR Form 2316 or original ITR document. (If unemployed or sponsored, provide a Guarantee Letter/Affidavit of Support, proof of relationship, and the guarantor's financial documents.)</li>
+                        <li><strong>Employment / Business Proof:</strong> Certificate of Employment (COE) with position, hire date, salary, and approved leave. If self-employed or a business owner, include business registration documents and tax payment proofs.</li>
                     </ul>
                 `
             },
@@ -376,10 +377,10 @@ const guides = [
                 tip: "Unahan sa JVAC appointment slots! Kung gipit ka sa oras o puno ang online calendar, mas mabilis dumaan sa mga accredited travel agencies ng Japan Embassy.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Where and How to Submit Your Application</h4>
-                    <p class='text-slate-700 mb-3'>You have two primary submission pathways in the Philippines:</p>
+                    <p class='text-slate-700 mb-3'>Temporary Visitor visas remain <strong>free of charge</strong> for Philippine passport holders (only VFS Global/agency service fees apply). You have two primary submission pathways in the Philippines:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>JVAC (VFS Global):</strong> Book an online appointment slot at the official Japan Visa Application Centre. Ideal for direct individual applications.</li>
-                        <li><strong>Accredited Travel Agencies:</strong> Submit directly through designated travel agencies authorized by the Japanese Embassy. They handle submission and collection for a reasonable service fee.</li>
+                        <li><strong>JVAC (VFS Global):</strong> Book an online appointment slot at the official Japan Visa Application Centre. Ideal for direct individual applications. Always check the VFS Global site for the latest service fee schedule (rates were updated in April 2026).</li>
+                        <li><strong>Accredited Travel Agencies:</strong> Submit directly through designated travel agencies authorized by the Japanese Embassy. They handle submission and collection for an added handling fee on top of VFS fees.</li>
                     </ul>
                 `
             },
@@ -389,25 +390,32 @@ const guides = [
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Maximizing Your Chances of Approval</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
+                        <li><strong>Do not buy non-refundable flights or hotels yet:</strong> The Embassy warns that delays and denials occur—wait until your visa is approved before making binding bookings.</li>
+                        <li><strong>Time your application right:</strong> A single-entry visa is generally valid for 3 months from issue, so apply within 3 months of your trip—while leaving enough buffer for multi-week processing during peak seasons.</li>
                         <li>Ensure your itinerary is realistic, logical, and matches your financial capability.</li>
-                        <li>Never use erasable pens, correction tape, or white-out on official forms.</li>
+                        <li>Never use erasable (friction) pens, correction tape, or white-out on official forms.</li>
                         <li>Double-check that all names, dates, and passport numbers match across all submitted documents.</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.ph.emb-japan.go.jp/itprtop_en/11_000001_00896.html' target='_blank' rel='noopener noreferrer' class='underline'>Embassy of Japan in the Philippines (Submission Rules)</a> ·
+                        <a href='https://visa.vfsglobal.com/phl/en/jpn/news/visa-fee-increase' target='_blank' rel='noopener noreferrer' class='underline'>VFS Global JVAC Fee Update (2026)</a> ·
+                        <a href='https://www.airasia.com/blog/japan/japan-visa-for-filipinos/' target='_blank' rel='noopener noreferrer' class='underline'>Japan Visa Guide (Dec 2026)</a>
+                    </p>
                 `
             }
         ]
     },
-    {
+        {
         id: "visa-free-asean",
         badge: "Visa-Free Travel",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "ASEAN Visa-Free Checklist for Filipinos",
         image: "images/singaporegarden.jpg",
-        shortDesc: "Easy checklist for traveling visa-free to Singapore, Thailand, Malaysia, Vietnam, and Hong Kong.",
+        shortDesc: "Easy checklist for traveling visa-free to Singapore, Thailand, Malaysia, Vietnam, Hong Kong, and Taiwan.",
         steps: [
             "<strong>1. Passport Expiry Check:</strong> Ensure your passport is valid for at least 6 months before your departure date.",
-            "<strong>2. Onward & Return Travel:</strong> Have confirmed return or onward flight tickets ready for immigration inspection.",
-            "<strong>3. Accommodation Proof:</strong> Print your hotel bookings, Airbnb reservations, or host invitation letters.",
+            "<strong>2. Digital Arrival Cards & eTravel:</strong> Submit the free Philippine eTravel within 72 hours before departure, plus each destination's free online arrival card before flying.",
+            "<strong>3. Onward & Return Travel:</strong> Have confirmed return or onward flight tickets and printed hotel bookings ready for immigration inspection.",
             "<strong>4. Employment Ties:</strong> Bring your company ID, Certificate of Employment (COE), or approved leave form for smooth NAIA clearance."
         ],
         tip: "Kahit visa-free, hinding-hindi ibig sabihin na automatic ang entry! Respetuhin ang allowed stay days ng bawat bansa at huwag mag-overstay para hindi ma-blacklist sa immigration.",
@@ -417,14 +425,14 @@ const guides = [
                 tip: "Kahit visa-free, hinding-hindi ibig sabihin na automatic ang entry! Respetuhin ang allowed stay days ng bawat bansa at huwag mag-overstay para hindi ma-blacklist sa immigration.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Major ASEAN & Regional Destinations & Limits</h4>
-                    <p class='text-slate-700 mb-3'>Philippine passport holders enjoy visa-free or simplified entry privileges across several regional neighbors. Always monitor the exact allowable duration:</p>
+                    <p class='text-slate-700 mb-3'>Philippine passport holders enjoy visa-free entry across several regional neighbors. Always monitor the exact allowable duration and required free online arrival card:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Singapore:</strong> Visa-free up to 30 days</li>
-                        <li><strong>Thailand:</strong> Visa-free up to 60 days</li>
-                        <li><strong>Malaysia:</strong> Visa-free up to 30 days</li>
+                        <li><strong>Singapore:</strong> Visa-free up to 30 days (submit the free SG Arrival Card within 3 days before arrival)</li>
+                        <li><strong>Thailand:</strong> Visa-free up to 30 days for tourism only — reduced from 60 days effective Sept 15, 2026 (submit the free TDAC within 3 days before arrival)</li>
+                        <li><strong>Malaysia:</strong> Visa-free up to 30 days (submit the free MDAC within 3 days before arrival, unless exempt)</li>
                         <li><strong>Vietnam:</strong> Visa-free up to 21 days</li>
                         <li><strong>Hong Kong:</strong> Visa-free up to 14 days</li>
-                        <li><strong>Taiwan:</strong> Visa-free program rules (check current promotional periods and complete online authorization certificate prior to flight)</li>
+                        <li><strong>Taiwan:</strong> Visa-free up to 14 days, non-extendable — extended through July 31, 2027 (submit the free Taiwan Arrival Card / TWAC within 7 days before arrival)</li>
                     </ul>
                 `
             },
@@ -436,6 +444,8 @@ const guides = [
                     <p class='text-slate-700 mb-3'>Immigration officers abroad check these core documents upon landing:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li><strong>Valid PH Passport:</strong> Minimum 6 months validity from your arrival date.</li>
+                        <li><strong>PH eTravel Registration:</strong> Free online registration completed within 72 hours before departure (official portal only).</li>
+                        <li><strong>Destination Arrival Card:</strong> Free online arrival card confirmation if required (SG Arrival Card, TDAC, MDAC, or TWAC — beware of scam sites charging fees).</li>
                         <li><strong>Confirmed Return Ticket:</strong> Strict requirement across all immigration desks.</li>
                         <li><strong>Accommodation Proof:</strong> Printed hotel bookings, Airbnb reservations, or host invitation letters with contact details.</li>
                         <li><strong>Financial Capacity:</strong> Sufficient cash, credit cards, or bank certificates for your duration of stay.</li>
@@ -466,6 +476,12 @@ const guides = [
                         <li>Keep all paper documents (return ticket, hotel voucher, employment ID) organized neatly in a physical folder.</li>
                         <li>Maintain a calm, respectful demeanor during inspection.</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.boca.gov.tw/cp-220-8253-ff790-2.html' target='_blank' rel='noopener noreferrer' class='underline'>Taiwan BOCA Visa-Free Extension</a> ·
+                        <a href='https://visasnews.com/en/thailand-to-officially-cut-visa-free-stay-to-30-days-on-september-15-2026/' target='_blank' rel='noopener noreferrer' class='underline'>Thailand 30-Day Rule (Sept 2026)</a> ·
+                        <a href='https://www.1unatravelandtours.com/thailand-travel-guides/entry-requirements-for-filipinos' target='_blank' rel='noopener noreferrer' class='underline'>Thailand TDAC Guide</a> ·
+                        <a href='https://ph.trip.com/guide/visa/philippine-passport-visa-free-countries.html' target='_blank' rel='noopener noreferrer' class='underline'>ASEAN Visa-Free & Arrival Cards</a>
+                    </p>
                 `
             }
         ]
@@ -473,46 +489,46 @@ const guides = [
     {
         id: "taiwan-visafree",
         badge: "Taiwan Travel",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "Taiwan Visa-Free Entry Guide",
         image: "images/101.jpg",
-        shortDesc: "Simple steps for Philippine passport holders visiting Taiwan visa-free for up to 14 days.",
+        shortDesc: "Simple steps for Philippine passport holders visiting Taiwan visa-free for up to 14 days (extended through July 31, 2027).",
         quickBadges: [
-            "Stay Limit: Up to 14 Days",
-            "Requirement: ROC Travel Auth Cert",
+            "Stay Limit: Up to 14 Days (Non-Extendable)",
+            "Requirement: Free Taiwan Arrival Card (TWAC)",
             "Passport Validity: 6+ Months"
         ],
         steps: [
             { title: "Passport Check", body: "Ensure your Philippine passport is valid for at least 6 months upon your planned arrival date." },
             { title: "Return Air Ticket", body: "Hold a confirmed return flight booking or onward ticket out of Taiwan." },
-            { title: "Online Arrival Card", body: 'Fill out the online ROC Travel Authorization Certificate prior to flying via the <a href="https://niaspeedy.immigration.gov.tw/nia_online/app/index.action" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-semibold">National Immigration Agency Portal</a>.' },
+            { title: "Online Arrival Card (TWAC)", body: 'Fill out the free Taiwan Arrival Card within 7 days before arrival via the <a href="https://twac.immigration.gov.tw/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-semibold">Official TWAC Portal</a>.' },
             { title: "Hotel & Funds", body: "Have your hotel accommodation details, host contact info, and sufficient travel funds ready for inspection." }
         ],
-        tip: "Fill out your Taiwan online arrival card a day before your flight so you breeze right through customs!",
+        tip: "Fill out your free Taiwan Arrival Card (TWAC) within 7 days before your flight—and only use twac.immigration.gov.tw so you avoid scam sites charging fees!",
         categories: [
             {
                 name: "1. Entry Conditions & Limit",
-                tip: "I-fill up ang arrival card online bago lumipad para deretso na sa automated customs inspection paglapag sa Taoyuan.",
+                tip: "I-fill up ang TWAC online bago lumipad para mas mabilis ang immigration inspection paglapag sa Taoyuan.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Taiwan Visa-Free Program Rules</h4>
-                    <p class='text-slate-700 mb-3'>Philippine passport holders can enter Taiwan visa-free for up to 14 days under specific tourism promotion and trial extension schemes.</p>
+                    <p class='text-slate-700 mb-3'>Ordinary Philippine passport holders can enter Taiwan visa-free for up to 14 days under the trial program, officially extended through <strong>July 31, 2027</strong>.</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Allowed Duration:</strong> Maximum of 14 consecutive days of stay. Do not overstay!</li>
+                        <li><strong>Allowed Duration:</strong> Maximum of 14 consecutive days of stay (non-extendable). Do not overstay!</li>
                         <li><strong>Passport Requirement:</strong> Must have at least 6 months validity remaining upon entry.</li>
                         <li><strong>Return Ticket:</strong> Confirmed return or onward ticket is strictly required by border officers.</li>
                     </ul>
                 `
             },
             {
-                name: "2. Online ROC Certificate",
-                tip: "Libre ang pagkuha ng ROC Travel Authorization Certificate online. Huwag magpapabayad sa mga scam sites na naniningil!",
+                name: "2. Free Taiwan Arrival Card (TWAC)",
+                tip: "Libre ang Taiwan Arrival Card (TWAC) online. Huwag magpapabayad sa mga scam sites na naniningil ng $20–$25!",
                 content: `
-                    <h4 class='text-lg font-bold text-slate-900 mb-2'>How to Secure Your ROC Travel Authorization</h4>
-                    <p class='text-slate-700 mb-3'>Before boarding your flight to Taiwan, you must secure online clearance:</p>
+                    <h4 class='text-lg font-bold text-slate-900 mb-2'>How to Submit Your Taiwan Arrival Card (TWAC)</h4>
+                    <p class='text-slate-700 mb-3'>Every foreign visitor (including infants and minors) must submit a free online arrival card before entering Taiwan:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li>Visit the official <a href='https://niaspeedy.immigration.gov.tw/nia_online/app/index.action' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>National Immigration Agency Portal</a>.</li>
-                        <li>Fill out the <abbr title="Republic of China">ROC</abbr> Travel Authorization Certificate form accurately using your passport details.</li>
-                        <li>Print out a physical copy of the approved certificate to present at NAIA check-in and Taiwan immigration.</li>
+                        <li>Visit the official <a href='https://twac.immigration.gov.tw/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>Taiwan Arrival Card (TWAC) Portal</a> within <strong>7 days before arrival</strong>.</li>
+                        <li>Verify your email address, enter your passport and flight details accurately, and list your hotel name or full address.</li>
+                        <li>Save your confirmation email/QR code (printing a backup copy is recommended) to show at check-in or immigration if asked.</li>
                     </ul>
                 `
             },
@@ -523,28 +539,33 @@ const guides = [
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Smooth Arrival in Taiwan</h4>
                     <p class='text-slate-700 mb-3'>Keep your trip stress-free upon landing:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li>Have your printed ROC certificate, passport, return ticket, and hotel booking ready in a folder.</li>
-                        <li>Observe strict customs regulations: do not bring pork products or meat items into Taiwan (heavy fines apply!).</li>
+                        <li>Have your TWAC confirmation, passport, return ticket, and hotel booking ready to show immigration.</li>
+                        <li>Observe strict customs regulations: do not bring pork products or meat items into Taiwan (first-offense fines start at <strong>NT$200,000</strong>, repeat offenses up to <strong>NT$1,000,000</strong>, and unpaid fines result in denied entry).</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.boca.gov.tw/cp-220-8253-ff790-2.html' target='_blank' rel='noopener noreferrer' class='underline'>Taiwan BOCA Visa-Free Extension</a> ·
+                        <a href='https://twac.immigration.gov.tw/' target='_blank' rel='noopener noreferrer' class='underline'>Official TWAC Portal</a> ·
+                        <a href='https://www.taipeitimes.com/News/taiwan/archives/2026/07/06/2003860314' target='_blank' rel='noopener noreferrer' class='underline'>NIA Pork Customs Warning</a>
+                    </p>
                 `
             }
         ]
     },
-    {
+        {
         id: "south-america-visafree",
         badge: "Latin America Travel",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "South America Travel Guide for Filipino Travelers",
         image: "images/pasaporte2.jpg",
         shortDesc: "Comprehensive guide for PH passport holders visiting visa-free nations, consular visa requirements, and US/Schengen transit rules.",
         quickBadges: [
-            "🇧🇷 Brazil, 🇨🇴 Colombia, 🇵🇪 Peru, 🇧🇴 Bolivia: Visa-Free (Up to 90–183 Days)",
+            "🇧🇷 Brazil, 🇨🇴 Colombia, 🇵🇪 Peru, 🇧🇴 Bolivia: Visa-Free (Up to 90 Days)",
             "⚠️ Argentina, Chile, Uruguay: Consular Visa Required",
-            "✈️ Critical Warning: US/Schengen Transit Visas Required for Layovers"
+            "✈️ Critical Warning: US Transit Visa Always Required for US Layovers"
         ],
         steps: [
-            { title: "Check Country Visa Requirements", body: "Know which nations are visa-free (Brazil, Colombia, Peru, Bolivia) versus those requiring consular sticker visas before departure (Argentina, Chile, Uruguay)." },
-            { title: "Review Layover & Transit Routes", body: "Make sure your transit airports in the US, Europe, or Canada do not require separate transit visas (even if you stay airside)." },
+            { title: "Check Country Visa Requirements", body: "Know which nations are visa-free (Brazil, Colombia, Peru, Bolivia) versus those requiring consular visas or eTA/AVE before departure (Argentina, Chile, Uruguay)." },
+            { title: "Review Layover & Transit Routes", body: "A valid US visa (C-1 or B1/B2) is mandatory for any US layover—even airside. For Europe (e.g., Madrid), confirm you stay strictly airside on a single ticket or secure a Schengen visa." },
             { title: "Prepare Yellow Fever & Health Proof", body: "Secure your International Certificate of Vaccination (ICV) for Yellow Fever from the Bureau of Quarantine if required by your destination." },
             { title: "Financials & Onward Travel", body: "Bring confirmed roundtrip flight itineraries, hotel bookings, international travel insurance, and proof of financial capacity." }
         ],
@@ -555,11 +576,11 @@ const guides = [
                 tip: "Maganda sa Brazil, Colombia, Peru, at Bolivia dahil visa-free tayo! Pero tandaan: visa-free ay hindi automatic na entry—dalhin ang buong travel folder mo.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Visa-Free Destinations for Philippine Passport Holders</h4>
-                    <p class='text-slate-700 mb-3'>You can enter the following South American nations without a tourist visa for extended holiday stays:</p>
+                    <p class='text-slate-700 mb-3'>You can enter the following South American nations without a tourist visa for holiday stays:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li><strong>Brazil:</strong> Visa-free for up to 90 days.</li>
                         <li><strong>Colombia:</strong> Visa-free for up to 90 days.</li>
-                        <li><strong>Peru:</strong> Visa-free for up to 183 days.</li>
+                        <li><strong>Peru:</strong> Visa-free for up to 90 days.</li>
                         <li><strong>Bolivia:</strong> Visa-free for up to 90 days.</li>
                     </ul>
                 `
@@ -571,7 +592,7 @@ const guides = [
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Destinations Requiring Prior Embassy Visas</h4>
                     <p class='text-slate-700 mb-3'>Make sure to secure your visas beforehand for these regional destinations:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Argentina:</strong> Tourist visa required ahead of travel. (Note: Holders of valid US B1/B2 visas may be eligible to apply for an electronic travel authorization/eTA).</li>
+                        <li><strong>Argentina:</strong> Tourist visa required ahead of travel. (Note: Listed nationals holding a valid qualifying US visa—B1/B2, J, O, P1–P3, E, or H-1B; a Green Card alone does not qualify for the AVE—may apply online for Argentina's <strong>AVE</strong> electronic travel authorization).</li>
                         <li><strong>Chile & Uruguay:</strong> Tourist visas required via respective embassies or consulates prior to booking non-refundable flights.</li>
                     </ul>
                 `
@@ -583,41 +604,48 @@ const guides = [
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>The Value of Major Visas for Transatlantic Travel</h4>
                     <p class='text-slate-700 mb-3'>How holding major visas streamlines your journey:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li>While holding a US or Schengen visa does not automatically bypass entry rules for countries requiring a national visa, it completely solves the massive logistical hurdle of transiting through North American or European aviation hubs on your way across the Atlantic.</li>
+                        <li>While holding a US or Schengen visa does not automatically bypass entry rules for countries requiring a national visa, it solves the logistical hurdle of transiting through North American or European aviation hubs on your way across the Atlantic.</li>
                     </ul>
                 `
             },
             {
                 name: "4. Health & Long-Haul Transit Traps",
-                tip: "Huwag kalimutan ang Yellow Fever card at ang US o Schengen transit visa mo. Kahit 1 hour lang ang layover mo sa US para sa flight patungong South America, hahanapin yan ng airline!",
+                tip: "Huwag kalimutan ang Yellow Fever card at ang transit visa rules! Kahit 1 hour lang ang layover mo sa US para sa flight patungong South America, hahanapin yan ng airline!",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Crucial Health and Flight Connection Rules</h4>
                     <p class='text-slate-700 mb-3'>Pay close attention to these mandatory health and logistical checkpoints:</p>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li><strong>Yellow Fever Certificate (ICV):</strong> Mandatory yellow fever vaccination card from the Bureau of Quarantine when entering or connecting through endemic regions.</li>
-                        <li><strong>Transit Visas:</strong> Most flights from Manila to South America transit through the United States (LAX, SFO, MIA) or Europe (MAD). A valid US or Schengen transit/tourist visa is strictly required just to make the plane connection, even if you never leave the airport.</li>
+                        <li><strong>US Transit Visas:</strong> Any connection through the United States (LAX, SFO, MIA, etc.) strictly requires a valid US transit (C-1) or tourist (B1/B2) visa, even if you never leave the airport.</li>
+                        <li><strong>Europe / Madrid Transit:</strong> Philippine passport holders generally do <em>not</em> need an Airport Transit Visa for staying airside in Madrid-Barajas on a single through-ticket—but you will need a Schengen visa if you exit the international transit zone, change airports, or self-transfer/re-check bags.</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.peninsulavisa.com/visa-requirements/philippines-to-peru' target='_blank' rel='noopener noreferrer' class='underline'>Peru Entry Rules (PH)</a> ·
+                        <a href='https://www.peninsulavisa.com/visa-requirements/philippines-to-bolivia' target='_blank' rel='noopener noreferrer' class='underline'>Bolivia Entry Rules (PH)</a> ·
+                        <a href='https://argentinavisalaw.com/blog/argentina-ave-electronic-travel-authorization-2026' target='_blank' rel='noopener noreferrer' class='underline'>Argentina AVE Guide (2026)</a> ·
+                        <a href='https://www.visafar.com/transit/madrid/philippines' target='_blank' rel='noopener noreferrer' class='underline'>Madrid Airside Transit (PH)</a>
+                    </p>
                 `
             }
         ]
     },
-    {
+        {
         id: "us-b1b2",
         badge: "U.S. Tourist Visa",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "U.S. B1/B2 Tourist Visa Walkthrough",
         image: "images/IMG_4170.jpeg",
         shortDesc: "A friendly breakdown of filling out the DS-160, paying fees, and preparing for your interview in Manila.",
         quickBadges: [
             "🇺🇸 Visa Type: B1/B2 Tourist & Business",
-            "💵 MRV Fee: $185 USD (Non-refundable)",
+            "💵 MRV Fee: $185 USD (Non-refundable) + possible $250 Integrity Fee if approved",
             "📍 Interview Location: U.S. Embassy Manila"
         ],
         steps: [
-            { title: "Complete DS-160 Online", body: "Fill out the online DS-160 Application Form carefully and truthfully. Save your Application ID and security answers immediately." },
+            { title: "Complete & Submit DS-160 Online", body: "Fill out and submit the online DS-160 carefully and truthfully before booking. Save your Application ID, security answers, and confirmation barcode page." },
             { title: "Pay MRV Fee & Create Profile", body: "Register on the official USTravelDocs portal, pay the non-refundable $185 USD MRV application fee through authorized channels, and link your receipt." },
-            { title: "Book Your Interview Slot", body: "Access the scheduling system to lock in your consular interview date and time at the U.S. Embassy in Manila." },
-            { title: "Attend the Consular Interview", body: "Appear in person at the U.S. Embassy with your passport, DS-160 confirmation page, and strong proof of economic and family ties to the Philippines." }
+            { title: "Book Your Interview Slot", body: "Lock in your consular interview slot at the U.S. Embassy in Manila—make sure your DS-160 confirmation barcode matches your appointment profile exactly." },
+            { title: "Attend the Consular Interview", body: "Appear in person at the U.S. Embassy with your passport, matching DS-160 confirmation page, and strong proof of economic and family ties to the Philippines." }
         ],
         tip: "Ang DS-160 ang pinakamahalagang dokumento sa buong application mo. Huwag magsinungaling o magtago ng impormasyon dahil nakikita ng consul ang buong history mo.",
         categories: [
@@ -628,6 +656,8 @@ const guides = [
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Essential Rules for the Online Application</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
                         <li>Every answer on your DS-160 form must be 100% truthful, consistent, and accurate.</li>
+                        <li><strong>Submit before booking:</strong> You must complete and submit your DS-160 before creating your appointment profile.</li>
+                        <li><strong>Strict barcode match rule:</strong> The DS-160 confirmation barcode number must match the number tied to your appointment profile on interview day—if it doesn’t match, you will not be allowed to proceed with your interview.</li>
                         <li>Save your Application ID, security question answers, and print/save the DS-160 confirmation barcode page.</li>
                         <li>Double-check employment history, travel history (past 5 years), and family details.</li>
                     </ul>
@@ -639,9 +669,9 @@ const guides = [
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Managing Payments and Profile Creation</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li>Create your profile on the official <a href='https://www.ustraveldocs.com/ph/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>ustraveldocs.com portal</a>.</li>
-                        <li>Pay the $185 USD Machine Readable Visa (MRV) fee via authorized payment partners (e.g., BPI or RCBC online/OTC).</li>
-                        <li>Keep your receipt reference number to activate your scheduling account.</li>
+                        <li>Create your profile on the official <a href='https://www.ustraveldocs.com/ph/en' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>ustraveldocs.com portal</a>.</li>
+                        <li>Pay the $185 USD Machine Readable Visa (MRV) fee via the currently authorized payment channels listed on your profile (e.g., RCBC or online partners). Keep your receipt reference number to activate scheduling—the receipt is valid for 1 year.</li>
+                        <li><strong>Budget note — $250 Visa Integrity Fee:</strong> Under a July 2025 U.S. law, an additional <strong>$250 Visa Integrity Fee</strong> applies to most nonimmigrant visas (including B1/B2) at visa issuance <em>only if approved</em> (potential total: $435). Implementation has rolled out unevenly across embassies, so check the latest Embassy/USTravelDocs instructions before your interview.</li>
                     </ul>
                 `
             },
@@ -651,8 +681,8 @@ const guides = [
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Securing Your Schedule at Roxas Boulevard</h4>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li>Log back into the scheduling portal once your payment is reflected.</li>
-                        <li>Choose an available interview slot at the <a href='https://ph.usembassy.gov/visas/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>U.S. Embassy in Manila</a>.</li>
+                        <li>Log back into the scheduling portal once your payment is reflected and confirm your DS-160 barcode number matches.</li>
+                        <li>Choose an available interview slot at the <a href='https://ph.usembassy.gov/visas/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>U.S. Embassy in Manila</a> (check your booking screen if a separate VAC appointment at Parqal Mall, Parañaque applies to your category).</li>
                         <li>Print your Appointment Confirmation Package.</li>
                     </ul>
                 `
@@ -667,14 +697,20 @@ const guides = [
                         <li>Prove strong ties to the Philippines (stable job, property, business, immediate family) demonstrating you will return after temporary travel.</li>
                         <li>Be calm, concise, and confident.</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://ph.usembassy.gov/important-visa-information/' target='_blank' rel='noopener noreferrer' class='underline'>U.S. Embassy Manila Visa Info</a> ·
+                        <a href='https://www.lawponce.com/ds-160-rule-change-2026-what-visa-applicants/' target='_blank' rel='noopener noreferrer' class='underline'>DS-160 Barcode Rule (2026)</a> ·
+                        <a href='https://worldvisaacademy.com/blog/us-visa-integrity-fee-250-cost-breakdown' target='_blank' rel='noopener noreferrer' class='underline'>U.S. Visa Integrity Fee Breakdown</a> ·
+                        <a href='https://yellow.law/blog/us-visa-fee-appointment-wait-times' target='_blank' rel='noopener noreferrer' class='underline'>2027 U.S. Visa Fees</a>
+                    </p>
                 `
             }
         ]
     },
-    {
+        {
         id: "american-dream",
         badge: "U.S. Pathways",
-        lastUpdated: "October 2026",
+        lastUpdated: "January 1, 2027",
         title: "Pathway to the American Dream (US Immigration)",
         image: "images/passport1.jpg",
         shortDesc: "Exploring legitimate legal pathways to U.S. permanent residency: family sponsorship, Form I-130 Complete Guide, Removal of Conditions, and Naturalization.",
@@ -686,7 +722,7 @@ const guides = [
         steps: [
             { title: "Determine Eligibility & Gather Documents", body: "Before filling out any paperwork, verify your qualifying family relationship and assemble all necessary supporting records (proof of petitioner status, civil marriage certificate, prior marriage terminations, and bona fide marriage evidence)." },
             { title: "Download & Fill Official Forms", body: "Complete Form I-130 (Petition for Alien Relative) and Form I-130A (Supplemental Information for Spouse Beneficiary) accurately without erasures." },
-            { title: "Submit Petition & Pay Fees", body: "File your petition online via a secure USCIS account ($625) or by mail to the correct Lockbox facility ($675) with Form G-1145 for electronic updates." },
+            { title: "Submit Petition & Pay Fees", body: "File online via a secure USCIS account ($625) or by mail to the current Lockbox facility ($675; pay via Form G-1450 card or Form G-1650 ACH—no checks/money orders unless exempt) with Form G-1145 for updates." },
             { title: "USCIS Review & Adjudication", body: "Track your case status using your 13-character receipt number (IOE...) from Form I-797C, respond to any RFEs, and await approval." }
         ],
         tip: "Walang shortcut sa U.S. immigration! Magtiwala lamang sa mga lisensyadong immigration attorney o accredited representatives ng DOJ/EOIR.",
@@ -756,7 +792,7 @@ const guides = [
 
                             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
                                 <h5 class="font-bold text-indigo-900 text-sm">Step 3: Submit the Petition & Pay Fees</h5>
-                                <p class="text-xs text-slate-700 leading-relaxed">File online through your secure USCIS account ($625) for fastest receipt, or mail your complete physical packet to the correct Lockbox facility ($675 fee). Include Form G-1145 to receive text and email notifications when your case is accepted.</p>
+                                <p class="text-xs text-slate-700 leading-relaxed">File online through your secure USCIS account ($625) for fastest receipt, or mail your complete physical packet ($675 fee) to the current Lockbox facility (verify the latest address on USCIS Direct Filing Addresses—updated Dec 1, 2026). For mailed filings, USCIS no longer accepts checks or money orders unless exempt—attach Form G-1450 (card) or Form G-1650 (ACH bank debit). Include Form G-1145 to receive text and email notifications when your case is accepted.</p>
                             </div>
 
                             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
@@ -800,10 +836,10 @@ const guides = [
                     
                     <h5 class='font-bold text-slate-800 mt-4 mb-2'>Core Requirements & Tracking:</h5>
                     <ul class='list-disc pl-5 space-y-2 text-slate-700 mb-4'>
-                        <li><strong>Filing Form:</strong> Completed and signed Form I-751 along with the filing fee ($595) plus biometrics service fee ($85).</li>
+                        <li><strong>Filing Fee:</strong> <strong>$750</strong> by mail or <strong>$700</strong> online (biometrics are included—there is no separate $85 biometrics fee). Mailed filings require Form G-1450 (card) or Form G-1650 (ACH debit), not checks or money orders.</li>
                         <li><strong>Joint Filing Rule:</strong> Ideally filed jointly with your U.S. citizen spouse. (If filing with a waiver, specific supporting documentation applies).</li>
                         <li><strong>Bona Fide Marriage Proof:</strong> Joint tax transcripts, lease agreements, joint bank accounts, utility bills, and affidavits.</li>
-                        <li><strong>Extension Notice (Form I-797C):</strong> Automatically extends your conditional resident status while pending. Track receipt notices via your <a href='https://my.uscis.gov/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Online Account</a>.</li>
+                        <li><strong>Extension Notice (Form I-797C):</strong> Automatically extends your conditional resident status for <strong>48 months</strong> when presented with your expired Green Card. Track receipt notices via your <a href='https://my.uscis.gov/' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Online Account</a>.</li>
                     </ul>
                 `
             },
@@ -812,7 +848,7 @@ const guides = [
                 tip: "Maghanda para sa Civics at English test! Maraming libreng reviewers online tulad ng USCIS Civics Test Study Tools. Tandaan din na ang continuous residence at physical presence ang susi.",
                 content: `
                     <h4 class='text-lg font-bold text-slate-900 mb-2'>Path to U.S. Citizenship via Naturalization (Form N-400)</h4>
-                    <p class='text-slate-700 mb-3'>Once you have maintained your Green Card for a required period (typically 5 years, or 3 years if married to a U.S. citizen), you can apply for full U.S. citizenship using <a href='https://www.uscis.gov/n-400' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>Form N-400</a>.</p>
+                    <p class='text-slate-700 mb-3'>Once you have maintained your Green Card for a required period (typically 5 years, or 3 years if married to a U.S. citizen), you can apply for full U.S. citizenship using <a href='https://www.uscis.gov/n-400' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>Form N-400</a> (<strong>$710</strong> online / <strong>$760</strong> paper; starting Jan 19, 2027, only the Jan 30, 2026 edition is accepted).</p>
                     
                     <h5 class='font-bold text-slate-800 mt-4 mb-2'>Check Your Eligibility:</h5>
                     <p class='text-slate-700 mb-3'>Before filing, you can use the official <a href='https://www.uscis.gov/citizenship/continuous-residence-and-physical-presence-calculator' target='_blank' rel='noopener noreferrer' class='text-blue-600 underline font-semibold'>USCIS Naturalization Eligibility Calculator</a> to verify if you meet the continuous residence and physical presence requirements.</p>
@@ -830,6 +866,12 @@ const guides = [
                         <li><strong>The Civics & English Test:</strong> Oral interview assessing your English skills and U.S. civics knowledge.</li>
                         <li><strong>Oath of Allegiance:</strong> Final ceremony to receive your Certificate of Naturalization.</li>
                     </ul>
+                    <p class='text-xs text-slate-500 mt-4'><strong>Sources:</strong>
+                        <a href='https://www.uscis.gov/g-1055' target='_blank' rel='noopener noreferrer' class='underline'>USCIS Fee Schedule (G-1055)</a> ·
+                        <a href='https://www.ellisporter.com/articles/i130-fee/' target='_blank' rel='noopener noreferrer' class='underline'>I-130 Fees & Address Update (2026)</a> ·
+                        <a href='https://www.gozellaw.com/blog/i-751-removal-of-conditions-guide' target='_blank' rel='noopener noreferrer' class='underline'>I-751 Guide (2026)</a> ·
+                        <a href='https://lawofficeimmigration.com/blog/hr1-immigration-fees-2026.html' target='_blank' rel='noopener noreferrer' class='underline'>2026–2027 USCIS Fees Overview</a>
+                    </p>
                 `
             }
         ]
