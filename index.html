@@ -3,1312 +3,442 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mamae Knows Borders – Filipino Visa & Global Pathway Guide</title>
+    <title>Mamae Knows Borders – Your Global Visa & Migration Resource</title>
     <link rel="icon" type="image/png" href="images/mkb.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        html, body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: clip;
-            max-width: 100vw;
-        }
+        html, body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-        /* Mobile-Responsive Horizontal Scrolling Tab Bar */
-        .guide-tabs-scroll {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            gap: 8px;
-            padding-bottom: 8px;
-            width: 100%;
-            max-width: 100%;
-            scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 transparent;
+        /* Hide scrollbar for clean carousel */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Frosted glass search & buttons */
+        .glass-bar {
+            background: rgba(255, 255, 255, 0.22);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
         }
-        .guide-tabs-scroll::-webkit-scrollbar { height: 4px; }
-        .guide-tabs-scroll::-webkit-scrollbar-track { background: transparent; }
-        .guide-tabs-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
+        .glass-cta {
+            background: rgba(15, 23, 42, 0.45);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .glass-cta:hover {
+            background: rgba(37, 99, 235, 0.85);
+            border-color: rgba(255, 255, 255, 0.85);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden w-full pt-safe">
+<body class="bg-[#83aedf] text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Pinned Top Container (Disclaimer + Navigation Bar locked together) -->
-    <div class="fixed top-0 left-0 right-0 z-50 shadow-sm w-full bg-white">
-        <!-- Top Disclaimer Banner -->
-        <div class="bg-amber-50 border-b border-amber-200 text-amber-900 px-3 py-1.5 text-[11px] sm:text-xs text-center font-medium leading-tight">
-            <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>
-            <strong>Disclaimer:</strong> Mamae Knows Borders is an independent informational guide. Not affiliated with any recruitment, travel, or government agency.
-        </div>
-        
-      <!-- Navigation Bar -->
-<header class="bg-[#0f3564] border-b border-sky-900/50 text-white sticky shadow-md">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-auto sm:h-20 py-3 sm:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
-        <div class="flex items-center space-x-3 cursor-pointer flex-shrink-0" onclick="closeCountryPage(); closeQAPage(); returnToMainSections();">
-            <img src="images/mkb.png" alt="Mamae Knows Borders Logo" class="w-12 h-12 object-contain flex-shrink-0 drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]">
-            <div>
-                <span class="text-xl font-extrabold tracking-tight text-white block leading-none">Mamae Knows <span class="text-sky-300">Borders</span></span>
-                <span class="text-xs text-sky-100/90 font-medium whitespace-nowrap">Coffee in hand. Passport ready. Borders made easier.</span>
-            </div>
-        </div>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center space-x-4 text-sm font-semibold text-sky-100">
-            <a href="#categories" class="whitespace-nowrap hover:text-white transition">Featured Guides</a>
-            <button onclick="openChecklistsModal()" class="whitespace-nowrap hover:text-white transition font-semibold">Essential Checklists</button>
-            <a href="directory.html" class="whitespace-nowrap hover:text-white transition text-sky-300 font-bold">Country Directory</a>
-            <button onclick="openAboutModal()" class="whitespace-nowrap hover:text-white transition font-semibold">About Mamae</button>
-        </nav>
-
-        <!-- Action Buttons -->
-        <div class="hidden sm:flex items-center space-x-2 flex-shrink-0">
-            <button onclick="openUpdatesModal()" class="whitespace-nowrap inline-flex items-center bg-sky-950/70 hover:bg-sky-950 text-sky-100 border border-sky-300/30 font-bold px-3.5 py-1.5 rounded-lg shadow-xs text-xs transition">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> 
-                Travel Updates/ <span class="ml-1.5 bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-extrabold">News</span>
-            </button>
-            <button onclick="openQAModal()" class="whitespace-nowrap bg-blue-500 hover:bg-blue-400 text-white font-semibold px-3.5 py-1.5 rounded-lg shadow-sm text-xs transition">
-                Ask a Question
-            </button>
-        </div>
-
-        <!-- Mobile Hamburger Button -->
-        <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-sky-200 text-2xl p-2 focus:outline-none">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <!-- Top Disclaimer Bar -->
+    <div class="bg-slate-900 text-slate-200 text-[11px] sm:text-xs py-2 px-4 text-center">
+        <i class="fa-solid fa-circle-info text-blue-400 mr-1.5"></i>
+        <strong>Disclaimer:</strong> Guides are for informational purposes only and do not constitute legal or immigration advice. Always verify with official embassy or government portals.
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-[#0c2a50] border-t border-sky-800/60 px-6 py-4 space-y-3 shadow-lg text-sky-100">
-        <a href="#categories" onclick="toggleMobileMenu(); closeCountryPage(); closeQAPage();" class="block text-sm font-semibold hover:text-white py-1">Featured Guides</a>
-        <button onclick="toggleMobileMenu(); openChecklistsModal();" class="w-full text-left text-sm font-semibold hover:text-white py-1">Essential Checklists</button>
-        <a href="directory.html" onclick="toggleMobileMenu();" class="block text-sm font-semibold text-sky-300 py-1 font-bold">Country Directory</a>
-        <button onclick="toggleMobileMenu(); openAboutModal();" class="w-full text-left text-sm font-semibold hover:text-white py-1">About Mamae</button>
-        <div class="pt-2 border-t border-sky-800/60 flex flex-col space-y-2">
-            <button onclick="toggleMobileMenu(); openUpdatesModal();" class="w-full bg-sky-950/70 hover:bg-sky-950 text-sky-100 border border-sky-300/30 font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center transition">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> Travel Updates / News
-            </button>
-            <button onclick="toggleMobileMenu(); openQAModal();" class="w-full text-center bg-blue-500 hover:bg-blue-400 text-white font-semibold py-2 rounded-lg text-xs transition">
-                Ask a Question
-            </button>
-        </div>
-    </div>
-</header>
-    </div>
+    <!-- Header -->
+    <header class="bg-blue-700 border-b border-blue-800 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center space-x-3 flex-shrink-0">
+                <div class="bg-white rounded-xl p-1 shadow-sm flex-shrink-0 border border-blue-200">
+                    <img src="images/mkb.png" alt="Mamae Knows Borders" class="h-10 w-10 object-contain block">
+                </div>
+                <div class="leading-tight">
+                    <span class="text-xl font-extrabold tracking-tight text-white block">Mamae Knows <span class="text-blue-200">Borders</span></span>
+                    <span class="text-xs text-blue-100 font-medium hidden sm:block">Your Global Visa & Migration Resource</span>
+                </div>
+            </a>
 
-    <!-- Spacer to offset fixed top container height -->
-    <div class="h-28 sm:h-28"></div>
+            <nav class="flex items-center space-x-2 sm:space-x-3">
+                <a href="directory.html" class="text-xs sm:text-sm font-semibold text-white hover:bg-blue-600 px-3 py-2 rounded-xl transition flex items-center">
+                    <i class="fa-solid fa-earth-asia mr-1.5"></i><span class="hidden sm:inline">Country Directory</span>
+                </a>
+                <button type="button" onclick="openAboutModal()" class="text-xs sm:text-sm font-semibold text-white hover:bg-blue-600 px-3 py-2 rounded-xl transition flex items-center">
+                    <i class="fa-solid fa-user-heart mr-1.5"></i><span class="hidden sm:inline">About Mamae</span>
+                </button>
+                <a href="qa-board.html" class="bg-white hover:bg-blue-50 text-blue-800 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition shadow-sm flex items-center">
+                    <i class="fa-solid fa-comments mr-1.5"></i> Maritess Board
+                </a>
+            </nav>
+        </div>
+    </header>
 
     <!-- Hero Section -->
-    <section class="relative bg-slate-900 text-white py-16 px-4 sm:px-8 text-center overflow-hidden">
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('images/osaka.jpg');" aria-hidden="true"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/65 via-slate-900/55 to-slate-900/80" aria-hidden="true"></div>
-        <div class="relative z-10 max-w-4xl mx-auto space-y-6">
-            <span class="inline-block bg-blue-500/30 text-blue-200 border border-blue-400/30 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider">
-                GLOBAL TRAVEL & U.S. IMMIGRATION HUB
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-                Your Journey Across Borders <br><span class="text-blue-400">Starts Here.</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-slate-200 font-normal max-w-2xl mx-auto">
-                Practical, easy-to-understand information for Filipino travelers and anyone navigating U.S. immigration pathways...
-            </p>
-            <div class="pt-2 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="directory.html" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-center flex items-center justify-center">
-                    Explore Country Directory
-                </a>
-                <a href="qa-board.html" class="bg-teal-600 hover:bg-teal-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center">
-                    <i class="fa-solid fa-comments mr-2"></i> Visit the Marites Board 🌍
-                </a>
-            </div>
-        </div>
-    </section>
+    <section class="relative w-full h-[380px] sm:h-[440px] overflow-hidden flex items-center">
+        <!-- Hero Background Image (replace src if you have a local hero image) -->
+        <img src="images/hero-bg.jpg" alt="Travel Banner"
+             onerror="this.src='https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1800&q=80'"
+             class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- Soft white/slate fade for readability -->
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/75 via-slate-900/45 to-white/40"></div>
 
-    <!-- Choose Your Path Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 mb-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- Card 1: Filipino Traveler Hub -->
-            <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition flex flex-col justify-between">
-                <div class="space-y-3">
-                    <span class="bg-cyan-100 text-cyan-800 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider inline-block">
-                        ✈️ Travel & Passports
-                    </span>
-                    <h3 class="text-2xl font-extrabold text-slate-900">Filipino Traveler Hub</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Find helpful guides on Philippine passport applications and renewals, DFA appointments, tourist visa requirements, visa-free destinations, airport procedures, and practical travel tips.
-                    </p>
-                </div>
-                <div class="pt-6">
-                    <a href="directory.html" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition">
-                        Explore Travel Guides <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card 2: U.S. Immigration Pathways -->
-            <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition flex flex-col justify-between">
-                <div class="space-y-3">
-                    <span class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider inline-block">
-                        U.S. Residency & Citizenship
-                    </span>
-                    <h3 class="text-2xl font-extrabold text-slate-900">U.S. Immigration Pathways</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Explore step-by-step informational guides covering family-based immigration, Form I-130 petitions, Form I-751 removal of conditions, Form N-400 naturalization, permanent residency, and the path to U.S. citizenship.
-                    </p>
-                </div>
-                <div class="pt-6">
-                    <a href="guide.html?id=american-dream" class="inline-flex items-center text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">
-                        View U.S. Pathways <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Dedicated Public Marites Board Page View (Hidden by default) -->
-    <div id="qaPageView" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-6 w-full">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-            <div>
-                <h2 class="text-2xl font-black text-slate-900 flex items-center">
-                    <i class="fa-solid fa-comments text-blue-600 mr-2"></i> Public Marites Board 🌍
-                </h2>
-                <p class="text-xs text-slate-500 mt-1">Real questions from fellow travelers with Mamae's verified barrio wisdom.</p>
-            </div>
-            <button onclick="closeQAPage()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center">
-                <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Home
-            </button>
-        </div>
-        <div id="transparentQAList" class="space-y-4"></div>
-    </div>
-
-    <!-- Dedicated Country Profile Page View (Hidden by default) -->
-    <section id="countryPageView" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 hidden w-full">
-        <div class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-md space-y-6">
-            <button onclick="closeCountryPage()" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition">
-                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Global Directory
-            </button>
-            <div class="flex items-center space-x-4 border-b border-slate-200 pb-6">
-                <img id="pageFlagImg" src="" alt="Flag" class="w-16 h-11 object-cover rounded-lg shadow-sm border border-slate-200">
-                <div>
-                    <h2 id="pageCountryName" class="text-3xl font-extrabold text-slate-900"></h2>
-                    <span id="pageBadge" class="inline-block mt-2 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full"></span>
-                </div>
-            </div>
-            <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
-                <h3 class="font-bold text-slate-900 text-lg">Mamae's Overview & Requirements</h3>
-                <p id="pageDescription"></p>
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-900 text-xs sm:text-sm space-y-1">
-                    <strong>⚠️ Important Disclaimer & Policy Notice:</strong> 
-                    <p>Visa rules, fees, and government policies change frequently without prior notice. Always cross-check requirements and confirm live procedures directly on the official government portal before making travel or visa commitments.</p>
-                </div>
-            </div>
-            <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-4 items-center justify-between">
-                <a id="pageOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
-                    Visit Official Government Website <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
-                </a>
-                <button onclick="openCoffeeModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-xl text-sm transition">
-                    <i class="fa-solid fa-mug-hot mr-1"></i> Buy Mamae a Coffee
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dedicated Guide Full Page View (Hidden by default) -->
-    <section id="guideFullPageView" class="py-6 sm:py-16 w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 hidden">
-        <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-md space-y-5 w-full min-w-0 overflow-hidden">
-            <button onclick="closeGuideFullPage()" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition">
-                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Featured Guides
-            </button>
-            <div class="relative h-48 sm:h-64 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm">
-                <img id="fullPageImg" src="" alt="Guide Banner" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/30 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white">
-                    <span id="fullPageBadge" class="bg-blue-600 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full uppercase w-max mb-1.5"></span>
-                    <h2 id="fullPageTitle" class="text-xl sm:text-3xl font-extrabold leading-tight"></h2>
-                    <span id="fullPageUpdated" class="text-xs text-slate-300 mt-1"></span>
-                </div>
-            </div>
-            <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed w-full min-w-0">
-                <h3 class="font-bold text-slate-950 text-base sm:text-lg">Detailed Step-by-Step Instructions</h3>
-                <div id="fullPageSteps" class="space-y-3 bg-slate-50 p-3.5 sm:p-6 rounded-2xl border border-slate-200 w-full min-w-0 overflow-hidden break-words"></div>
-                
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-                    <h4 class="font-bold text-amber-900 text-sm mb-1 flex items-center">
-                        <i class="fa-solid fa-lightbulb text-amber-600 mr-2"></i> Mamae's Real-Talk Tip:
-                    </h4>
-                    <p id="fullPageTip" class="text-xs sm:text-sm text-amber-800 leading-relaxed"></p>
-                </div>
-            </div>
-            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between">
-                <button onclick="closeGuideFullPage(); openDirectoryModal();" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition text-center flex items-center justify-center">
-                    <i class="fa-solid fa-arrow-left mr-2"></i> Return to Country Directory
-                </button>
-                <button onclick="openCoffeeModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-xl text-sm transition text-center flex items-center justify-center">
-                    <i class="fa-solid fa-mug-hot mr-1"></i> Buy Mamae a Coffee
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Guides Section -->
-    <section id="categories" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Expert Walkthroughs</span>
-            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Featured Visa & Passport Guides</h2>
-            <p class="text-slate-600 mt-2">Click any card below for simple, easy-to-follow travel guides. Policies are audited regularly.</p>
-        </div>
-        <div id="guidesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-    </section>
-
-    <!-- Buy Mamae a Coffee / Support Section -->
-<section id="coffee" class="py-16 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 border-t border-amber-200 w-full">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <img src="images/kape.png" alt="Mamae Knows Borders Coffee Logo" class="w-28 h-28 mx-auto object-contain drop-shadow-sm">
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Did This Guide Save You Stress or Agency Fees?</h2>
-        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-            <strong>Mamae Knows Borders</strong> is 100% free and independent. If these guides helped you plan your travels or understand your visa options, you can treat me to a warm cup of coffee!
-        </p>
-        <div class="pt-2 flex justify-center">
-            <button onclick="openCoffeeModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition flex items-center gap-2.5 text-base">
-                <img src="images/kape.png" alt="" class="w-6 h-6 object-contain">
-                Choose How to Treat Mamae (Buy Me a Coffee)
-            </button>
-        </div>
-    </div>
-</section>
-
-    <!-- Featured Guide Popup Modal -->
-    <div id="guideModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="relative h-56">
-                <img id="modalImg" src="" alt="Guide Banner" class="w-full h-full object-cover">
-                <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/60 hover:bg-black text-white w-10 h-10 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent p-6 text-white">
-                    <div class="flex items-center space-x-2 mb-1">
-                        <span id="modalBadge" class="bg-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase"></span>
-                        <span id="modalUpdated" class="bg-black/50 text-slate-200 text-[10px] font-medium px-2.5 py-0.5 rounded backdrop-blur-sm"></span>
-                    </div>
-                    <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold mt-1"></h3>
-                </div>
-            </div>
-            <div class="p-6 sm:p-8 space-y-6">
-                <p id="modalDesc" class="text-slate-600 text-sm sm:text-base"></p>
-                <div id="modalBadges" class="hidden flex-wrap gap-2"></div>
-                <div>
-                    <h4 class="font-bold text-slate-900 text-base mb-3 flex items-center">
-                        <i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Step-by-Step Guide
-                    </h4>
-                    <div id="modalSteps" class="space-y-3 text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200"></div>
-                </div>
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-                    <h4 class="font-bold text-amber-900 text-sm mb-1 flex items-center">
-                        <i class="fa-solid fa-lightbulb text-amber-600 mr-2"></i> Mamae's Real-Talk Tip:
-                    </h4>
-                    <p id="modalTip" class="text-xs sm:text-sm text-amber-800 leading-relaxed"></p>
-                </div>
-                <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-slate-700 text-xs">
-                    <strong>⚠️ Policy Disclaimer:</strong> <span id="modalDisclaimer">Mamae Knows Borders is an independent informational guide. Not affiliated with any recruitment, travel, or government agency.</span>
-                </div>
-                <div class="pt-4 border-t border-slate-200 flex justify-end">
-                    <button onclick="closeModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">Close Guide</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Essential Checklists Modal View -->
-    <div id="checklistsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
-                <h3 class="text-2xl font-extrabold text-slate-900 flex items-center">
-                    <i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Essential Pre-Departure Checklists
-                </h3>
-                <button onclick="closeChecklistsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            
-            <div class="space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
-                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 space-y-2">
-                    <h4 class="font-bold text-blue-950 text-base flex items-center">
-                        <i class="fa-solid fa-passport text-blue-600 mr-2"></i> 1. Passport & Identity Requirements
-                    </h4>
-                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
-                        <li><strong>Validity Rule:</strong> Must be valid for at least 6 months beyond your planned return date.</li>
-                        <li><strong>Condition:</strong> Unblemished passport booklet with zero tears, water damage, or loose pages.</li>
-                        <li><strong>Signatures:</strong> Ensure page 3 is signed if required by your passport version.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <h4 class="font-bold text-slate-900 text-base flex items-center">
-                        <i class="fa-solid fa-plane-departure text-blue-600 mr-2"></i> 2. Travel & Onward Proofs
-                    </h4>
-                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
-                        <li><strong>Return Ticket:</strong> Confirmed roundtrip or onward flight tickets printed out clearly.</li>
-                        <li><strong>Accommodation:</strong> Verified hotel reservations, Airbnb bookings, or official invitation letters from hosts.</li>
-                        <li><strong>Travel Insurance:</strong> Comprehensive coverage for medical emergencies (mandatory for Schengen and certain countries).</li>
-                    </ul>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
-                    <h4 class="font-bold text-amber-900 text-base flex items-center">
-                        <i class="fa-solid fa-briefcase text-blue-600 mr-2"></i> 3. Economic & Employment Ties (NAIA Check)
-                    </h4>
-                    <ul class="list-disc pl-5 space-y-1.5 text-amber-900">
-                        <li>Company ID and Certificate of Employment (COE) with salary details.</li>
-                        <li>Approved leave of absence form from your employer.</li>
-                        <li>Business registration papers (DTI/SEC) or school enrollment documents if applicable.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-                <button onclick="closeChecklistsModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">Close Checklists</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Country Directory Modal View -->
-    <div id="directoryModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
-                <h3 class="text-2xl font-extrabold text-slate-900">Global Destinations Directory</h3>
-                <button onclick="closeDirectoryModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="space-y-4">
-                <div class="max-w-2xl mx-auto mb-6 space-y-4">
-                    <div class="flex flex-wrap justify-center gap-2">
-                        <button onclick="filterByPurpose('all')" id="btn-all" class="purpose-btn bg-blue-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-sm">All Destinations</button>
-                        <button onclick="filterByPurpose('tourist')" id="btn-tourist" class="purpose-btn bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-slate-300">✈️ Travel & Tourism</button>
-                        <button onclick="filterByPurpose('immigration')" id="btn-immigration" class="purpose-btn bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-slate-300">🧳 Immigration & Long-Term</button>
-                    </div>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </span>
-                        <input type="text" id="countrySearch" onkeyup="filterCountries()" placeholder="Search any country (e.g. Japan, Canada, UAE)..." class="w-full bg-white border border-slate-300 rounded-2xl pl-11 pr-4 py-3.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                    </div>
-                </div>
-
-                <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Asia -->
-                    <div class="continent-card bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                            <h3 class="text-lg font-bold text-slate-900 flex items-center">
-                                <i class="fa-solid fa-earth-asia text-blue-600 mr-2"></i> Asia
-                            </h3>
-                            <span class="text-[10px] font-semibold text-slate-400 bg-slate-200 px-2 py-0.5 rounded">Updated: Oct 2026</span>
-                        </div>
-                        <ul class="country-list space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="japan" data-purpose="tourist" onclick="openCountryPage('Japan', 'https://flagcdn.com/w40/jp.png', 'Visa Required (Tourist Visa / e-Visa)', 'Japan offers incredible tourism experiences. Philippine passport holders require a tourist visa processed through accredited agencies, or e-Visas if eligible.', 'https://www.ph.emb-japan.go.jp')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/jp.png" alt="Japan Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Japan</strong></span> 
-                                <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa Required</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="singapore" data-purpose="tourist" onclick="openCountryPage('Singapore', 'https://flagcdn.com/w40/sg.png', 'Visa-Free (30 Days)', 'Enjoy up to 30 days of visa-free entry for tourism. Ensure your passport has 6 months validity and a confirmed return ticket.', 'https://www.ica.gov.sg')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/sg.png" alt="Singapore Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Singapore</strong></span> 
-                                <span class="bg-teal-100 text-teal-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa-Free (30d)</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="south korea" data-purpose="tourist" onclick="openCountryPage('South Korea', 'https://flagcdn.com/w40/kr.png', 'Tourist Visa Required', 'Explore Seoul and Busan! PH passport holders require a tourist visa, except for direct entry to Jeju Island under specific conditions.', 'https://overseas.mofa.go.kr')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/kr.png" alt="South Korea Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>South Korea</strong></span> 
-                                <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa Required</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="taiwan" data-purpose="tourist" onclick="openCountryPage('Taiwan', 'https://flagcdn.com/w40/tw.png', 'Visa-Free / ROC Cert (14 Days)', 'Enjoy up to 14 days visa-free entry. Complete the online ROC Travel Authorization Certificate prior to your flight.', 'https://www.boca.gov.tw')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/tw.png" alt="Taiwan Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Taiwan</strong></span> 
-                                <span class="bg-teal-100 text-teal-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa-Free (14d)</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="thailand" data-purpose="tourist" onclick="openCountryPage('Thailand', 'https://flagcdn.com/w40/th.png', 'Visa-Free (60 Days)', 'Thailand offers up to 60 days visa-free entry for Philippine passport holders traveling for tourism.', 'https://mfa.go.th')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/th.png" alt="Thailand Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Thailand</strong></span> 
-                                <span class="bg-teal-100 text-teal-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa-Free (60d)</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="united arab emirates uae" data-purpose="immigration" onclick="openCountryPage('United Arab Emirates', 'https://flagcdn.com/w40/ae.png', 'Employment Visa / Tourist Visa Required', 'A major hub for Overseas Filipino Workers (OFWs). Requires proper employment contract verification via DMW/Migrant Workers Office or tourist visa.', 'https://u.ae')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>United Arab Emirates</strong></span> 
-                                <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Employment / Visa</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Europe -->
-                    <div class="continent-card bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                            <h3 class="text-lg font-bold text-slate-900 flex items-center">
-                                <i class="fa-solid fa-earth-europe text-blue-600 mr-2"></i> Europe
-                            </h3>
-                            <span class="text-[10px] font-semibold text-slate-400 bg-slate-200 px-2 py-0.5 rounded">Updated: Oct 2026</span>
-                        </div>
-                        <ul class="country-list space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="france" data-purpose="tourist" onclick="openCountryPage('France', 'https://flagcdn.com/w40/fr.png', 'Schengen Visa Required', 'Visit Paris and the French Riviera. Requires a Schengen tourist visa with comprehensive travel insurance and flight itineraries.', 'https://france-visas.gouv.fr')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>France</strong></span> 
-                                <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Schengen Visa</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="spain" data-purpose="tourist" onclick="openCountryPage('Spain', 'https://flagcdn.com/w40/es.png', 'Schengen Visa Required', 'Explore rich history and culture in Spain. PH passport holders apply via BLS International for a Schengen visa.', 'https://exteriores.gob.es')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/es.png" alt="Spain Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Spain</strong></span> 
-                                <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Schengen Visa</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="united kingdom uk" data-purpose="tourist" onclick="openCountryPage('United Kingdom', 'https://flagcdn.com/w40/gb.png', 'Standard Visitor Visa Required', 'Visit London and the UK countryside. Requires an online Standard Visitor Visa application and biometrics appointment.', 'https://gov.uk/standard-visitor')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>United Kingdom</strong></span> 
-                                <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visitor Visa</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Americas -->
-                    <div class="continent-card bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                            <h3 class="text-lg font-bold text-slate-900 flex items-center">
-                                <i class="fa-solid fa-earth-americas text-blue-600 mr-2"></i> Americas
-                            </h3>
-                            <span class="text-[10px] font-semibold text-slate-400 bg-slate-200 px-2 py-0.5 rounded">Updated: Oct 2026</span>
-                        </div>
-                        <ul class="country-list space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="canada" data-purpose="immigration" onclick="openCountryPage('Canada', 'https://flagcdn.com/w40/ca.png', 'Visitor Visa / Express Entry / Work Permit', 'Popular destination for permanent residency and work. Explore Express Entry pathways and visitor visas via the IRCC portal.', 'https://canada.ca')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Canada</strong></span> 
-                                <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Visa / Immigration</span>
-                            </li>
-                            <li class="country-item flex justify-between items-center cursor-pointer hover:bg-blue-100 p-2 rounded-xl transition" data-name="united states us usa" data-purpose="immigration" onclick="openCountryPage('United States', 'https://flagcdn.com/w40/us.png', 'B1/B2 Tourist Visa or Immigrant Pathways', 'Requires a B1/B2 tourist visa or legal immigrant visa petitions (family or employment-based) managed via USCIS.', 'https://uscis.gov')">
-                                <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/us.png" alt="US Flag" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>United States</strong></span> 
-                                <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">B1/B2 / Green Card</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-                <button onclick="closeDirectoryModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">Close Directory</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Q&A Modal View -->
-    <div id="qaModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
-                <h3 class="text-2xl font-extrabold text-slate-900">Traveler Community Hub & Q&A</h3>
-                <button onclick="closeQAModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
-                    <h4 class="text-lg font-bold text-slate-900 flex items-center">
-                        <i class="fa-solid fa-paper-plane text-blue-600 mr-2"></i> Send a Question to Mamae
-                    </h4>
-                    <form id="qaFormModal" onsubmit="handleFormSubmit(event)" class="space-y-4">
-                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-amber-900 text-xs flex items-center space-x-2">
-                            <i class="fa-solid fa-mug-hot text-amber-600 text-lg"></i>
-                            <div>
-                                <span class="font-bold">Got travel questions or visa woes?</span> Ask Mamae or let’s marites! We keep secrets safe or share wisdom within the barrio.
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Name / Nickname</label>
-                                <input type="text" id="qaName" name="name" required placeholder="e.g. Marites from Manila" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Location / Where from?</label>
-                                <input type="text" id="qaLocation" name="location" required placeholder="e.g. Cavite / Dubai" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Email <span id="emailReqLabel" class="text-slate-400 font-normal">(Optional for Public, Required for Private)</span></label>
-                            <input type="email" id="qaEmail" name="email" placeholder="your.email@example.com" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Question / Chika</label>
-                            <textarea id="qaMessage" name="message" rows="3" required placeholder="Ano ba talaga status ng visa-free entry? Paano kung..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                        </div>
-
-                        <div class="space-y-2 pt-1">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Choose Your Vibe:</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <label class="flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-blue-400 transition">
-                                    <input type="radio" name="privacy_mode" value="public" checked onclick="toggleEmailRequirement(false)" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
-                                    <span class="ml-2.5 text-xs font-bold text-slate-800">🌍 Public Marites Board <span class="block font-normal text-slate-500 text-[11px]">Visible to all travelers as reference</span></span>
-                                </label>
-                                <label class="flex items-center p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-blue-400 transition">
-                                    <input type="radio" name="privacy_mode" value="private" onclick="toggleEmailRequirement(true)" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
-                                    <span class="ml-2.5 text-xs font-bold text-slate-800">🔒 Secret Chika (Private) <span class="block font-normal text-slate-500 text-[11px]">Email required, sent to Mamae only</span></span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
-                            Submit to Mamae <i class="fa-solid fa-paper-plane ml-1"></i>
-                        </button>
-                    </form>
-                </div>
-                <div class="space-y-4">
-                    <div class="flex justify-between items-center">
-                        <h4 class="text-lg font-bold text-slate-900 flex items-center">
-                            <i class="fa-solid fa-comments text-blue-600 mr-2"></i> Recent Barrio Questions
-                        </h4>
-                    </div>
-                    <div id="publicQABoard" class="space-y-3 max-h-[50vh] overflow-y-auto pr-1"></div>
-                </div>
-            </div>
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-                <button onclick="closeQAModal()" class="bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl text-sm">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Travel Updates & Policy News Modal View -->
-    <div id="updatesModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-blue-100 text-blue-700 p-2.5 rounded-xl">
-                        <i class="fa-solid fa-bullhorn text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-extrabold text-slate-900 leading-none">Travel Updates & News</h3>
-                        <span class="text-xs text-slate-500 font-medium">Audited & Verified for Filipino Travelers</span>
-                    </div>
-                </div>
-                <button onclick="closeUpdatesModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="space-y-4 text-slate-700 text-xs sm:text-sm">
-                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 space-y-2.5">
-                    <h4 class="font-bold text-blue-950 text-sm flex items-center">
-                        <i class="fa-solid fa-link text-blue-600 mr-2"></i> Official Portals & Trusted Resources
-                    </h4>
-                    <p class="text-slate-600 text-xs leading-relaxed">
-                        Always cross-check live entry rules, arrival registrations, and media releases directly through verified official portals before departure:
-                    </p>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs font-semibold">
-                        <li>
-                            <a href="https://etravel.gov.ph/entry-guidelines" target="_blank" rel="noopener noreferrer" class="flex items-center p-2 bg-white rounded-xl border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition shadow-xs">
-                                <i class="fa-solid fa-plane-departure mr-2"></i> eTravel Entry Guidelines
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://philippinetourismusa.com/" target="_blank" rel="noopener noreferrer" class="flex items-center p-2 bg-white rounded-xl border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition shadow-xs">
-                                <i class="fa-solid fa-earth-americas mr-2"></i> Philippine Tourism USA
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://philippinetourismusa.com/news-and-media-releases/" target="_blank" rel="noopener noreferrer" class="flex items-center p-2 bg-white rounded-xl border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition shadow-xs">
-                                <i class="fa-solid fa-newspaper mr-2"></i> Tourism News & Media
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.nbcnews.com/select/lifestyle/travel" target="_blank" rel="noopener noreferrer" class="flex items-center p-2 bg-white rounded-xl border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition shadow-xs">
-                                <i class="fa-solid fa-compass mr-2"></i> NBC News Lifestyle & Travel
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <div class="flex justify-between items-center">
-                        <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Policy Audit</span>
-                        <span class="text-xs text-slate-400">October 2026</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">Global Directory & Visa Requirements Audited</h4>
-                    <p class="text-slate-600 leading-relaxed">
-                        All active guides, including Japan tourist visas, Taiwan visa-free rules, and ASEAN entry checklists, have been thoroughly reviewed and updated for late 2026 travel conditions.
-                    </p>
-                </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-                <button onclick="closeUpdatesModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">Close Updates</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- About Me Modal View -->
-    <div id="aboutModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
-                <h3 class="text-2xl font-extrabold text-slate-900">About Mamae</h3>
-                <button onclick="closeAboutModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-6 items-center">
-                <div class="w-40 h-40 flex-shrink-0 rounded-2xl overflow-hidden shadow-md border-2 border-slate-100 relative">
-                    <img src="mamae.jpeg" alt="Bulacan to Global Borders" class="w-full h-full object-cover">
-                </div>
-                <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
-                    <div class="flex items-center space-x-2 text-pink-600">
-                        <i class="fa-solid fa-heart"></i>
-                        <h4 class="text-xl font-extrabold text-slate-900">Hi, I’m Mamae!</h4>
-                    </div>
-                    <p>
-                        I grew up in a small town in Bulacan, Philippines, dreaming of Middle-earth and collecting passport stamps until my passport begged for mercy.
-                    </p>
-                    <p>
-                        At 20, I survived the legendary 3:00 AM Manila stampede just to process my good old green Philippine passport—all on my own. By 21, I was already navigating life as an OFW, learning one important lesson early: bureaucracy loves paperwork almost as much as Filipinos love a good serving of adobo and lumpia.
-                    </p>
-                    <p>
-                        That’s why I created <strong>Mamae Knows Borders</strong>. To share what I've learned, simplify the complicated, and help fellow travelers navigate life across borders.
-                    </p>
-                    <p class="font-bold text-slate-900">
-                        Hindi madali, pero kaya natin! Let’s navigate the world one passport stamp at a time.🌍✨
-                    </p>
-                </div>
-            </div>
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-                <button onclick="closeAboutModal()" class="bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl text-sm">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Privacy-First Support Modal -->
-    <div id="coffeeModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div class="bg-gradient-to-r from-amber-400 to-orange-400 p-6 text-slate-900 flex justify-between items-center">
-                <div class="flex items-center space-x-3">
-                    <img src="images/kape.png" alt="Mamae Knows Borders Coffee Logo" class="w-12 h-12 object-contain flex-shrink-0 drop-shadow-[0_0_6px_rgba(255,255,255,0.5)]">
-                    <div>
-                        <h3 class="text-xl font-extrabold leading-none">Treat Mamae to a Coffee</h3>
-                        <span class="text-xs font-semibold text-slate-800">100% Anonymous & Secure</span>
-                    </div>
-                </div>
-                <button onclick="closeCoffeeModal()" class="bg-black/10 hover:bg-black/20 text-slate-900 w-9 h-9 rounded-full flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Thank you for supporting <strong>Mamae Knows Borders</strong>! Choose your preferred way to send support:
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl space-y-5">
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight drop-shadow">
+                    Your journey across borders starts here.
+                </h1>
+                <p class="text-sm sm:text-lg text-slate-100 font-medium leading-relaxed drop-shadow">
+                    Practical, easy-to-understand guides for Filipino travelers and anyone navigating US immigration pathways.
                 </p>
-                
-                <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex items-center justify-between">
-                    <div class="space-y-1 pr-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Global / US</span>
-                        <h4 class="font-bold text-slate-900 text-sm">Buy Me a Coffee Link</h4>
-                    </div>
-                    <a href="https://www.buymeacoffee.com/mamaeknowsborders" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
-                        Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                    </a>
+
+                <!-- Transparent Frosted Search Bar -->
+                <form onsubmit="handleHeroSearch(event)" class="relative max-w-xl pt-1">
+                    <span class="absolute inset-y-0 left-0 top-1 pl-4 flex items-center pointer-events-none text-white/90">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input
+                        type="text"
+                        id="heroCountrySearch"
+                        onkeyup="filterCarousel()"
+                        placeholder="Search a country or guide (e.g., Japan, Taiwan, Singapore, US)..."
+                        class="glass-bar w-full rounded-2xl py-3.5 pl-11 pr-28 text-sm sm:text-base text-white placeholder-white/85 focus:outline-none focus:ring-2 focus:ring-white/80 shadow-lg"
+                    >
+                    <button type="submit" class="absolute right-2 top-3 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shadow">
+                        Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex-grow space-y-10">
+
+        <!-- SECTION 1: Country Guides Carousel (4 portrait cards visible on desktop) -->
+        <section class="relative bg-white/75 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-800">
+                    <i class="fa-solid fa-earth-asia text-blue-600 mr-2"></i>Country Guides
+                </h2>
+                <a href="directory.html" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center">
+                    View All <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </a>
+            </div>
+
+            <div class="relative">
+                <!-- Left Arrow -->
+                <button onclick="scrollCarousel(-1)" aria-label="Previous guides"
+                    class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg border border-slate-200 absolute -left-5 top-1/2 -translate-y-1/2 z-20 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- 4-Card Portrait Track -->
+                <div id="countryCarousel" class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2">
+
+                    <!-- Card 1: Japan -->
+                    <article data-search="japan tourist visa" class="group relative flex-shrink-0 w-[78%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-[380px] rounded-2xl overflow-hidden shadow-md snap-start">
+                        <img src="images/japan.jpg" alt="Japan Tourist Visa Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">Japan Tourist Visa</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">Step-by-step requirements, accredited agencies, and show-money tips for Filipino applicants.</p>
+                            </div>
+                            <a href="guide.html?id=japan-tourist-visa" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Taiwan -->
+                    <article data-search="taiwan visa free" class="group relative flex-shrink-0 w-[78%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-[380px] rounded-2xl overflow-hidden shadow-md snap-start">
+                        <img src="images/taiwan.jpg" alt="Taiwan Visa-Free Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1508248467877-aec1b08de376?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">Taiwan Visa-Free</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">14-day visa-free entry rules, immigration essentials, and arrival card reminders.</p>
+                            </div>
+                            <a href="guide.html?id=taiwan-visafree" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Singapore & ASEAN -->
+                    <article data-search="singapore thailand asean visa free" class="group relative flex-shrink-0 w-[78%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-[380px] rounded-2xl overflow-hidden shadow-md snap-start">
+                        <img src="images/singapore.jpg" alt="Singapore & ASEAN Visa-Free Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">Singapore & ASEAN</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">Visa-free entry rules for Singapore, Thailand, and neighboring ASEAN destinations.</p>
+                            </div>
+                            <a href="guide.html?id=visa-free-asean" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: US Tourist Visa (B1/B2) -->
+                    <article data-search="united states usa b1 b2 tourist visa" class="group relative flex-shrink-0 w-[78%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-[380px] rounded-2xl overflow-hidden shadow-md snap-start">
+                        <img src="images/usa.jpg" alt="US Tourist Visa Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">US Tourist Visa</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">B1/B2 DS-160 prep, interview tips, and strong-ties checklist for Manila applicants.</p>
+                            </div>
+                            <a href="guide.html?id=us-b1b2-visa" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 5: Canada (reveals on scroll/arrow) -->
+                    <article data-search="canada tourist visa eta" class="group relative flex-shrink-0 w-[78%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-[380px] rounded-2xl overflow-hidden shadow-md snap-start">
+                        <img src="images/canada.jpg" alt="Canada Visa Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">Canada Visitor Visa</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">Explore visitor visa and eTA pathways through the full destinations directory.</p>
+                            </div>
+                            <a href="directory.html" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+
                 </div>
 
-                <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="space-y-1 pr-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded">Philippines</span>
-                            <h4 class="font-bold text-slate-900 text-sm">GCash QR Code</h4>
-                            <p class="text-xs text-slate-500">Scan or save to pay via GCash</p>
+                <!-- Right Arrow -->
+                <button onclick="scrollCarousel(1)" aria-label="Next guides"
+                    class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg border border-slate-200 absolute -right-5 top-1/2 -translate-y-1/2 z-20 transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: US Immigration & Philippine Passport (2-Pair Side-by-Side Layout) -->
+        <section class="bg-white/75 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-8 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- Pair 1: US Immigration Pathways -->
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-stretch">
+                    <!-- Left Stacked Interactive Links -->
+                    <div class="sm:col-span-2 bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-col justify-center space-y-2.5 shadow-inner">
+                        <div class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-2 rounded-xl text-center">
+                            US Immigration
                         </div>
-                    </div>
-                    <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col items-center justify-center space-y-2">
-                        <a href="mamae-qr.jpeg" target="_blank" rel="noopener noreferrer" class="group relative block overflow-hidden rounded-lg transition transform hover:scale-[1.02]" title="Click to view full size">
-                            <img src="mamae-qr.jpeg" alt="Mamae GCash QR" class="w-48 h-auto object-contain shadow-xs">
-                            <div class="absolute inset-0 bg-blue-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                                <span class="bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
-                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Click to Zoom / Save
-                                </span>
-                            </div>
+                        <a href="guide.html?id=us-b1b2-visa" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-plane-departure mr-2"></i> B1 / B2 Visa
+                        </a>
+                        <a href="guide.html?id=american-dream" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-flag-usa mr-2"></i> I-130 / Green Card
+                        </a>
+                        <a href="qa-board.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-comments mr-2"></i> Ask Maritess
                         </a>
                     </div>
+
+                    <!-- Right Portrait Photo Card -->
+                    <article class="group relative sm:col-span-3 h-[340px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/passport-us.jpg" alt="US Immigration & Passport Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1544717305-996b815c338c?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">US Immigration Pathway</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">From B1/B2 interviews to I-130 family petitions and checklist tracking.</p>
+                            </div>
+                            <a href="guide.html?id=american-dream" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pair 2: Philippine Passport & Traveler Essentials -->
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-stretch">
+                    <!-- Left Stacked Interactive Links -->
+                    <div class="sm:col-span-2 bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-col justify-center space-y-2.5 shadow-inner">
+                        <div class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-2 rounded-xl text-center">
+                            PH Passport
+                        </div>
+                        <a href="guide.html?id=ph-passport" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-passport mr-2"></i> New / Renewal
+                        </a>
+                        <a href="guide.html?id=visa-free-asean" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-globe mr-2"></i> Visa-Free Trips
+                        </a>
+                        <a href="directory.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-map-location-dot mr-2"></i> All Destinations
+                        </a>
+                    </div>
+
+                    <!-- Right Portrait Photo Card -->
+                    <article class="group relative sm:col-span-3 h-[340px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/philippines.jpg" alt="Philippine Passport Application Guide"
+                             onerror="this.src='https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80'"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-2">
+                                <h3 class="text-xl font-extrabold text-white drop-shadow">Philippine Passport Application Guide</h3>
+                                <p class="text-xs text-slate-100 leading-relaxed drop-shadow">DFA appointment tips, required documents, and renewal reminders.</p>
+                            </div>
+                            <a href="guide.html?id=ph-passport" class="glass-cta block w-full text-white font-bold text-xs py-2.5 px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (kept with Mamae Coffee & Copyright) -->
+    <footer class="bg-slate-900 text-slate-300 py-8 px-4 text-center space-y-4">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="openAboutModal()"
+                class="inline-flex items-center bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition border border-slate-700">
+                <i class="fa-solid fa-user-heart mr-2 text-rose-400"></i> About Mamae
+            </button>
+            <button type="button" onclick="if(typeof openCoffeeModal === 'function') openCoffeeModal();"
+                class="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow">
+                <i class="fa-solid fa-mug-hot mr-2"></i> Buy Mamae a Coffee
+            </button>
+        </div>
+        <p class="text-xs text-slate-400">&copy; 2026 Mamae Knows Borders. All rights reserved.</p>
+    </footer>
+
+    <!-- About Mamae Modal (with subtle compass.png watermark & bottom branding) -->
+    <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#83aedf]/80 backdrop-blur-sm transition-opacity duration-300">
+        <!-- Modal Card Container -->
+        <div class="relative overflow-hidden bg-[#faf9f6] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-white/60">
+
+            <!-- Subtle Logo Watermark Background (centered compass.png) -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 opacity-[0.06] overflow-hidden">
+                <img src="images/compass.png" alt="" aria-hidden="true" class="w-80 sm:w-[420px] h-auto object-contain">
+            </div>
+
+            <!-- Bottom Watermark Typography (behind Close button, matching mockup) -->
+            <div class="pointer-events-none select-none absolute bottom-3 left-0 right-0 flex items-end justify-center gap-2 z-0 opacity-[0.08] px-4 leading-none">
+                <span class="font-black text-5xl sm:text-7xl tracking-tighter text-slate-900">MAMAE</span>
+                <div class="flex flex-col font-black text-xl sm:text-3xl tracking-tight text-slate-900 leading-[0.88] pb-1">
+                    <span>KNOWS</span>
+                    <span>BORDERS</span>
+                </div>
+            </div>
+
+            <!-- Interactive Content Layer -->
+            <div class="relative z-10 flex flex-col space-y-5">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">About Mamae</h3>
+                    <button type="button" onclick="closeAboutModal()" class="text-slate-500 hover:text-slate-800 p-1.5 rounded-full hover:bg-slate-200/60 transition" aria-label="Close modal">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center py-1">
+                    <!-- Left Thumbnail Photo -->
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0 rounded-2xl overflow-hidden shadow-md border border-slate-200/80">
+                        <img src="images/about-mamae.jpg" alt="Mamae's Travels"
+                             onerror="this.src='https://images.unsplash.com/photo-1544717305-996b815c338c?auto=format&fit=crop&w=400&q=80'"
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Right Story Content -->
+                    <div class="flex-1 space-y-3.5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-1.5">
+                            <span class="text-red-500">❤️</span> Hi, I'm Mamae!
+                        </h4>
+                        <p>
+                            I grew up in a small town in Bulacan, Philippines, dreaming of Middle-earth and collecting passport stamps until my passport begged for mercy.
+                        </p>
+                        <p>
+                            At 20, I survived the legendary 3:00 AM Manila stampede just to process my good old green Philippine passport—all on my own. By 21, I was already navigating life as an OFW, learning one important lesson early: bureaucracy loves paperwork almost as much as Filipinos love a good serving of adobo and lumpia.
+                        </p>
+                        <p>
+                            That's why I created <strong class="font-bold text-slate-900">Mamae Knows Borders</strong>. To share what I've learned, simplify the complicated, and help fellow travelers navigate life across borders.
+                        </p>
+                        <p class="font-bold text-slate-900">
+                            Hindi madali, pero kaya natin! Let's navigate the world one passport stamp at a time. 🌏✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="flex justify-end pt-4">
+                    <button type="button" onclick="closeAboutModal()" class="bg-[#1e2433] hover:bg-slate-900 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition shadow-md">
+                        Close
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer Update -->
-    <footer class="bg-slate-900 text-white py-12 text-center text-xs text-slate-400 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 space-y-3">
-            <p class="text-sm font-bold text-slate-200">Mamae Knows Borders</p>
-            <p class="max-w-md mx-auto leading-relaxed">
-                Empowering Filipino travelers with real-world passport guides, and supporting global residents through every step of the U.S. immigration journey.
-            </p>
-            <p class="pt-4 border-t border-slate-800">© 2026 Mamae Knows Borders. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- JavaScript & Scripts -->
+    <!-- Scripts -->
     <script src="js/data.js"></script>
+    <script src="js/coffee-modal.js"></script>
     <script>
-        
-        function renderGuides() {
-            const grid = document.getElementById('guidesGrid');
-            if (!grid) return;
-            grid.innerHTML = guides.map((g) => `
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition duration-200 group">
-                    <div class="h-48 relative overflow-hidden cursor-pointer" onclick="location.href='guide.html?id=${g.id}'">
-                        <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-5 text-white">
-                            <div class="flex justify-between items-center mb-1.5">
-                                <span class="bg-blue-600/95 text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">${g.badge}</span>
-                                <span class="text-[10px] font-medium bg-black/50 text-slate-200 px-2.5 py-0.5 rounded backdrop-blur-sm">Updated: ${g.lastUpdated}</span>
-                            </div>
-                            <h3 class="text-lg font-extrabold leading-snug">${g.title}</h3>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
-                        <p class="text-sm text-slate-600">${g.shortDesc}</p>
-                        <div class="pt-3 border-t border-slate-100">
-                            <a href="guide.html?id=${g.id}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition text-center w-full block">
-                                <i class="fa-solid fa-book-open mr-1"></i> Read Full Guide
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+        function scrollCarousel(direction) {
+            const track = document.getElementById('countryCarousel');
+            if (!track) return;
+            const scrollAmount = Math.max(track.clientWidth * 0.75, 280);
+            track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
         }
 
-        function openGuideModal(index) {
-            const g = guides[index];
-            document.getElementById('modalImg').src = g.image;
-            document.getElementById('modalBadge').innerText = g.badge;
-            document.getElementById('modalUpdated').innerText = 'Updated: ' + g.lastUpdated;
-            document.getElementById('modalTitle').innerText = g.title;
-            document.getElementById('modalDesc').innerText = g.shortDesc;
-            document.getElementById('modalTip').innerHTML = g.tip;
-
-            const badgesContainer = document.getElementById('modalBadges');
-            if (g.quickBadges && g.quickBadges.length > 0) {
-                badgesContainer.innerHTML = g.quickBadges.map(badge => `
-                    <span class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">${badge}</span>
-                `).join('');
-                badgesContainer.classList.remove('hidden');
-                badgesContainer.classList.add('flex');
-            } else {
-                badgesContainer.classList.add('hidden');
-            }
-            
-            document.getElementById('modalSteps').innerHTML = g.steps.map((step, idx) => {
-                const title = typeof step === 'object' ? step.title : `Step ${idx + 1}`;
-                const body = typeof step === 'object' ? step.body : step;
-                return `
-                    <div class="flex items-start space-x-3 pb-3 border-b border-slate-200/60 last:border-0 last:pb-0">
-                        <div class="bg-blue-600 text-white font-bold text-xs w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5">${idx + 1}</div>
-                        <div class="flex-grow text-sm leading-relaxed">
-                            <strong class="text-slate-900 block mb-0.5">${title}</strong>
-                            <span>${body}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const modal = document.getElementById('guideModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('guideModal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-        }
-
-        let currentPurpose = 'all';
-        function filterByPurpose(purpose) {
-            currentPurpose = purpose;
-            document.querySelectorAll('.purpose-btn').forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-                btn.classList.add('bg-white', 'text-slate-700', 'font-semibold');
-            });
-            const activeBtn = document.getElementById('btn-' + purpose);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-slate-700', 'font-semibold');
-                activeBtn.classList.add('bg-blue-600', 'text-white', 'font-bold');
-            }
-            filterCountries();
-        }
-
-        function filterCountries() {
-            const searchInput = document.getElementById('countrySearch');
-            if (!searchInput) return;
-            const input = searchInput.value.toLowerCase();
-            const cards = document.querySelectorAll('.continent-card');
-
+        function filterCarousel() {
+            const input = (document.getElementById('heroCountrySearch').value || '').toLowerCase().trim();
+            const cards = document.querySelectorAll('#countryCarousel article');
             cards.forEach(card => {
-                const items = card.querySelectorAll('.country-item');
-                let matchFound = false;
-
-                items.forEach(item => {
-                    const countryName = item.getAttribute('data-name');
-                    const purpose = item.getAttribute('data-purpose');
-                    const matchesSearch = countryName.includes(input);
-                    const matchesPurpose = (currentPurpose === 'all' || purpose === currentPurpose);
-
-                    if (matchesSearch && matchesPurpose) {
-                        item.style.display = 'flex';
-                        matchFound = true;
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
-                card.style.display = matchFound ? 'block' : 'none';
+                const hay = (card.getAttribute('data-search') + ' ' + card.innerText).toLowerCase();
+                card.style.display = hay.includes(input) ? '' : 'none';
             });
         }
 
-        function openChecklistsModal() {
-            const modal = document.getElementById('checklistsModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const q = (document.getElementById('heroCountrySearch').value || '').trim();
+            if (q) {
+                const carousel = document.getElementById('countryCarousel');
+                if (carousel) carousel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                filterCarousel();
             }
-        }
-
-        function closeChecklistsModal() {
-            const modal = document.getElementById('checklistsModal');
-            if (modal) {
-                modal.classList.remove('flex');
-                modal.classList.add('hidden');
-            }
-        }
-
-        function openDirectoryModal() {
-            document.getElementById('directoryModal').classList.remove('hidden');
-            document.getElementById('directoryModal').classList.add('flex');
-        }
-
-        function closeDirectoryModal() {
-            document.getElementById('directoryModal').classList.remove('flex');
-            document.getElementById('directoryModal').classList.add('hidden');
-        }
-
-        function openCountryPage(name, flagUrl, badgeText, description, url) {
-            const lowerName = name.toLowerCase();
-            let foundIndex = guides.findIndex(g => g.title.toLowerCase().includes(lowerName) || g.badge.toLowerCase().includes(lowerName));
-            
-            if (foundIndex !== -1) {
-                closeDirectoryModal();
-                openGuideFullPage(foundIndex);
-            } else {
-                document.getElementById('pageFlagImg').src = flagUrl;
-                document.getElementById('pageCountryName').innerText = name;
-                document.getElementById('pageBadge').innerText = badgeText;
-                document.getElementById('pageDescription').innerText = description;
-                document.getElementById('pageOfficialLink').href = url;
-
-                closeDirectoryModal();
-                
-                document.querySelector('section.relative.bg-slate-900').classList.add('hidden');
-                document.getElementById('categories').classList.add('hidden');
-                document.getElementById('coffee').classList.add('hidden');
-
-                const pageView = document.getElementById('countryPageView');
-                pageView.classList.remove('hidden');
-                pageView.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function closeCountryPage() {
-            document.getElementById('countryPageView').classList.add('hidden');
-            document.querySelector('section.relative.bg-slate-900').classList.remove('hidden');
-            document.getElementById('categories').classList.remove('hidden');
-            document.getElementById('coffee').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openCoffeeModal() {
-            document.getElementById('coffeeModal').classList.remove('hidden');
-            document.getElementById('coffeeModal').classList.add('flex');
-        }
-
-        function closeCoffeeModal() {
-            document.getElementById('coffeeModal').classList.remove('flex');
-            document.getElementById('coffeeModal').classList.add('hidden');
-        }
-
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        }
-
-        function returnToMainSections() {
-            closeCountryPage();
-            closeModal();
-            closeDirectoryModal();
-            closeChecklistsModal();
-            closeCoffeeModal();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openQAModal() {
-            document.getElementById('qaModal').classList.remove('hidden');
-            document.getElementById('qaModal').classList.add('flex');
-        }
-
-        function closeQAModal() {
-            document.getElementById('qaModal').classList.remove('flex');
-            document.getElementById('qaModal').classList.add('hidden');
         }
 
         function openAboutModal() {
-            document.getElementById('aboutModal').classList.remove('hidden');
-            document.getElementById('aboutModal').classList.add('flex');
+            const modal = document.getElementById('aboutModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeAboutModal() {
-            document.getElementById('aboutModal').classList.remove('flex');
-            document.getElementById('aboutModal').classList.add('hidden');
+            const modal = document.getElementById('aboutModal');
+            if (!modal) return;
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
         }
 
-        function openUpdatesModal() {
-            document.getElementById('updatesModal').classList.remove('hidden');
-            document.getElementById('updatesModal').classList.add('flex');
-        }
-
-        function closeUpdatesModal() {
-            document.getElementById('updatesModal').classList.remove('flex');
-            document.getElementById('updatesModal').classList.add('hidden');
-        }
-
-        function toggleEmailRequirement(isPrivate) {
-            const emailInput = document.getElementById('qaEmail');
-            const emailLabel = document.getElementById('emailReqLabel');
-            if (isPrivate) {
-                emailInput.setAttribute('required', 'true');
-                emailLabel.textContent = '(Required for Private Reply)';
-                emailLabel.className = 'text-red-500 font-bold';
-            } else {
-                emailInput.removeAttribute('required');
-                emailLabel.textContent = '(Optional for Public)';
-                emailLabel.className = 'text-slate-400 font-normal';
-            }
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('qaName').value;
-            const location = document.getElementById('qaLocation').value;
-            const email = document.getElementById('qaEmail').value;
-            const message = document.getElementById('qaMessage').value;
-            const privacyMode = document.querySelector('input[name="privacy_mode"]:checked').value;
-
-            if (privacyMode === 'public') {
-                const newQuestion = {
-                    id: Date.now(),
-                    author: `${name}, ${location}`,
-                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    question: message,
-                    answer: "Pending Mamae's verified response..."
-                };
-
-                let savedQuestions = JSON.parse(localStorage.getItem('mamae_qa_board') || '[]');
-                savedQuestions.unshift(newQuestion);
-                localStorage.setItem('mamae_qa_board', JSON.stringify(savedQuestions));
-                
-                renderPublicQABoard();
-                alert("Success! Your question has been posted publicly to the Marites Board.");
-            } else {
-                alert(`Secret chika sent privately to Mamae! We will email you back at ${email}.`);
-            }
-            
-            document.getElementById('qaFormModal').reset();
-            closeQAModal();
-        }
-
-        function renderPublicQABoard() {
-            const container = document.getElementById('publicQABoard');
-            const transparentContainer = document.getElementById('transparentQAList');
-            
-            const defaultQuestions = [
-                {
-                    author: "Mark, Cavite",
-                    date: "Recent",
-                    question: "Pano po pag walang makita na available slots sa DFA online appointment?",
-                    answer: "Hi Mark! DFA usually opens new batches of slots randomly or early in the morning. Never pay fixers on Facebook! Keep checking the official portal during off-peak hours."
-                }
-            ];
-
-            let userQuestions = JSON.parse(localStorage.getItem('mamae_qa_board') || '[]');
-            const allQuestions = [...userQuestions, ...defaultQuestions];
-
-            const htmlContent = allQuestions.map(q => `
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-                    <div class="flex justify-between items-center text-xs text-slate-500">
-                        <span class="font-bold text-slate-800"><i class="fa-solid fa-user-circle text-blue-600 mr-1"></i> ${q.author}</span>
-                        <span class="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full font-semibold text-[11px]">${q.date || 'Recent'}</span>
-                    </div>
-                    <p class="text-slate-900 font-medium text-sm sm:text-base">"${q.question}"</p>
-                    <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 space-y-1">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 flex items-center">
-                            <i class="fa-solid fa-mug-hot mr-1.5"></i> Mamae's Verified Answer:
-                        </div>
-                        <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">${q.answer}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            if (container) container.innerHTML = htmlContent;
-            if (transparentContainer) transparentContainer.innerHTML = htmlContent;
-        }
-
-        function openQAPage() {
-            document.querySelector('section.relative.bg-slate-900').classList.add('hidden');
-            document.getElementById('categories').classList.add('hidden');
-            document.getElementById('coffee').classList.add('hidden');
-
-            const qaPage = document.getElementById('qaPageView');
-            if (qaPage) {
-                qaPage.classList.remove('hidden');
-                renderPublicQABoard();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        function closeQAPage() {
-            const qaPage = document.getElementById('qaPageView');
-            if (qaPage) qaPage.classList.add('hidden');
-
-            document.querySelector('section.relative.bg-slate-900').classList.remove('hidden');
-            document.getElementById('categories').classList.remove('hidden');
-            document.getElementById('coffee').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Embedded Checklist Data & State Logic for American Dream Guide
-        const embeddedChecklistItems = [
-            { id: 1, title: "Petitioner U.S. Birth Certificate or Passport", desc: "Proof of U.S. citizenship (if petitioner is a citizen)" },
-            { id: 2, title: "Petitioner Green Card (Front & Back)", desc: "Proof of lawful permanent residence status (if green card holder)" },
-            { id: 3, title: "Official Civil Marriage Certificate", desc: "Government-issued marriage certificate showing legal union" },
-            { id: 4, title: "Proof of Termination of Prior Marriages", desc: "Divorce decrees, annulment papers, or death certificates for prior marriages" },
-            { id: 5, title: "Beneficiary Birth Certificate", desc: "Official birth certificate of the relative being sponsored" },
-            { id: 6, title: "Passport-Style Photos (Petitioner & Beneficiary)", desc: "Two identical color photos taken within the last 30 days (if mailing)" },
-            { id: 7, title: "Evidence of Bona Fide Marriage (Joint Lease/Mortgage)", desc: "Shared housing documents proving a shared life together" },
-            { id: 8, title: "Joint Bank Statements & Utility Bills", desc: "Financial commingling records showing shared accounts or bills" },
-            { id: 9, title: "Birth Certificates of Children Born Together", desc: "If you share children, include their birth certificates" },
-            { id: 10, title: "Affidavit Letters from Friends or Family", desc: "Sworn letters from people with personal knowledge of your marriage" },
-            { id: 11, title: "Certified English Translations", desc: "Certified professional translation for any document not in English" },
-            { id: 12, title: "Form G-1145 (Optional for Mail Filing)", desc: "E-Notification of Application/Petition Acceptance" }
-        ];
-
-        let embeddedChecklistState = JSON.parse(localStorage.getItem('mamaeknows_embedded_i130_checklist')) || {};
-
-        function renderEmbeddedChecklist() {
-            const grid = document.getElementById('embeddedChecklistGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            
-            let completedCount = 0;
-
-            embeddedChecklistItems.forEach(item => {
-                const isChecked = embeddedChecklistState[item.id] || false;
-                if (isChecked) completedCount++;
-
-                const div = document.createElement('div');
-                div.className = `p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${isChecked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:border-indigo-300'}`;
-                div.onclick = () => toggleEmbeddedCheck(item.id);
-
-                div.innerHTML = `
-                    <div class="mt-0.5 shrink-0">
-                        <div class="w-5 h-5 rounded-md border flex items-center justify-center transition ${isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'}">
-                            ${isChecked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
-                        </div>
-                    </div>
-                    <div>
-                        <h5 class="font-semibold text-xs sm:text-sm ${isChecked ? 'text-emerald-950 line-through opacity-80' : 'text-slate-900'}">${item.title}</h5>
-                        <p class="text-[11px] text-slate-500 mt-0.5">${item.desc}</p>
-                    </div>
-                `;
-                grid.appendChild(div);
-            });
-
-            const progText = document.getElementById('guideProgressText');
-            if (progText) progText.innerText = completedCount;
-            localStorage.setItem('mamaeknows_embedded_i130_checklist', JSON.stringify(embeddedChecklistState));
-        }
-
-        function toggleEmbeddedCheck(id) {
-            embeddedChecklistState[id] = !embeddedChecklistState[id];
-            renderEmbeddedChecklist();
-        }
-
-        function resetEmbeddedChecklist() {
-            embeddedChecklistState = {};
-            localStorage.removeItem('mamaeknows_embedded_i130_checklist');
-            renderEmbeddedChecklist();
-        }
-
-        function openGuideFullPage(index) {
-            const g = guides[index];
-            document.getElementById('fullPageImg').src = g.image;
-            document.getElementById('fullPageBadge').innerText = g.badge;
-            document.getElementById('fullPageTitle').innerText = g.title;
-            document.getElementById('fullPageUpdated').innerText = 'Last Updated: ' + g.lastUpdated;
-            document.getElementById('fullPageTip').innerHTML = (g.categories && g.categories[0] && g.categories[0].tip) ? g.categories[0].tip : g.tip;
-            
-            const stepsEl = document.getElementById('fullPageSteps');
-            if (g.categories && g.categories.length > 0) {
-                stepsEl.innerHTML = `
-                    <div class="text-[11px] font-semibold text-slate-400 mb-1.5 sm:hidden flex items-center">
-                        <i class="fa-solid fa-arrows-left-right mr-1.5 text-blue-500"></i> Swipe tabs left or right to view more sections
-                    </div>
-                    <div class="mb-4 sm:mb-6 guide-tabs-scroll border-b border-slate-200">
-                        ${g.categories.map((cat, idx) => `
-                            <button onclick="switchGuideCategory(${index}, ${idx})" id="catBtn-${idx}" class="flex-shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${idx === 0 ? 'bg-blue-600 text-white shadow-md' : 'bg-white sm:bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 sm:border-0'}">
-                                ${cat.name}
-                            </button>
-                        `).join('')}
-                    </div>
-                    <div id="guideCategoryContent" class="bg-white sm:bg-slate-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 text-slate-800 text-xs sm:text-sm leading-relaxed break-words overflow-hidden">
-                        ${g.categories[0].content}
-                    </div>
-                `;
-            } else {
-                stepsEl.innerHTML = g.steps.map((step, idx) => {
-                    const title = typeof step === 'object' ? step.title : `Step ${idx + 1}`;
-                    const body = typeof step === 'object' ? step.body : step;
-                    return `
-                        <div class="flex items-start space-x-3 pb-3 border-b border-slate-200/60 last:border-0 last:pb-0">
-                            <div class="bg-blue-600 text-white font-bold text-xs w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5">${idx + 1}</div>
-                            <div class="flex-grow text-sm sm:text-base leading-relaxed">
-                                <strong class="text-slate-900 block mb-0.5">${title}</strong>
-                                <span>${body}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            document.querySelector('section.relative.bg-slate-900').classList.add('hidden');
-            document.getElementById('categories').classList.add('hidden');
-            document.getElementById('coffee').classList.add('hidden');
-            
-            const fullPage = document.getElementById('guideFullPageView');
-            fullPage.classList.remove('hidden');
-            fullPage.scrollIntoView({ behavior: 'smooth' });
-
-            // Render embedded checklist if opening the American Dream guide (index 7)
-            if (index === 7) {
-                setTimeout(renderEmbeddedChecklist, 50);
-            }
-        }
-
-        function closeGuideFullPage() {
-            document.getElementById('guideFullPageView').classList.add('hidden');
-            document.querySelector('section.relative.bg-slate-900').classList.remove('hidden');
-            document.getElementById('categories').classList.remove('hidden');
-            document.getElementById('coffee').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchGuideCategory(guideIndex, catIndex) {
-            const cat = guides[guideIndex].categories[catIndex];
-            document.getElementById('guideCategoryContent').innerHTML = cat.content;
-            document.getElementById('fullPageTip').innerHTML = cat.tip || guides[guideIndex].tip;
-            
-            guides[guideIndex].categories.forEach((_, idx) => {
-                const btn = document.getElementById(`catBtn-${idx}`);
-                if (btn) {
-                    btn.className = idx === catIndex 
-                        ? "flex-shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-md"
-                        : "flex-shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white sm:bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 sm:border-0";
-                }
-            });
-
-            // If switching to the I-130 checklist tab inside the American Dream guide
-            if (guideIndex === 7 && catIndex === 1) {
-                setTimeout(renderEmbeddedChecklist, 50);
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            renderGuides();
-            renderPublicQABoard();
+        document.getElementById('aboutModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAboutModal();
         });
     </script>
-    <script src="js/coffee-modal.js"></script>
-    <!-- About Mamae Modal (with subtle compass.png watermark & bottom branding) -->
-<div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#83aedf]/80 backdrop-blur-sm transition-opacity duration-300">
-    <!-- Modal Card Container -->
-    <div class="relative overflow-hidden bg-[#faf9f6] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-white/60">
-        
-        <!-- Subtle Logo Watermark Background (centered compass.png) -->
-        <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 opacity-[0.06] overflow-hidden">
-            <img src="images/compass.png" alt="" aria-hidden="true" class="w-80 sm:w-[420px] h-auto object-contain">
-        </div>
-
-        <!-- Bottom Watermark Typography (behind Close button, matching mockup) -->
-        <div class="pointer-events-none select-none absolute bottom-3 left-0 right-0 flex items-end justify-center gap-2 z-0 opacity-[0.08] px-4 leading-none">
-            <span class="font-black text-5xl sm:text-7xl tracking-tighter text-slate-900">MAMAE</span>
-            <div class="flex flex-col font-black text-xl sm:text-3xl tracking-tight text-slate-900 leading-[0.88] pb-1">
-                <span>KNOWS</span>
-                <span>BORDERS</span>
-            </div>
-        </div>
-
-        <!-- Interactive Content Layer -->
-        <div class="relative z-10 flex flex-col space-y-5">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
-                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">About Mamae</h3>
-                <button onclick="closeAboutModal()" class="text-slate-500 hover:text-slate-800 p-1.5 rounded-full hover:bg-slate-200/60 transition" aria-label="Close modal">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center py-1">
-                <!-- Left Thumbnail Photo -->
-                <div class="w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0 rounded-2xl overflow-hidden shadow-md border border-slate-200/80">
-                    <img src="images/about-mamae.jpg" alt="Mamae's Travels" 
-                         onerror="this.src='https://images.unsplash.com/photo-1544717305-996b815c338c?auto=format&fit=crop&w=400&q=80'"
-                         class="w-full h-full object-cover">
-                </div>
-
-                <!-- Right Story Content -->
-                <div class="flex-1 space-y-3.5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
-                    <h4 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-1.5">
-                        <span class="text-red-500">❤️</span> Hi, I'm Mamae!
-                    </h4>
-                    <p>
-                        I grew up in a small town in Bulacan, Philippines, dreaming of Middle-earth and collecting passport stamps until my passport begged for mercy.
-                    </p>
-                    <p>
-                        At 20, I survived the legendary 3:00 AM Manila stampede just to process my good old green Philippine passport—all on my own. By 21, I was already navigating life as an OFW, learning one important lesson early: bureaucracy loves paperwork almost as much as Filipinos love a good serving of adobo and lumpia.
-                    </p>
-                    <p>
-                        That's why I created <strong class="font-bold text-slate-900">Mamae Knows Borders</strong>. To share what I've learned, simplify the complicated, and help fellow travelers navigate life across borders.
-                    </p>
-                    <p class="font-bold text-slate-900">
-                        Hindi madali, pero kaya natin! Let's navigate the world one passport stamp at a time. 🌏✨
-                    </p>
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="flex justify-end pt-4">
-                <button onclick="closeAboutModal()" class="bg-[#1e2433] hover:bg-slate-900 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition shadow-md">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- JavaScript Controls for About Modal -->
-<script>
-    function openAboutModal() {
-        const modal = document.getElementById('aboutModal');
-        if (!modal) return;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeAboutModal() {
-        const modal = document.getElementById('aboutModal');
-        if (!modal) return;
-        modal.classList.remove('flex');
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-    }
-
-    // Close modal when clicking outside the white card
-    document.getElementById('aboutModal').addEventListener('click', function(e) {
-        if (e.target === this) closeAboutModal();
-    });
-</script>
 </body>
 </html>
