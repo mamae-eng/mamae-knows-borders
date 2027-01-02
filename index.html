@@ -370,17 +370,15 @@
             </div>
         </div>
     </footer>
-<!-- About Mamae Modal (Centered Portrait + Dual Side Watermarks) -->
+<!-- About Mamae Modal (Circular Portrait + MKB Watermark & Bottom Emblem) -->
     <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#83aedf]/80 backdrop-blur-sm transition-opacity duration-300">
-        <div class="relative overflow-hidden bg-[#faf9f6] rounded-3xl max-w-3xl w-full p-8 sm:p-12 shadow-2xl border border-white/70 max-h-[90vh] overflow-y-auto">
+        <div class="relative overflow-hidden bg-[#faf9f6] rounded-3xl max-w-2xl w-full p-8 sm:p-12 shadow-2xl border border-white/70 max-h-[90vh] overflow-y-auto">
 
-            <!-- Left Watermark: MKB Tribal Monogram (Non-Inverted) -->
-            <img src="images/mkb.png" alt="" aria-hidden="true"
-                 class="pointer-events-none select-none absolute -left-8 sm:-left-6 top-1/2 -translate-y-1/2 w-40 sm:w-56 h-auto object-contain opacity-[0.14] z-0">
-
-            <!-- Right Watermark: Compass Star (Non-Inverted) -->
-            <img src="images/compass.png" alt="" aria-hidden="true"
-                 class="pointer-events-none select-none absolute -right-10 sm:-right-8 top-1/2 -translate-y-1/2 w-44 sm:w-60 h-auto object-contain opacity-[0.14] z-0">
+            <!-- Subtle Center Background Watermark: Original MKB Tribal Monogram -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 opacity-[0.06] overflow-hidden">
+                <img src="images/mkb.png" alt="" aria-hidden="true"
+                     class="w-72 sm:w-[420px] h-auto object-contain">
+            </div>
 
             <!-- Close X Button -->
             <button type="button" onclick="closeAboutModal()" aria-label="Close modal"
@@ -395,13 +393,21 @@
                     <img src="mamae.jpeg" alt="Mamae's Travels" class="w-full h-full object-cover">
                 </div>
 
-                <!-- Heading & Badges -->
+                <!-- Heading & Badges (SVG PH Flag + NY) -->
                 <div>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Hi, I'm Mamae!</h3>
                     <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1.5 flex items-center justify-center gap-2">
-                        <span>🇵🇭 Bulacan Roots</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-3 rounded-[2px] shadow-sm inline-block shrink-0" viewBox="0 0 900 600" aria-label="Philippine flag">
+                                <rect width="900" height="300" fill="#0038A8"/>
+                                <rect y="300" width="900" height="300" fill="#CE1126"/>
+                                <polygon points="0,0 450,300 0,600" fill="#FFFFFF"/>
+                                <circle cx="150" cy="300" r="55" fill="#FCD116"/>
+                            </svg>
+                            <span>Bulacan Roots</span>
+                        </span>
                         <span class="text-slate-400">•</span>
-                        <span>🗽 NY, USA</span>
+                        <span>🗽 NY</span>
                     </p>
                 </div>
 
@@ -421,8 +427,14 @@
                     </p>
                 </div>
 
+                <!-- Bottom Heritage Emblem (Original MKB Tribal Monogram) -->
+                <div class="pt-2 pb-1">
+                    <img src="images/mkb.png" alt="Mamae Knows Borders Monogram"
+                         class="h-14 sm:h-16 w-auto mx-auto object-contain opacity-90">
+                </div>
+
                 <!-- Close Button -->
-                <div class="pt-3">
+                <div class="pt-1">
                     <button type="button" onclick="closeAboutModal()"
                             class="bg-[#0d3b66] hover:bg-slate-900 text-white font-bold text-sm px-7 py-2.5 rounded-xl transition shadow-md">
                         Close
