@@ -61,24 +61,39 @@
 </head>
 <body class="bg-[#8db8df] text-slate-900 min-h-screen flex flex-col overflow-x-hidden w-full">
 
-    <!-- Top Navigation Bar (matches MKB mockup) -->
-    <header class="bg-[#1b77a8] text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <a href="index.html" class="flex items-center space-x-3 flex-shrink-0">
-        <img src="images/mkb.png" alt="Mamae Knows Borders" class="h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] flex-shrink-0">
-    <div class="hidden sm:block">
-        <span class="text-base font-extrabold tracking-tight block leading-none text-white">Mamae Knows Borders</span>
-        <span class="text-[11px] text-sky-100 font-medium whitespace-nowrap">Your Journey Across Borders Starts Here</span>
-    </div>
-</a>
-            <nav class="flex items-center space-x-4 text-xs font-semibold">
-                <a href="directory.html" class="hover:text-sky-200 transition hidden sm:inline">Country Directory</a>
-                <a href="index.html" class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-2 rounded-full transition flex items-center">
-                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Home
-                </a>
-            </nav>
+    <!-- Sticky Header for Guide & Non-Home Pages -->
+<header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    
+    <!-- Left: Bundok Logo + Tagline (clickable to go Home) -->
+    <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+      <img 
+        src="images/bundokin.png" 
+        alt="Mamae Knows Borders" 
+        class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+      >
+      <div class="leading-tight">
+        <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
+          Borders Made Easier.
         </div>
-    </header>
+        <div class="text-white/80 text-xs sm:text-sm">
+          Coffee in hand. Passport ready.
+        </div>
+      </div>
+    </a>
+
+    <!-- Right: Only Country Directory + Back to Home -->
+    <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
+      <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors">
+        Country Directory
+      </a>
+      <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
+        <span>&larr;</span> Back to Home
+      </a>
+    </nav>
+
+  </div>
+</header>
 
     <!-- Sky-blue outer frame with full-bleed background photo + frosted card -->
     <main class="relative flex-grow w-full max-w-5xl mx-auto p-3 sm:p-6">
