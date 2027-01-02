@@ -12,62 +12,59 @@
         html, body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-[#83aedf] text-slate-800 min-h-screen flex flex-col">
 
     <!-- Sticky Header for Guide & Non-Home Pages -->
-<header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-    
-    <!-- Left: Bundok Logo + Tagline (clickable to go Home) -->
-    <a href="index.html" class="flex items-center gap-3 shrink-0 group">
-      <img 
-        src="images/bundokin.png" 
-        alt="Mamae Knows Borders" 
-        class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
-      >
-      <div class="leading-tight">
-        <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
-          Borders Made Easier.
-        </div>
-        <div class="text-white/80 text-xs sm:text-sm">
-          Coffee in hand. Passport ready.
-        </div>
+    <header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        
+        <!-- Left: Bundok Logo + Tagline (clickable to go Home) -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+          <img 
+            src="images/bundokin.png" 
+            alt="Mamae Knows Borders" 
+            class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+          >
+          <div class="leading-tight">
+            <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
+              Borders Made Easier.
+            </div>
+            <div class="text-white/80 text-xs sm:text-sm">
+              Coffee in hand. Passport ready.
+            </div>
+          </div>
+        </a>
+
+        <!-- Right: Back to Home only (removed redundant Country Directory link) -->
+        <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
+          <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
+            <span>&larr;</span> Back to Home
+          </a>
+        </nav>
+
       </div>
-    </a>
-
-    <!-- Right: Only Country Directory + Back to Home -->
-    <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
-      <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors">
-        Country Directory
-      </a>
-      <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
-        <span>&larr;</span> Back to Home
-      </a>
-    </nav>
-
-  </div>
-</header>
+    </header>
 
     <!-- Directory Content -->
     <main class="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow space-y-8">
         <div class="text-center max-w-2xl mx-auto space-y-3">
             <h1 class="text-3xl sm:text-4xl font-black text-slate-900">Global Destinations Directory</h1>
-            <p class="text-slate-600 text-sm">Explore visa requirements, travel rules, and immigration pathways for Filipino passport holders worldwide.</p>
+            <p class="text-slate-800/90 text-sm font-medium">Explore visa requirements, travel rules, and immigration pathways for Filipino passport holders worldwide.</p>
         </div>
 
         <!-- Purpose Filter Buttons & Search Bar -->
         <div class="max-w-xl mx-auto space-y-4">
             <div class="flex flex-wrap justify-center gap-2">
                 <button onclick="filterByPurpose('all')" id="btn-all" class="purpose-btn bg-blue-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-sm">All Destinations</button>
-                <button onclick="filterByPurpose('tourist')" id="btn-tourist" class="purpose-btn bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-slate-300">✈️ Travel & Tourism</button>
-                <button onclick="filterByPurpose('immigration')" id="btn-immigration" class="purpose-btn bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-slate-300">🧳 Immigration & Long-Term</button>
+                <button onclick="filterByPurpose('tourist')" id="btn-tourist" class="purpose-btn bg-white/95 hover:bg-white text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-white/80 shadow-sm">✈️ Travel & Tourism</button>
+                <button onclick="filterByPurpose('immigration')" id="btn-immigration" class="purpose-btn bg-white/95 hover:bg-white text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition border border-white/80 shadow-sm">🧳 Immigration & Long-Term</button>
             </div>
 
             <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </span>
-                <input type="text" id="countrySearch" onkeyup="filterCountries()" placeholder="Search any country (e.g. Japan, Canada, UAE, Brazil)..." class="w-full bg-white border border-slate-300 rounded-2xl pl-11 pr-4 py-3.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <input type="text" id="countrySearch" onkeyup="filterCountries()" placeholder="Search any country (e.g. Philippines, Japan, Canada, UAE, Brazil)..." class="w-full bg-white/95 border border-white/80 rounded-2xl pl-11 pr-4 py-3.5 text-sm shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
             </div>
         </div>
 
@@ -75,11 +72,15 @@
         <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
             <!-- Asia -->
-            <div class="continent-card bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b pb-3">
+            <div class="continent-card bg-white/95 backdrop-blur-md border border-white/80 rounded-3xl p-6 shadow-lg space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b border-slate-200 pb-3">
                     <i class="fa-solid fa-earth-asia text-blue-600 mr-2"></i> Asia
                 </h3>
                 <ul class="space-y-2.5 text-sm text-slate-700">
+                    <li data-purpose="tourist" data-search="philippines ph dfa passport renewal etravel home" onclick="location.href='guide.html?id=ph-passport'" class="flex justify-between items-center cursor-pointer hover:bg-blue-50 p-2.5 rounded-xl transition">
+                        <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/ph.png" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Philippines</strong></span>
+                        <span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Passport / DFA</span>
+                    </li>
                     <li data-purpose="tourist" onclick="location.href='guide.html?id=japan-tourist-visa'" class="flex justify-between items-center cursor-pointer hover:bg-blue-50 p-2.5 rounded-xl transition">
                         <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/jp.png" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>Japan</strong></span>
                         <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">View Guide</span>
@@ -108,12 +109,12 @@
             </div>
 
             <!-- Americas -->
-            <div class="continent-card bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b pb-3">
+            <div class="continent-card bg-white/95 backdrop-blur-md border border-white/80 rounded-3xl p-6 shadow-lg space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b border-slate-200 pb-3">
                     <i class="fa-solid fa-earth-americas text-blue-600 mr-2"></i> Americas
                 </h3>
                 <ul class="space-y-2.5 text-sm text-slate-700">
-                    <li data-purpose="immigration" onclick="openUSModal()" class="flex justify-between items-center cursor-pointer hover:bg-blue-50 p-2.5 rounded-xl transition">
+                    <li data-purpose="immigration" data-search="united states usa us b1 b2 green card i-130" onclick="openUSModal()" class="flex justify-between items-center cursor-pointer hover:bg-blue-50 p-2.5 rounded-xl transition">
                         <span class="flex items-center space-x-2.5"><img src="https://flagcdn.com/w40/us.png" class="w-6 h-4 object-cover rounded shadow-xs"> <strong>United States</strong></span>
                         <span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-md text-[11px]">Choose Guide</span>
                     </li>
@@ -133,8 +134,8 @@
             </div>
 
             <!-- Europe -->
-            <div class="continent-card bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b pb-3">
+            <div class="continent-card bg-white/95 backdrop-blur-md border border-white/80 rounded-3xl p-6 shadow-lg space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center border-b border-slate-200 pb-3">
                     <i class="fa-solid fa-earth-europe text-blue-600 mr-2"></i> Europe
                 </h3>
                 <ul class="space-y-2.5 text-sm text-slate-700">
@@ -173,7 +174,7 @@
                     <div class="text-[11px] text-slate-500 mt-0.5">DS-160 guide, MRV fees, and Manila interview tips</div>
                 </a>
                 <a href="guide.html?id=american-dream" class="block bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 p-4 rounded-2xl transition group">
-                    <div class="font-bold text-indigo-900 text-sm group-hover:text-indigo-700"> Pathway to the American Dream</div>
+                    <div class="font-bold text-indigo-900 text-sm group-hover:text-indigo-700">🇺🇸 Pathway to the American Dream</div>
                     <div class="text-[11px] text-slate-500 mt-0.5">Form I-130 guide, interactive checklist, and green card pathways</div>
                 </a>
             </div>
@@ -184,45 +185,45 @@
     </div>
 
     <!-- Dark Footer -->
-<footer class="bg-[#0b192c] text-slate-300 border-t border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-6 py-10">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+    <footer class="bg-[#0b192c] text-slate-300 border-t border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
 
-            <!-- Left: Brand & Mission -->
-            <div class="max-w-md space-y-2">
-                <h4 class="text-white font-extrabold text-base tracking-tight">Mamae Knows Borders</h4>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    Empowering Filipino travelers with real-world passport guides, and supporting global residents through every step of the U.S. immigration journey.
-                </p>
-            </div>
-
-            <!-- Right: Inverted Coffee Logo + Quick Links -->
-            <div class="flex items-center gap-4">
-                <img src="images/kapein.png" alt="Mamae Knows Borders Coffee"
-                     class="h-14 w-14 sm:h-16 sm:w-16 object-contain flex-shrink-0">
-                <div class="flex flex-col items-start text-left space-y-1.5">
-                    <a href="index.html#coffee"
-                       class="text-sm font-bold text-white hover:text-amber-400 transition">
-                        Support Mamae
-                    </a>
-                    <a href="index.html#maritess-board"
-                       class="text-xs sm:text-sm text-slate-300 hover:text-white transition">
-                        Maritess Board
-                    </a>
-                    <a href="index.html#about"
-                       class="text-xs sm:text-sm text-slate-400 hover:text-white transition">
-                        About Mamae
-                    </a>
+                <!-- Left: Brand & Mission -->
+                <div class="max-w-md space-y-2">
+                    <h4 class="text-white font-extrabold text-base tracking-tight">Mamae Knows Borders</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Empowering Filipino travelers with real-world passport guides, and supporting global residents through every step of the U.S. immigration journey.
+                    </p>
                 </div>
+
+                <!-- Right: Inverted Coffee Logo + Quick Links -->
+                <div class="flex items-center gap-4">
+                    <img src="images/kapein.png" alt="Mamae Knows Borders Coffee"
+                         class="h-14 w-14 sm:h-16 sm:w-16 object-contain flex-shrink-0">
+                    <div class="flex flex-col items-start text-left space-y-1.5">
+                        <a href="index.html#coffee"
+                           class="text-sm font-bold text-white hover:text-amber-400 transition">
+                            Support Mamae
+                        </a>
+                        <a href="qa-board.html"
+                           class="text-xs sm:text-sm text-slate-300 hover:text-white transition">
+                            Maritess Board
+                        </a>
+                        <a href="index.html#about"
+                           class="text-xs sm:text-sm text-slate-400 hover:text-white transition">
+                            About Mamae
+                        </a>
+                    </div>
+                </div>
+
             </div>
 
+            <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
+                &copy; 2027 Mamae Knows Borders. All rights reserved.
+            </div>
         </div>
-
-        <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
-            &copy; 2027 Mamae Knows Borders. All rights reserved.
-        </div>
-    </div>
-</footer>
+    </footer>
 
     <!-- JavaScript Filtering & US Modal Logic -->
     <script>
@@ -233,11 +234,11 @@
             
             document.querySelectorAll('.purpose-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-                btn.classList.add('bg-white', 'text-slate-700', 'font-semibold', 'border', 'border-slate-300');
+                btn.classList.add('bg-white/95', 'text-slate-700', 'font-semibold', 'border', 'border-white/80');
             });
             const activeBtn = document.getElementById('btn-' + purpose);
             if (activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-slate-700', 'font-semibold', 'border', 'border-slate-300');
+                activeBtn.classList.remove('bg-white/95', 'text-slate-700', 'font-semibold', 'border', 'border-white/80');
                 activeBtn.classList.add('bg-blue-600', 'text-white', 'font-bold');
             }
             
@@ -245,7 +246,7 @@
         }
 
         function filterCountries() {
-            const input = document.getElementById('countrySearch').value.toLowerCase();
+            const input = document.getElementById('countrySearch').value.toLowerCase().trim();
             const cards = document.querySelectorAll('.continent-card');
 
             cards.forEach(card => {
@@ -253,7 +254,7 @@
                 let matchFound = false;
 
                 items.forEach(item => {
-                    const text = item.innerText.toLowerCase();
+                    const text = (item.innerText + ' ' + (item.getAttribute('data-search') || '')).toLowerCase();
                     const purpose = item.getAttribute('data-purpose');
                     
                     const matchesSearch = text.includes(input);
