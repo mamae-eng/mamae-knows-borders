@@ -1,6 +1,6 @@
 (function () {
     const COFFEE_LINK = "https://www.buymeacoffee.com/mamaeknowsborders"; // 
-    const GCASH_QR_IMG = "images/gcash-qr.png"; //
+    const GCASH_QR_IMG = "images/qr-mamae.jpg"; //
 
     const modalHTML = `
     <div id="sharedCoffeeModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm opacity-0 transition-opacity duration-200" onclick="if(event.target===this) closeCoffeeModal()">
