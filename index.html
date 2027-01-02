@@ -155,7 +155,7 @@
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex-grow space-y-10">
 
-        <!-- SECTION 1: Country Guides (2-column grid on mobile, 4-column desktop grid) -->
+        <!-- SECTION 1: Country Guides (2-Column Grid on Mobile, Original 4-Card Horizontal Carousel on Desktop) -->
         <section id="featured-guides" class="relative bg-white/80 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-8 shadow-xl">
             <div class="flex items-center justify-between mb-5">
                 <h2 class="text-lg sm:text-2xl font-extrabold text-slate-800">
@@ -167,18 +167,18 @@
             </div>
 
             <div class="relative">
-                <!-- Left Arrow (Desktop / Tablet scroll fallback) -->
+                <!-- Left Arrow (Desktop only) -->
                 <button type="button" onclick="scrollCarousel(-1)" aria-label="Previous guides"
                     class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-lg border border-slate-200 absolute -left-5 top-1/2 -translate-y-1/2 z-20 transition">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
 
-                <!-- 2-Column Mobile Grid / 4-Column Desktop Grid synced with js/data.js -->
-                <div id="countryCarousel" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2">
+                <!-- Mobile: 2-column grid | Desktop (lg+): Original horizontal carousel -->
+                <div id="countryCarousel" class="grid grid-cols-2 lg:flex gap-3 sm:gap-4 lg:overflow-x-auto lg:scroll-smooth lg:snap-x lg:snap-mandatory no-scrollbar pb-2">
 
                     <!-- 1. Japan -->
-                    <article data-search="japan tourist visa" class="group relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden shadow-md">
-                        <img src="images/japansnow.jpg" alt="Japan Tourist Visa Guide for Filipinos"
+                    <article data-search="japan tourist visa" class="group relative lg:flex-shrink-0 lg:w-[calc(25%-0.75rem)] h-[260px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md lg:snap-start">
+                        <img src="images/osaka.jpg" alt="Japan Tourist Visa Guide for Filipinos"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
                         <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
@@ -193,7 +193,7 @@
                     </article>
 
                     <!-- 2. Taiwan -->
-                    <article data-search="taiwan visa free" class="group relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden shadow-md">
+                    <article data-search="taiwan visa free" class="group relative lg:flex-shrink-0 lg:w-[calc(25%-0.75rem)] h-[260px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md lg:snap-start">
                         <img src="images/101.jpg" alt="Taiwan Visa-Free Entry Guide"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
@@ -209,7 +209,7 @@
                     </article>
 
                     <!-- 3. Singapore & ASEAN -->
-                    <article data-search="singapore thailand asean visa free" class="group relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden shadow-md">
+                    <article data-search="singapore thailand asean visa free" class="group relative lg:flex-shrink-0 lg:w-[calc(25%-0.75rem)] h-[260px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md lg:snap-start">
                         <img src="images/singaporegarden.jpg" alt="ASEAN Visa-Free Checklist for Filipinos"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
@@ -225,8 +225,8 @@
                     </article>
 
                     <!-- 4. US Tourist Visa (B1/B2) -->
-                    <article data-search="united states usa b1 b2 tourist visa" class="group relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden shadow-md">
-                        <img src="images/IMG_4170.jpeg" alt="U.S. B1/B2 Tourist Visa Walkthrough"
+                    <article data-search="united states usa b1 b2 tourist visa" class="group relative lg:flex-shrink-0 lg:w-[calc(25%-0.75rem)] h-[260px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md lg:snap-start">
+                        <img src="images/empire.jpg" alt="U.S. B1/B2 Tourist Visa Walkthrough"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
                         <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
@@ -240,9 +240,9 @@
                         </div>
                     </article>
 
-                    <!-- 5. South America (Hidden on mobile until "Show More Countries" is tapped) -->
-                    <article data-extra-country data-search="south america brazil peru colombia bolivia visa free" class="hidden lg:block group relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden shadow-md">
-                        <img src="images/pasaporte2.jpg" alt="South America Travel Guide for Filipino Travelers"
+                    <!-- 5. South America (Hidden on mobile until "Show More" | Always in desktop carousel) -->
+                    <article data-extra-country data-search="south america brazil peru colombia bolivia visa free" class="hidden lg:block group relative lg:flex-shrink-0 lg:w-[calc(25%-0.75rem)] h-[260px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md lg:snap-start">
+                        <img src="images/south-america.jpg" alt="South America Travel Guide for Filipino Travelers"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
                         <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
@@ -250,22 +250,25 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white drop-shadow">South America</h3>
                                 <p class="text-[11px] sm:text-xs text-slate-100 leading-snug sm:leading-relaxed drop-shadow line-clamp-3 sm:line-clamp-none">Visa-free countries, consular visas, and US/Schengen transit rules for PH passport holders.</p>
                             </div>
-                            <a href="guide.html?id=south-america-visafree" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 sm:py-2.5 px-3 sm:px-4 rounded-full transition">
-                                Read Full Guide
-                            </a>
+                            <div class="space-y-1.5">
+                                <a href="guide.html?id=south-america-visafree" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 sm:py-2.5 px-3 sm:px-4 rounded-full transition">
+                                    Read Full Guide
+                                </a>
+                                <span class="block text-[9px] text-white/65">Photo via Unsplash</span>
+                            </div>
                         </div>
                     </article>
 
                 </div>
 
-                <!-- Right Arrow (Desktop / Tablet scroll fallback) -->
+                <!-- Right Arrow (Desktop only) -->
                 <button type="button" onclick="scrollCarousel(1)" aria-label="Next guides"
                     class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-800 shadow-lg border border-slate-200 absolute -right-5 top-1/2 -translate-y-1/2 z-20 transition">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
 
-            <!-- Mobile "Show More Countries" Toggle -->
+            <!-- Mobile "Show More Countries" Toggle (Hidden on desktop) -->
             <div class="mt-5 text-center lg:hidden">
                 <button type="button" id="showMoreCountriesBtn" onclick="toggleMoreCountries()"
                         class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0d3b66] border border-[#0d3b66]/30 hover:border-[#0d3b66] bg-white/90 px-5 py-2.5 rounded-full transition shadow-sm">
@@ -275,108 +278,106 @@
             </div>
         </section>
 
-        <!-- SECTION 2: US Immigration & Philippine Passport (2-Column Mobile Grid / Option 2) -->
+        <!-- SECTION 2: US Immigration & Philippine Passport (Combo A: 2-Column Grid on Mobile, Original Side-by-Side on Desktop) -->
         <section id="essential-checklists" class="bg-white/80 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-8 shadow-xl">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                 <!-- Pair 1: US Immigration Pathways -->
-                <div class="space-y-4">
-                    <div class="bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2 shadow-inner">
-                        <span class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 rounded-xl">
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch">
+                    <div class="col-span-2 lg:col-span-2 bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-row flex-wrap lg:flex-col items-center lg:items-stretch justify-center gap-2 lg:gap-0 lg:space-y-2.5 shadow-inner">
+                        <div class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 lg:py-2 rounded-xl text-center">
                             US Immigration
-                        </span>
-                        <a href="guide.html?id=us-b1b2" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-plane-departure mr-1.5"></i> B1 / B2 Visa
+                        </div>
+                        <a href="guide.html?id=us-b1b2" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-plane-departure mr-1.5 lg:mr-2"></i> B1 / B2 Visa
                         </a>
-                        <a href="guide.html?id=american-dream" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-flag-usa mr-1.5"></i> I-130 / Green Card
+                        <a href="guide.html?id=american-dream" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-flag-usa mr-1.5 lg:mr-2"></i> I-130 / Green Card
                         </a>
-                        <a href="qa-board.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-comments mr-1.5"></i> Ask Maritess
+                        <a href="qa-board.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-comments mr-1.5 lg:mr-2"></i> Ask Maritess
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                        <article class="group relative h-[240px] sm:h-[300px] rounded-2xl overflow-hidden shadow-md">
-                            <img src="images/passport1.jpg" alt="Pathway to the American Dream (US Immigration)"
-                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
-                            <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
-                                <div class="mt-auto mb-auto space-y-1.5 sm:space-y-2">
-                                    <h3 class="text-sm sm:text-lg font-extrabold text-white drop-shadow">US Immigration Pathway</h3>
-                                    <p class="text-[11px] sm:text-xs text-slate-100 leading-snug drop-shadow line-clamp-3 sm:line-clamp-none">From B1/B2 interviews to I-130 family petitions and checklist tracking.</p>
-                                </div>
-                                <a href="guide.html?id=american-dream" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 px-3 rounded-full transition">
-                                    Read Full Guide
-                                </a>
+                    <article class="group relative col-span-1 lg:col-span-3 h-[240px] lg:h-[340px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/passport1.jpg" alt="Pathway to the American Dream (US Immigration)"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-3.5 lg:p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-1.5 lg:space-y-2">
+                                <h3 class="text-sm lg:text-xl font-extrabold text-white drop-shadow">US Immigration Pathway</h3>
+                                <p class="text-[11px] lg:text-xs text-slate-100 leading-snug lg:leading-relaxed drop-shadow line-clamp-3 lg:line-clamp-none">From B1/B2 interviews to I-130 family petitions and checklist tracking.</p>
                             </div>
-                        </article>
+                            <a href="guide.html?id=american-dream" class="glass-cta block w-full text-white font-bold text-[11px] lg:text-xs py-2 lg:py-2.5 px-3 lg:px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
 
-                        <article class="group relative h-[240px] sm:h-[300px] rounded-2xl overflow-hidden shadow-md">
-                            <img src="images/IMG_4170.jpeg" alt="U.S. B1/B2 Tourist Visa Walkthrough"
-                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
-                            <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
-                                <div class="mt-auto mb-auto space-y-1.5 sm:space-y-2">
-                                    <h3 class="text-sm sm:text-lg font-extrabold text-white drop-shadow">B1/B2 Visitor Guide</h3>
-                                    <p class="text-[11px] sm:text-xs text-slate-100 leading-snug drop-shadow line-clamp-3 sm:line-clamp-none">DS-160 prep, interview questions, and travel history tips.</p>
-                                </div>
-                                <a href="guide.html?id=us-b1b2" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 px-3 rounded-full transition">
-                                    Read Full Guide
-                                </a>
+                    <!-- Mobile-only 2nd card for clean 2-column grid -->
+                    <article class="group relative lg:hidden col-span-1 h-[240px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/IMG_4170.jpeg" alt="U.S. B1/B2 Tourist Visa Walkthrough"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-3.5 text-center">
+                            <div class="mt-auto mb-auto space-y-1.5">
+                                <h3 class="text-sm font-extrabold text-white drop-shadow">B1/B2 Visitor Guide</h3>
+                                <p class="text-[11px] text-slate-100 leading-snug drop-shadow line-clamp-3">DS-160 prep, interview questions, and travel history tips.</p>
                             </div>
-                        </article>
-                    </div>
+                            <a href="guide.html?id=us-b1b2" class="glass-cta block w-full text-white font-bold text-[11px] py-2 px-3 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
                 </div>
 
                 <!-- Pair 2: Philippine Passport & Traveler Essentials -->
-                <div class="space-y-4">
-                    <div class="bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2 shadow-inner">
-                        <span class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 rounded-xl">
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch">
+                    <div class="col-span-2 lg:col-span-2 bg-slate-200/80 border border-slate-300/80 rounded-2xl p-3 flex flex-row flex-wrap lg:flex-col items-center lg:items-stretch justify-center gap-2 lg:gap-0 lg:space-y-2.5 shadow-inner">
+                        <div class="bg-blue-100 text-blue-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 lg:py-2 rounded-xl text-center">
                             PH Passport
-                        </span>
-                        <a href="guide.html?id=ph-passport" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-passport mr-1.5"></i> New / Renewal
+                        </div>
+                        <a href="guide.html?id=ph-passport" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-passport mr-1.5 lg:mr-2"></i> New / Renewal
                         </a>
-                        <a href="guide.html?id=visa-free-asean" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-globe mr-1.5"></i> Visa-Free Trips
+                        <a href="guide.html?id=visa-free-asean" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-globe mr-1.5 lg:mr-2"></i> Visa-Free Trips
                         </a>
-                        <a href="directory.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-3 rounded-xl transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-map-location-dot mr-1.5"></i> All Destinations
+                        <a href="directory.html" class="bg-slate-700 hover:bg-blue-600 text-white text-xs font-bold py-1.5 lg:py-2.5 px-3 rounded-xl transition flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-map-location-dot mr-1.5 lg:mr-2"></i> All Destinations
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                        <article class="group relative h-[240px] sm:h-[300px] rounded-2xl overflow-hidden shadow-md">
-                            <img src="images/phembassy.jpg" alt="Philippine Passport Application Guide"
-                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
-                            <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
-                                <div class="mt-auto mb-auto space-y-1.5 sm:space-y-2">
-                                    <h3 class="text-sm sm:text-lg font-extrabold text-white drop-shadow">PH Passport Guide</h3>
-                                    <p class="text-[11px] sm:text-xs text-slate-100 leading-snug drop-shadow line-clamp-3 sm:line-clamp-none">DFA appointment tips, required documents, and renewal reminders.</p>
-                                </div>
-                                <a href="guide.html?id=ph-passport" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 px-3 rounded-full transition">
-                                    Read Full Guide
-                                </a>
+                    <article class="group relative col-span-1 lg:col-span-3 h-[240px] lg:h-[340px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/phembassy.jpg" alt="Philippine Passport Application Guide"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-3.5 lg:p-5 text-center">
+                            <div class="mt-auto mb-auto space-y-1.5 lg:space-y-2">
+                                <h3 class="text-sm lg:text-xl font-extrabold text-white drop-shadow">Philippine Passport Application Guide</h3>
+                                <p class="text-[11px] lg:text-xs text-slate-100 leading-snug lg:leading-relaxed drop-shadow line-clamp-3 lg:line-clamp-none">DFA appointment tips, required documents, and renewal reminders.</p>
                             </div>
-                        </article>
+                            <a href="guide.html?id=ph-passport" class="glass-cta block w-full text-white font-bold text-[11px] lg:text-xs py-2 lg:py-2.5 px-3 lg:px-4 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
 
-                        <article class="group relative h-[240px] sm:h-[300px] rounded-2xl overflow-hidden shadow-md">
-                            <img src="images/singaporegarden.jpg" alt="ASEAN Visa-Free Checklist for Filipinos"
-                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
-                            <div class="relative z-10 h-full flex flex-col justify-between p-3.5 sm:p-5 text-center">
-                                <div class="mt-auto mb-auto space-y-1.5 sm:space-y-2">
-                                    <h3 class="text-sm sm:text-lg font-extrabold text-white drop-shadow">Visa-Free Essentials</h3>
-                                    <p class="text-[11px] sm:text-xs text-slate-100 leading-snug drop-shadow line-clamp-3 sm:line-clamp-none">Exit clearance, immigration docs, and ASEAN entry checklists.</p>
-                                </div>
-                                <a href="guide.html?id=visa-free-asean" class="glass-cta block w-full text-white font-bold text-[11px] sm:text-xs py-2 px-3 rounded-full transition">
-                                    Read Full Guide
-                                </a>
+                    <!-- Mobile-only 2nd card for clean 2-column grid -->
+                    <article class="group relative lg:hidden col-span-1 h-[240px] rounded-2xl overflow-hidden shadow-md">
+                        <img src="images/singaporegarden.jpg" alt="ASEAN Visa-Free Checklist for Filipinos"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-slate-900/20"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-between p-3.5 text-center">
+                            <div class="mt-auto mb-auto space-y-1.5">
+                                <h3 class="text-sm font-extrabold text-white drop-shadow">Visa-Free Essentials</h3>
+                                <p class="text-[11px] text-slate-100 leading-snug drop-shadow line-clamp-3">Exit clearance, immigration docs, and ASEAN entry checklists.</p>
                             </div>
-                        </article>
-                    </div>
+                            <a href="guide.html?id=visa-free-asean" class="glass-cta block w-full text-white font-bold text-[11px] py-2 px-3 rounded-full transition">
+                                Read Full Guide
+                            </a>
+                        </div>
+                    </article>
                 </div>
 
             </div>
