@@ -746,5 +746,3 @@ const guides = [
         ]
     }
 ];
-
-window.guides = guides;
