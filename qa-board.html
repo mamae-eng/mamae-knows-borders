@@ -1,207 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Public Marites Board — Mamae Knows Borders</title>
-    <link rel="icon" type="image/png" href="images/mkb.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        html, body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Marites Board – Mamae Knows Borders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Header -->
-    <div class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="index.html" class="flex items-center space-x-3">
-          <div class="bg-white rounded-xl p-1 shadow-sm flex-shrink-0 border border-slate-200">
-                        <img src="images/mkb.png" alt="Mamae Knows Borders" class="h-10 w-10 object-contain block">
-                    </div>
-                    <div>
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">Mamae Knows <span class="text-blue-600">Borders</span></span>
-                        <span class="text-xs text-slate-500 font-medium">Your Global Visa & Migration Resource</span>
-                    </div>
-            </a>
-            <div class="flex items-center space-x-3">
-                <button onclick="toggleAdminMode()" id="adminToggleBtn" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2 rounded-xl transition">
-                    <i class="fa-solid fa-lock mr-1"></i> Mamae Reply Mode
-                </button>
-                <a href="index.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center">
-                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Home
-                </a>
-            </div>
+  <!-- Sticky Header (Matches Non-Home Pages) -->
+  <header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Left: Bundok Logo + Tagline -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+        <img 
+          src="images/bundokin.png" 
+          alt="Mamae Knows Borders" 
+          class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+        >
+        <div class="leading-tight">
+          <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
+            Borders Made Easier.
+          </div>
+          <div class="text-white/80 text-xs sm:text-sm">
+            Coffee in hand. Passport ready.
+          </div>
         </div>
+      </a>
+
+      <!-- Right: Country Directory + Back to Home -->
+      <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
+        <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors hidden sm:inline">
+          Country Directory
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
+          <span>&larr;</span> Back to Home
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Page Title -->
+    <div class="mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+        Public Marites Board <span class="text-2xl sm:text-3xl">🌐</span>
+      </h1>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">
+        Real travel &amp; visa questions from fellow travelers with Mamae's verified barrio wisdom.
+      </p>
     </div>
 
-    <!-- Main Q&A Content -->
-    <main class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow space-y-8">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-            <div>
-                <h1 class="text-3xl font-black text-slate-900 flex items-center">
-                    <i class="fa-solid fa-comments text-blue-600 mr-2"></i> Public Marites Board 🌍
-                </h1>
-                <p class="text-sm text-slate-500 mt-1">Real questions from fellow travelers with Mamae's verified barrio wisdom.</p>
-            </div>
+    <!-- Two-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Ask Mamae Form -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 lg:sticky lg:top-28">
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fa-regular fa-paper-plane text-blue-600 text-lg"></i>
+          <h2 class="text-xl font-extrabold text-slate-900">Ask Mamae</h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <!-- Submit Form Column -->
-            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4 lg:col-span-1">
-                <h3 class="text-lg font-bold text-slate-900 flex items-center">
-                    <i class="fa-solid fa-paper-plane text-blue-600 mr-2"></i> Ask Mamae
-                </h3>
-                <form id="qaForm" onsubmit="handleQASubmit(event)" class="space-y-4">
-                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-amber-900 text-xs flex items-center space-x-2">
-                        <i class="fa-solid fa-mug-hot text-amber-600 text-lg"></i>
-                        <span>Got travel questions or visa woes? Ask away!</span>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Name / Nickname</label>
-                        <input type="text" id="qaName" required placeholder="e.g. Marites from Manila" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Location / Where from?</label>
-                        <input type="text" id="qaLocation" required placeholder="e.g. Cavite / Dubai" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Question / Chika</label>
-                        <textarea id="qaMessage" rows="3" required placeholder="Ano ba talaga status ng visa-free entry?..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm">
-                        Submit Question <i class="fa-solid fa-paper-plane ml-1"></i>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Questions Board Feed -->
-            <div class="lg:col-span-2 space-y-4">
-                <h3 class="text-lg font-bold text-slate-900">Recent Barrio Questions & Answers</h3>
-                <div id="qaFeed" class="space-y-4"></div>
-            </div>
+        <!-- Public / Private Toggle -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5">
+          <button type="button" id="tabPublic" onclick="setMode('public')"
+            class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+            Public Board
+          </button>
+          <button type="button" id="tabPrivate" onclick="setMode('private')"
+            class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            Private (Email)
+          </button>
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-white py-8 text-center text-xs text-slate-400">
-        <p>© 2026 Mamae Knows Borders. All rights reserved.</p>
-    </footer>
+        <!-- Mode Info Banner -->
+        <div id="modeBanner" class="mb-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-center gap-2">
+          <i class="fa-solid fa-mug-hot text-amber-600"></i>
+          <span>Got travel questions or visa woes? Ask away publicly!</span>
+        </div>
 
-    <script>
-        let isAdmin = localStorage.getItem('mamae_admin_mode') === 'true';
+        <!-- Unified Form -->
+        <form id="askForm" class="space-y-4">
+          <!-- Formspree Spam Honeypot (hidden from humans) -->
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="submission_type" id="submissionType" value="Private Message (Marites Board)">
 
-        function toggleAdminMode() {
-            if (!isAdmin) {
-                const pass = prompt("Enter Mamae's Secret Passcode to Reply:");
-                if (pass === "mamae2026") { // You can change this passcode anytime
-                    isAdmin = true;
-                    localStorage.setItem('mamae_admin_mode', 'true');
-                    alert("Admin reply mode enabled!");
-                } else if (pass !== null) {
-                    alert("Incorrect passcode!");
-                    return;
-                }
-            } else {
-                isAdmin = false;
-                localStorage.removeItem('mamae_admin_mode');
-                alert("Admin reply mode disabled.");
-            }
-            renderBoard();
+          <div>
+            <label for="userName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Your Name / Nickname
+            </label>
+            <input type="text" id="userName" name="name" required placeholder="e.g., Marites from Bulacan"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+
+          <div>
+            <label for="userLocation" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Location / Where From?
+            </label>
+            <input type="text" id="userLocation" name="location" placeholder="e.g., Cavite / New York"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+
+          <!-- Email Field (Only shown in Private Mode) -->
+          <div id="emailFieldWrap" class="hidden">
+            <label for="userEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Your Email (For Private Reply)
+            </label>
+            <input type="email" id="userEmail" name="email" placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+
+          <div>
+            <label for="userCategory" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Category
+            </label>
+            <select id="userCategory" name="category" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+              <option value="Passports">Passports</option>
+              <option value="Visas">Visas</option>
+              <option value="Immigration">Immigration</option>
+              <option value="Travel Tips">Travel Tips</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="userQuestion" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Your Question / Chika
+            </label>
+            <textarea id="userQuestion" name="message" rows="4" required
+              placeholder="Ano ba talaga status ng visa-free entry?..."
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60">
+            <span id="submitBtnText">Submit Question</span>
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+
+          <p id="privacyNote" class="hidden text-[11px] text-slate-500 leading-relaxed text-center">
+            <i class="fa-solid fa-lock text-slate-400 mr-1"></i>
+            Sent privately to Mamae's email and never posted publicly. Please avoid sharing passport numbers or sensitive IDs.
+          </p>
+
+          <!-- Inline Status Message -->
+          <div id="formStatus" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center"></div>
+        </form>
+      </div>
+
+      <!-- Right Column: Search, Filters & Q&A Feed -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="searchInput" oninput="renderQuestions()"
+            placeholder="Search questions..."
+            class="w-full bg-white rounded-xl border border-slate-200/90 pl-10 pr-4 py-3 text-sm text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="filterPills">
+          <button onclick="setFilter('All')" data-filter="All"
+            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white">
+            All
+          </button>
+          <button onclick="setFilter('Passports')" data-filter="Passports"
+            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            Passports
+          </button>
+          <button onclick="setFilter('Visas')" data-filter="Visas"
+            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            Visas
+          </button>
+          <button onclick="setFilter('Immigration')" data-filter="Immigration"
+            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            Immigration
+          </button>
+          <button onclick="setFilter('Travel Tips')" data-filter="Travel Tips"
+            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            Travel Tips
+          </button>
+        </div>
+
+        <!-- Questions Feed -->
+        <div id="questionsFeed" class="space-y-4"></div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Dark Footer (Matches Home Page) -->
+  <footer class="bg-[#0b192c] text-slate-300 border-t border-slate-800/80 mt-14">
+    <div class="max-w-5xl mx-auto px-6 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+
+        <!-- Left: Brand & Mission -->
+        <div class="max-w-md space-y-2">
+          <h4 class="text-white font-extrabold text-base tracking-tight">Mamae Knows Borders</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Empowering Filipino travelers with real-world passport guides, and supporting global residents through every step of the U.S. immigration journey.
+          </p>
+        </div>
+
+        <!-- Right: Inverted Coffee Logo + Quick Links -->
+        <div class="flex items-center gap-4">
+          <img src="images/kapein.png" alt="Mamae Knows Borders Coffee"
+            class="h-14 w-14 sm:h-16 sm:w-16 object-contain flex-shrink-0">
+          <div class="flex flex-col items-start text-left space-y-1.5">
+            <a href="index.html#coffee"
+              class="text-sm font-bold text-white hover:text-amber-400 transition">
+              Support Mamae
+            </a>
+            <a href="qa-board.html"
+              class="text-xs sm:text-sm text-slate-300 hover:text-white transition">
+              Marites Board
+            </a>
+            <a href="index.html#about"
+              class="text-xs sm:text-sm text-slate-400 hover:text-white transition">
+              About Mamae
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
+        &copy; 2027 Mamae Knows Borders. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-[#0b3559] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Link copied!
+  </div>
+
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpprezql';
+    let currentMode = 'public';
+    let currentFilter = 'All';
+
+    // Default seeded Q&A cards
+    const defaultQuestions = [
+      {
+        id: 'q1',
+        name: 'Mark',
+        location: 'Cavite',
+        category: 'Passports',
+        time: 'Recent',
+        question: 'Pano po pag walang makita na available slots sa DFA online appointment?',
+        answer: 'Hi Mark! DFA usually opens new batches of slots randomly or early in the morning. Never pay fixers on Facebook! Keep checking the official portal during off-peak hours.',
+        helpful: 14,
+        coffee: 8
+      },
+      {
+        id: 'q2',
+        name: 'Elena',
+        location: 'Bulacan',
+        category: 'Visas',
+        time: '2 hours ago',
+        question: 'How long does the U.S. tourist visa processing take in Manila right now?',
+        answer: 'Hi Elena! Interview appointment wait times vary, so check the official U.S. Embassy site regularly. Once interviewed and approved, passport return with the visa typically takes around 5–10 working days.',
+        helpful: 22,
+        coffee: 15
+      }
+    ];
+
+    // Load saved public posts & reactions from localStorage
+    let questions = JSON.parse(localStorage.getItem('mkb_public_qa') || 'null') || defaultQuestions;
+    let userReactions = JSON.parse(localStorage.getItem('mkb_qa_reactions') || '{}');
+
+    function setMode(mode) {
+      currentMode = mode;
+      const tabPublic = document.getElementById('tabPublic');
+      const tabPrivate = document.getElementById('tabPrivate');
+      const emailWrap = document.getElementById('emailFieldWrap');
+      const emailInput = document.getElementById('userEmail');
+      const banner = document.getElementById('modeBanner');
+      const submitText = document.getElementById('submitBtnText');
+      const privacyNote = document.getElementById('privacyNote');
+      const statusBox = document.getElementById('formStatus');
+      statusBox.classList.add('hidden');
+
+      if (mode === 'private') {
+        tabPrivate.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm';
+        tabPublic.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        emailWrap.classList.remove('hidden');
+        emailInput.required = true;
+        banner.className = 'mb-5 rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-xs text-blue-900 flex items-center gap-2';
+        banner.innerHTML = '<i class="fa-solid fa-envelope-circle-check text-blue-600"></i><span>Send privately—this goes straight to Mamae\'s inbox.</span>';
+        submitText.textContent = 'Send Private Message';
+        privacyNote.classList.remove('hidden');
+      } else {
+        tabPublic.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm';
+        tabPrivate.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        emailWrap.classList.add('hidden');
+        emailInput.required = false;
+        banner.className = 'mb-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-center gap-2';
+        banner.innerHTML = '<i class="fa-solid fa-mug-hot text-amber-600"></i><span>Got travel questions or visa woes? Ask away publicly!</span>';
+        submitText.textContent = 'Submit Question';
+        privacyNote.classList.add('hidden');
+      }
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white';
+        } else {
+          btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70';
         }
+      });
+      renderQuestions();
+    }
 
-        function renderBoard() {
-            const feed = document.getElementById('qaFeed');
-            const adminBtn = document.getElementById('adminToggleBtn');
-            
-            if (isAdmin) {
-                adminBtn.innerHTML = '<i class="fa-solid fa-unlock text-emerald-600 mr-1"></i> Mamae Mode (Active)';
-                adminBtn.className = "text-xs bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold px-3 py-2 rounded-xl transition";
-            } else {
-                adminBtn.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> Mamae Reply Mode';
-                adminBtn.className = "text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2 rounded-xl transition";
-            }
+    function showStatus(msg, isError = false) {
+      const box = document.getElementById('formStatus');
+      box.textContent = msg;
+      box.className = isError
+        ? 'rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center bg-red-50 text-red-700 border border-red-200'
+        : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center bg-emerald-50 text-emerald-800 border border-emerald-200';
+      box.classList.remove('hidden');
+    }
 
-            const defaultQ = [
-                {
-                    id: 999,
-                    author: "Mark, Cavite",
-                    date: "Recent",
-                    question: "Pano po pag walang makita na available slots sa DFA online appointment?",
-                    answer: "Hi Mark! DFA usually opens new batches of slots randomly or early in the morning. Never pay fixers on Facebook! Keep checking the official portal during off-peak hours."
-                }
-            ];
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
 
-            let userQ = JSON.parse(localStorage.getItem('mamae_qa_board') || '[]');
-            const allQ = [...userQ, ...defaultQ];
+    function toggleReaction(id, type) {
+      const key = `${id}_${type}`;
+      const item = questions.find(q => q.id === id);
+      if (!item) return;
 
-            feed.innerHTML = allQ.map(q => `
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
-                    <div class="flex justify-between items-center text-xs text-slate-500">
-                        <span class="font-bold text-slate-800"><i class="fa-solid fa-user-circle text-blue-600 mr-1"></i> ${q.author}</span>
-                        <span class="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full font-semibold text-[11px]">${q.date}</span>
-                    </div>
-                    <p class="text-slate-900 font-medium text-base">"${q.question}"</p>
-                    <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 space-y-2">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 flex items-center justify-between">
-                            <span><i class="fa-solid fa-mug-hot mr-1.5"></i> Mamae's Verified Answer:</span>
-                        </div>
-                        <p class="text-slate-700 text-sm leading-relaxed" id="answerText-${q.id}">${q.answer}</p>
-                        
-                        ${isAdmin ? `
-                            <div class="pt-3 border-t border-blue-200 mt-2 space-y-2">
-                                <textarea id="replyInput-${q.id}" rows="2" placeholder="Type Mamae's verified reply here..." class="w-full bg-white border border-blue-300 rounded-xl p-2.5 text-xs focus:outline-none">${q.answer.includes("Pending") ? "" : q.answer}</textarea>
-                                <button onclick="saveReply(${q.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
-                                    Save & Publish Reply 💬
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
+      if (userReactions[key]) {
+        item[type] = Math.max(0, item[type] - 1);
+        delete userReactions[key];
+      } else {
+        item[type] += 1;
+        userReactions[key] = true;
+      }
+
+      localStorage.setItem('mkb_public_qa', JSON.stringify(questions));
+      localStorage.setItem('mkb_qa_reactions', JSON.stringify(userReactions));
+      renderQuestions();
+    }
+
+    function shareQuestion(id) {
+      const url = `${window.location.href.split('#')[0]}#${id}`;
+      navigator.clipboard?.writeText(url).then(() => {
+        showToast('Question link copied!');
+      }).catch(() => {
+        showToast('Ready to share!');
+      });
+    }
+
+    function renderQuestions() {
+      const feed = document.getElementById('questionsFeed');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = questions.filter(q => {
+        const matchesCat = currentFilter === 'All' || q.category === currentFilter;
+        const matchesSearch = !query ||
+          q.question.toLowerCase().includes(query) ||
+          (q.answer && q.answer.toLowerCase().includes(query)) ||
+          q.name.toLowerCase().includes(query) ||
+          (q.location && q.location.toLowerCase().includes(query));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+            <i class="fa-regular fa-comment-dots text-3xl mb-3 text-slate-300"></i>
+            <p class="font-semibold text-sm">No questions match your search or filter yet.</p>
+          </div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(q => {
+        const helpfulActive = userReactions[`${q.id}_helpful`] ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
+        const coffeeActive = userReactions[`${q.id}_coffee`] ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
+
+        return `
+          <article id="${q.id}" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 transition hover:shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <i class="fa-regular fa-user text-slate-400"></i>
+                <span class="font-bold text-slate-700">${escapeHtml(q.name)}${q.location ? ', ' + escapeHtml(q.location) : ''}</span>
+                <span>&bull;</span>
+                <span>${escapeHtml(q.time)}</span>
+              </div>
+              <span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                ${escapeHtml(q.category)}
+              </span>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-4">
+              "${escapeHtml(q.question)}"
+            </h3>
+
+            ${q.answer ? `
+              <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 mb-4">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 mb-1.5 flex items-center gap-1.5">
+                  <i class="fa-solid fa-mug-hot"></i> Mamae's Verified Answer:
                 </div>
-            `).join('');
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ${escapeHtml(q.answer)}
+                </p>
+              </div>
+            ` : `
+              <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-3.5 mb-4 text-xs text-amber-800 flex items-center gap-2">
+                <i class="fa-regular fa-clock"></i>
+                <span>Waiting for Mamae's verified reply!</span>
+              </div>
+            `}
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <button onclick="toggleReaction('${q.id}', 'helpful')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${helpfulActive}">
+                  <span>Helpful 👍</span>
+                  <span class="font-bold">${q.helpful}</span>
+                </button>
+                <button onclick="toggleReaction('${q.id}', 'coffee')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${coffeeActive}">
+                  <span>Coffee ❤️</span>
+                  <span class="font-bold">${q.coffee}</span>
+                </button>
+              </div>
+              <button onclick="shareQuestion('${q.id}')"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition">
+                <span>Share</span>
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('askForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submitBtn');
+      const name = document.getElementById('userName').value.trim();
+      const location = document.getElementById('userLocation').value.trim();
+      const category = document.getElementById('userCategory').value;
+      const message = document.getElementById('userQuestion').value.trim();
+
+      if (currentMode === 'private') {
+        btn.disabled = true;
+        document.getElementById('submitBtnText').textContent = 'Sending...';
+        try {
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (response.ok) {
+            showStatus('Message sent privately to Mamae! Check your email for her reply.');
+            form.reset();
+            setMode('private');
+          } else {
+            showStatus('Oops! Could not send right now. Please try again in a moment.', true);
+          }
+        } catch (err) {
+          showStatus('Network error—please check your connection and try again.', true);
+        } finally {
+          btn.disabled = false;
+          document.getElementById('submitBtnText').textContent = 'Send Private Message';
         }
+      } else {
+        // Add to public board immediately
+        const newQ = {
+          id: 'q_' + Date.now(),
+          name,
+          location,
+          category,
+          time: 'Just now',
+          question: message,
+          answer: '',
+          helpful: 0,
+          coffee: 0
+        };
+        questions.unshift(newQ);
+        localStorage.setItem('mkb_public_qa', JSON.stringify(questions));
+        form.reset();
+        setFilter('All');
+        showStatus('Posted to the board!');
+        showToast('Question posted!');
+      }
+    });
 
-        function saveReply(id) {
-            const replyText = document.getElementById(`replyInput-${id}`).value;
-            let userQ = JSON.parse(localStorage.getItem('mamae_qa_board') || '[]');
-            
-            const target = userQ.find(item => item.id === id);
-            if (target) {
-                target.answer = replyText;
-                localStorage.setItem('mamae_qa_board', JSON.stringify(userQ));
-                alert("Reply published successfully!");
-                renderBoard();
-            } else {
-                alert("Note: Default sample questions cannot be edited, but any new question submitted by travelers can be answered instantly!");
-            }
-        }
-
-        function handleQASubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('qaName').value;
-            const location = document.getElementById('qaLocation').value;
-            const message = document.getElementById('qaMessage').value;
-
-            const newQ = {
-                id: Date.now(),
-                author: `${name}, ${location}`,
-                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                question: message,
-                answer: "Pending Mamae's verified response..."
-            };
-
-            let userQ = JSON.parse(localStorage.getItem('mamae_qa_board') || '[]');
-            userQ.unshift(newQ);
-            localStorage.setItem('mamae_qa_board', JSON.stringify(userQ));
-
-            document.getElementById('qaForm').reset();
-            renderBoard();
-            alert("Success! Your question has been posted to the Marites Board.");
-        }
-
-        window.addEventListener('DOMContentLoaded', renderBoard);
-    </script>
+    // Initial render
+    renderQuestions();
+  </script>
 </body>
 </html>
