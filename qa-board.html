@@ -11,37 +11,39 @@
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Sticky Header (Matches Non-Home Pages) -->
   <header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
       
       <!-- Left: Bundok Logo + Tagline -->
-      <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group min-w-0">
         <img 
           src="images/bundokin.png" 
           alt="Mamae Knows Borders" 
-          class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+          class="h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
         >
-        <div class="leading-tight">
-          <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
+        <div class="leading-tight min-w-0">
+          <div class="text-white font-bold text-base sm:text-xl tracking-tight truncate">
             Borders Made Easier.
           </div>
-          <div class="text-white/80 text-xs sm:text-sm">
+          <div class="text-white/80 text-xs sm:text-sm hidden sm:block">
             Coffee in hand. Passport ready.
           </div>
         </div>
       </a>
 
       <!-- Right: Country Directory + Back to Home -->
-      <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
-        <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors hidden sm:inline">
+      <nav class="flex items-center gap-2 sm:gap-6 shrink-0">
+        <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors hidden md:inline whitespace-nowrap">
           Country Directory
         </a>
-        <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
+        <a href="index.html" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 text-white font-semibold text-xs sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition-colors whitespace-nowrap">
           <span>&larr;</span> Back to Home
         </a>
       </nav>
@@ -50,12 +52,12 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
     <!-- Page Title -->
     <div class="mb-8">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-        Public Marites Board <span class="text-2xl sm:text-3xl">🌐</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+        Public Marites Board <span class="text-xl sm:text-3xl">🌐</span>
       </h1>
       <p class="text-slate-600 mt-2 text-sm sm:text-base">
         Real travel &amp; visa questions from fellow travelers with Mamae's verified barrio wisdom.
@@ -66,7 +68,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- Left Column: Ask Mamae Form -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 lg:sticky lg:top-28">
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 lg:sticky lg:top-28">
         <div class="flex items-center gap-2 mb-4">
           <i class="fa-regular fa-paper-plane text-blue-600 text-lg"></i>
           <h2 class="text-xl font-extrabold text-slate-900">Ask Mamae</h2>
@@ -94,7 +96,7 @@
         <form id="askForm" class="space-y-4">
           <!-- Formspree Spam Honeypot (hidden from humans) -->
           <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
-          <input type="hidden" name="submission_type" id="submissionType" value="Private Message (Marites Board)">
+          <input type="hidden" name="submission_type" id="submissionType" value="Public Question (Marites Board)">
 
           <div>
             <label for="userName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -160,7 +162,7 @@
       </div>
 
       <!-- Right Column: Search, Filters & Q&A Feed -->
-      <div class="lg:col-span-8 space-y-5">
+      <div class="lg:col-span-8 space-y-5 min-w-0">
 
         <!-- Search Bar -->
         <div class="relative">
@@ -171,25 +173,25 @@
         </div>
 
         <!-- Category Filter Pills -->
-        <div class="flex flex-wrap gap-2" id="filterPills">
+        <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1" id="filterPills">
           <button onclick="setFilter('All')" data-filter="All"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white">
+            class="filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white">
             All
           </button>
           <button onclick="setFilter('Passports')" data-filter="Passports"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            class="filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
             Passports
           </button>
           <button onclick="setFilter('Visas')" data-filter="Visas"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            class="filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
             Visas
           </button>
           <button onclick="setFilter('Immigration')" data-filter="Immigration"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            class="filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
             Immigration
           </button>
           <button onclick="setFilter('Travel Tips')" data-filter="Travel Tips"
-            class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
+            class="filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70">
             Travel Tips
           </button>
         </div>
@@ -243,7 +245,7 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-[#0b3559] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:w-auto text-center bg-[#0b3559] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
     Link copied!
   </div>
 
@@ -288,6 +290,7 @@
       const tabPrivate = document.getElementById('tabPrivate');
       const emailWrap = document.getElementById('emailFieldWrap');
       const emailInput = document.getElementById('userEmail');
+      const submissionType = document.getElementById('submissionType');
       const banner = document.getElementById('modeBanner');
       const submitText = document.getElementById('submitBtnText');
       const privacyNote = document.getElementById('privacyNote');
@@ -299,6 +302,7 @@
         tabPublic.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
         emailWrap.classList.remove('hidden');
         emailInput.required = true;
+        if (submissionType) submissionType.value = 'Private Message (Marites Board)';
         banner.className = 'mb-5 rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-xs text-blue-900 flex items-center gap-2';
         banner.innerHTML = '<i class="fa-solid fa-envelope-circle-check text-blue-600"></i><span>Send privately—this goes straight to Mamae\'s inbox.</span>';
         submitText.textContent = 'Send Private Message';
@@ -308,6 +312,7 @@
         tabPrivate.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
         emailWrap.classList.add('hidden');
         emailInput.required = false;
+        if (submissionType) submissionType.value = 'Public Question (Marites Board)';
         banner.className = 'mb-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-center gap-2';
         banner.innerHTML = '<i class="fa-solid fa-mug-hot text-amber-600"></i><span>Got travel questions or visa woes? Ask away publicly!</span>';
         submitText.textContent = 'Submit Question';
@@ -319,9 +324,9 @@
       currentFilter = category;
       document.querySelectorAll('.filter-pill').forEach(btn => {
         if (btn.dataset.filter === category) {
-          btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white';
+          btn.className = 'filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#0b3559] text-white';
         } else {
-          btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70';
+          btn.className = 'filter-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-200/80 text-slate-700 hover:bg-slate-300/70';
         }
       });
       renderQuestions();
@@ -431,7 +436,7 @@
               </div>
             `}
 
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
               <div class="flex items-center gap-2">
                 <button onclick="toggleReaction('${q.id}', 'helpful')"
                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${helpfulActive}">
@@ -445,7 +450,7 @@
                 </button>
               </div>
               <button onclick="shareQuestion('${q.id}')"
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition">
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition shrink-0">
                 <span>Share</span>
                 <i class="fa-solid fa-share-nodes"></i>
               </button>
@@ -493,7 +498,6 @@
           document.getElementById('submitBtnText').textContent = 'Send Private Message';
         }
       } else {
-        // Add to public board immediately
         const newQ = {
           id: 'q_' + Date.now(),
           name,
@@ -508,6 +512,7 @@
         questions.unshift(newQ);
         localStorage.setItem('mkb_public_qa', JSON.stringify(questions));
         form.reset();
+        setMode('public');
         setFilter('All');
         showStatus('Posted to the board!');
         showToast('Question posted!');
