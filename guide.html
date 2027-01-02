@@ -13,31 +13,32 @@
 
         /* Frosted glass container matching your mockups */
         .frosted-guide-card {
-    background: rgba(255, 255, 255, 0.32);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 1.5rem;
-}
+            background: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 1.5rem;
+        }
 
         /* Inner readable panel for long text/checklists */
         .frosted-inner-panel {
             background: rgba(255, 255, 255, 0.65);
             -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
+            overflow-wrap: anywhere;
         }
 
         /* Connected dark-navy segmented tab bar */
-       .segmented-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    background: #0f3564;
-    border-radius: 1rem;
-    padding: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-}
+        .segmented-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            background: #0f3564;
+            border-radius: 1rem;
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
         .seg-btn {
             flex: 1 0 auto;
             white-space: nowrap;
@@ -47,6 +48,15 @@
             color: rgba(255, 255, 255, 0.88);
             border-radius: 0.75rem;
             transition: all 0.2s ease;
+        }
+        @media (max-width: 639px) {
+            .seg-btn {
+                padding: 0.45rem 0.65rem;
+                font-size: 0.75rem;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.25;
+            }
         }
         .seg-btn.active {
             background: #2563eb;
@@ -63,32 +73,32 @@
 
     <!-- Sticky Header for Guide & Non-Home Pages -->
 <header class="sticky top-0 z-50 w-full bg-[#0b3559] border-b border-white/10 shadow-md">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
     
     <!-- Left: Bundok Logo + Tagline (clickable to go Home) -->
-    <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+    <a href="index.html" class="flex items-center gap-2 sm:gap-3 min-w-0 group">
       <img 
         src="images/bundokin.png" 
         alt="Mamae Knows Borders" 
-        class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+        class="h-10 sm:h-14 w-auto object-contain shrink-0 transition-transform group-hover:scale-105"
       >
-      <div class="leading-tight">
-        <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
+      <div class="leading-tight min-w-0">
+        <div class="text-white font-bold text-sm sm:text-xl tracking-tight truncate">
           Borders Made Easier.
         </div>
-        <div class="text-white/80 text-xs sm:text-sm">
+        <div class="hidden sm:block text-white/80 text-xs sm:text-sm truncate">
           Coffee in hand. Passport ready.
         </div>
       </div>
     </a>
 
     <!-- Right: Only Country Directory + Back to Home -->
-    <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
-      <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors">
-        Country Directory
+    <nav class="flex items-center gap-2.5 sm:gap-6 shrink-0">
+      <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-xs sm:text-base whitespace-nowrap transition-colors">
+        <span class="hidden sm:inline">Country </span>Directory
       </a>
-      <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
-        <span>&larr;</span> Back to Home
+      <a href="index.html" class="inline-flex items-center gap-1.5 sm:gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-xs sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 rounded-full whitespace-nowrap transition-colors">
+        <span>&larr;</span> <span class="hidden sm:inline">Back to </span>Home
       </a>
     </nav>
 
@@ -96,38 +106,38 @@
 </header>
 
     <!-- Sky-blue outer frame with full-bleed background photo + frosted card -->
-    <main class="relative flex-grow w-full max-w-5xl mx-auto p-3 sm:p-6">
-        <div class="relative rounded-3xl overflow-hidden shadow-2xl min-h-[75vh] bg-slate-800">
+    <main class="relative flex-grow w-full max-w-5xl mx-auto p-2 sm:p-6">
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl min-h-[75vh] bg-slate-800">
             <!-- Dynamic background image for the current guide -->
             <div id="pageBg" class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"></div>
             <div class="absolute inset-0 bg-slate-900/10 backdrop-blur-[2px]"></div>
 
             <!-- Frosted Glass Card sitting inside the frame -->
-            <div class="relative z-10 p-4 sm:p-8">
-                <div id="guideContainer" class="frosted-guide-card rounded-3xl p-5 sm:p-8 shadow-xl space-y-6">
+            <div class="relative z-10 p-2.5 sm:p-8">
+                <div id="guideContainer" class="frosted-guide-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 shadow-xl space-y-4 sm:space-y-6 min-w-0">
                     <!-- Dynamic content loads here -->
                 </div>
                 <!-- Compact Coffee Support Card -->
-                <div class="mt-6 bg-amber-50/95 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm backdrop-blur-sm">
+                <div class="mt-4 sm:mt-6 bg-amber-50/95 border border-amber-200 rounded-2xl p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-sm backdrop-blur-sm">
                     <div class="flex items-center gap-3 text-center sm:text-left">
-                        <img src="images/kape.png" alt="Mamae Knows Borders Coffee Logo" class="w-12 h-12 object-contain flex-shrink-0">
+                        <img src="images/kape.png" alt="Mamae Knows Borders Coffee Logo" class="w-11 h-11 sm:w-12 sm:h-12 object-contain flex-shrink-0">
                         <div>
                             <p class="font-bold text-slate-900 text-sm">Did this guide save you stress or agency fees?</p>
                             <p class="text-xs text-slate-600">Mamae Knows Borders is 100% free and independent. If this helped, consider treating me to a warm cup of coffee!</p>
                         </div>
                     </div>
-                    <button type="button" onclick="openCoffeeModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition whitespace-nowrap flex items-center gap-2">
-                    <img src="images/kape.png" alt="" class="w-4 h-4 object-contain">
-                    Buy Mamae a Coffee
-                </button>
+                    <button type="button" onclick="openCoffeeModal()" class="w-full sm:w-auto justify-center bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition whitespace-nowrap flex items-center gap-2">
+                        <img src="images/kape.png" alt="" class="w-4 h-4 object-contain">
+                        Buy Mamae a Coffee
+                    </button>
                 </div>
 
                 <!-- Bottom Navigation Bar -->
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <a href="directory.html" class="bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+                    <a href="directory.html" class="w-full sm:w-auto text-center bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">
                         ← Back to Guides Directory
                     </a>
-                    <a id="nextGuideBtn" href="directory.html" class="bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">
+                    <a id="nextGuideBtn" href="directory.html" class="w-full sm:w-auto text-center bg-white/90 hover:bg-white text-slate-800 font-semibold px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm shadow-sm transition break-words">
                         Next Guide →
                     </a>
                 </div>
@@ -137,8 +147,8 @@
 
     <!-- Dark Footer -->
 <footer class="bg-[#0b192c] text-slate-300 border-t border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-6 py-10">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left">
 
             <!-- Left: Brand & Mission -->
             <div class="max-w-md space-y-2">
@@ -211,24 +221,24 @@
             let categoriesHtml = '';
             if (g.categories && g.categories.length > 0) {
                 categoriesHtml = `
-                    <div class="segmented-tabs mb-5">
+                    <div class="segmented-tabs mb-4 sm:mb-5">
                         ${g.categories.map((cat, idx) => `
                             <button onclick="switchCategory('${cat.name.replace(/'/g, "\\'")}', this)" class="seg-btn ${idx === 0 ? 'active' : ''}">
                                 ${cat.name}
                             </button>
                         `).join('')}
                     </div>
-                    <div id="categoryContent" class="frosted-inner-panel p-5 sm:p-7 rounded-2xl border border-white/70 text-slate-800 text-sm sm:text-base leading-relaxed shadow-sm">
+                    <div id="categoryContent" class="frosted-inner-panel p-3.5 sm:p-7 rounded-2xl border border-white/70 text-slate-800 text-sm sm:text-base leading-relaxed shadow-sm min-w-0 break-words">
                         ${g.categories[0].content}
                     </div>
                 `;
             } else {
                 categoriesHtml = `
-                    <div class="space-y-3 frosted-inner-panel p-5 sm:p-7 rounded-2xl border border-white/70 shadow-sm">
+                    <div class="space-y-3 frosted-inner-panel p-3.5 sm:p-7 rounded-2xl border border-white/70 shadow-sm min-w-0 break-words">
                         ${g.steps.map((step, idx) => `
                             <div class="flex items-start space-x-3 pb-3 border-b border-slate-200/70 last:border-0 last:pb-0">
                                 <div class="bg-[#0f3564] text-white font-bold text-xs w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5">${idx + 1}</div>
-                                <div class="flex-grow text-sm sm:text-base leading-relaxed"><span>${step}</span></div>
+                                <div class="flex-grow min-w-0 text-sm sm:text-base leading-relaxed"><span>${step}</span></div>
                             </div>
                         `).join('')}
                     </div>
@@ -237,18 +247,18 @@
 
             container.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="bg-white/75 text-[#0f3564] text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wide shadow-sm">${g.badge}</span>
-                    <span class="text-xs font-semibold text-slate-900 bg-white/60 px-3 py-1 rounded-full">Last Updated: ${g.lastUpdated}</span>
+                    <span class="bg-white/75 text-[#0f3564] text-[11px] sm:text-xs font-bold px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full uppercase tracking-wide shadow-sm">${g.badge}</span>
+                    <span class="text-[11px] sm:text-xs font-semibold text-slate-900 bg-white/60 px-2.5 sm:px-3 py-1 rounded-full">Last Updated: ${g.lastUpdated}</span>
                 </div>
 
                 <div>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-950 leading-tight break-words min-w-0 drop-shadow-sm">${g.title}</h1>
-                    <p class="text-sm sm:text-base font-medium text-slate-800 mt-2">${g.shortDesc}</p>
+                    <h1 class="text-xl sm:text-4xl font-extrabold text-slate-950 leading-tight break-words min-w-0 drop-shadow-sm">${g.title}</h1>
+                    <p class="text-xs sm:text-base font-medium text-slate-800 mt-1.5 sm:mt-2">${g.shortDesc}</p>
                 </div>
 
                 ${categoriesHtml}
 
-                <div class="bg-amber-50/90 backdrop-blur-sm border border-amber-200/80 border-l-4 border-l-amber-500 rounded-2xl p-5 shadow-sm">
+                <div class="bg-amber-50/90 backdrop-blur-sm border border-amber-200/80 border-l-4 border-l-amber-500 rounded-2xl p-3.5 sm:p-5 shadow-sm min-w-0 break-words">
                     <h4 class="font-bold text-amber-900 text-sm mb-1 flex items-center">
                         <i class="fa-solid fa-lightbulb text-amber-600 mr-2"></i> Mamae's Real-Talk Tip:
                     </h4>
@@ -267,7 +277,7 @@
             };
         });
     </script>
-   <script src="js/coffee-modal.js"></script> 
+    <script src="js/coffee-modal.js"></script> 
     <script src="js/checklist.js"></script>
 </body>
 </html>
