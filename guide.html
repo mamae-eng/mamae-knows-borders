@@ -13,12 +13,12 @@
 
         /* Frosted glass container matching your mockups */
         .frosted-guide-card {
-            background: rgba(255, 255, 255, 0.32);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            border-radius: 1.5rem;
-        }
+    background: rgba(255, 255, 255, 0.32);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1.5rem;
+}
 
         /* Inner readable panel for long text/checklists */
         .frosted-inner-panel {
@@ -28,24 +28,16 @@
         }
 
         /* Connected dark-navy segmented tab bar */
-        .segmented-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 4px;
-            background: #0f3564;
-            border-radius: 1rem;
-            padding: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-        }
-        @media (max-width: 639px) {
-            .segmented-tabs {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                justify-content: flex-start;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
+       .segmented-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    background: #0f3564;
+    border-radius: 1rem;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
         .seg-btn {
             flex: 1 0 auto;
             white-space: nowrap;
@@ -74,25 +66,28 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
     
     <!-- Left: Bundok Logo + Tagline (clickable to go Home) -->
-    <a href="index.html" class="flex items-center gap-3 shrink-0 group min-w-0">
+    <a href="index.html" class="flex items-center gap-3 shrink-0 group">
       <img 
         src="images/bundokin.png" 
         alt="Mamae Knows Borders" 
         class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
       >
-      <div class="leading-tight min-w-0">
-        <div class="text-white font-bold text-lg sm:text-xl tracking-tight truncate">
+      <div class="leading-tight">
+        <div class="text-white font-bold text-lg sm:text-xl tracking-tight">
           Borders Made Easier.
         </div>
-        <div class="text-white/80 text-xs sm:text-sm hidden sm:block">
+        <div class="text-white/80 text-xs sm:text-sm">
           Coffee in hand. Passport ready.
         </div>
       </div>
     </a>
 
-    <!-- Right: Back to Home -->
-    <nav class="flex items-center gap-2 sm:gap-4 shrink-0">
-      <a href="index.html" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 text-white font-semibold text-xs sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition-colors whitespace-nowrap">
+    <!-- Right: Only Country Directory + Back to Home -->
+    <nav class="flex items-center gap-4 sm:gap-6 shrink-0">
+      <a href="directory.html" class="text-white/90 hover:text-white font-semibold text-sm sm:text-base transition-colors">
+        Country Directory
+      </a>
+      <a href="index.html" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base px-4 py-2 rounded-full transition-colors">
         <span>&larr;</span> Back to Home
       </a>
     </nav>
@@ -162,7 +157,7 @@
                        class="text-sm font-bold text-white hover:text-amber-400 transition">
                         Support Mamae
                     </a>
-                    <a href="qa-board.html"
+                    <a href="index.html#maritess-board"
                        class="text-xs sm:text-sm text-slate-300 hover:text-white transition">
                         Maritess Board
                     </a>
@@ -187,9 +182,8 @@
             const params = new URLSearchParams(window.location.search);
             const guideId = params.get('id');
             const container = document.getElementById('guideContainer');
-            const guideList = Array.isArray(window.guides) ? window.guides : [];
-            const currentIndex = guideList.findIndex(item => item.id === guideId);
-            const g = currentIndex !== -1 ? guideList[currentIndex] : null;
+            const currentIndex = guides.findIndex(item => item.id === guideId);
+            const g = currentIndex !== -1 ? guides[currentIndex] : null;
 
             if (!g) {
                 container.innerHTML = `
@@ -207,7 +201,7 @@
             document.title = `${g.title} — Mamae Knows Borders`;
 
             // Point "Next Guide →" to the next guide in js/data.js (loops back to the first)
-            const nextGuide = guideList[(currentIndex + 1) % guideList.length];
+            const nextGuide = guides[(currentIndex + 1) % guides.length];
             const nextBtn = document.getElementById('nextGuideBtn');
             if (nextBtn && nextGuide) {
                 nextBtn.href = `guide.html?id=${nextGuide.id}`;
