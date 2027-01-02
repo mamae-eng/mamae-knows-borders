@@ -336,10 +336,14 @@
             </div>
         </div>
     </footer>
-
-    <!-- About Mamae Modal (Refined 2-Column with Emoji Badges & Compass Logo) -->
+    <!-- About Mamae Modal (Compass Background Watermark + 2-Column) -->
     <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#83aedf]/80 backdrop-blur-sm transition-opacity duration-300">
         <div class="relative overflow-hidden bg-[#faf9f6] rounded-3xl max-w-3xl w-full p-6 sm:p-9 shadow-2xl border border-white/70 max-h-[90vh] overflow-y-auto">
+
+            <!-- Compass Logo Background Watermark -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 opacity-[0.14] overflow-hidden">
+                <img src="images/bundok.png" alt="" aria-hidden="true" class="w-80 sm:w-[500px] h-auto object-contain translate-y-6">
+            </div>
 
             <!-- Content Layer -->
             <div class="relative z-10 flex flex-col space-y-6">
@@ -360,13 +364,10 @@
 
                 <!-- 2-Column Body -->
                 <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
-                    <!-- Left Column: Photo & Clear Compass Logo -->
-                    <div class="w-full sm:w-48 flex-shrink-0 flex flex-col items-center space-y-5">
-                        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-slate-100">
-                            <img src="images/about-mamae.jpg" alt="Mamae's Travels" class="w-full h-full object-cover">
-                        </div>
-                        <div class="w-32 sm:w-36 transition-transform hover:scale-105">
-                            <img src="images/compass.png" alt="Mamae Knows Borders" class="w-full h-auto object-contain">
+                    <!-- Left Column: Photo Only -->
+                    <div class="w-full sm:w-48 flex-shrink-0">
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-slate-100">
+                            <img src="mamae.jpeg" alt="Mamae's Travels" class="w-full h-full object-cover">
                         </div>
                     </div>
 
@@ -390,6 +391,16 @@
                     </div>
                 </div>
 
+                <!-- Footer with Subtle Close Note -->
+                <div class="flex items-center justify-between border-t border-slate-200/80 pt-4">
+                    <span class="text-[10px] sm:text-xs text-slate-400/60 hidden sm:inline select-none">Press outside card or Close to return</span>
+                    <button type="button" onclick="closeAboutModal()" class="ml-auto bg-[#1e2433] hover:bg-slate-900 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition shadow-md">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
                 <!-- Footer with Subtle Close Note -->
                 <div class="flex items-center justify-between border-t border-slate-200/80 pt-4">
                     <span class="text-[10px] sm:text-xs text-slate-400/60 hidden sm:inline select-none">Press outside card or Close to return</span>
