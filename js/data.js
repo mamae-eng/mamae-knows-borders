@@ -422,7 +422,7 @@ const guides = [
         badge: "Latin America Travel",
         lastUpdated: "January 1, 2027",
         title: "South America Travel Guide for Filipino Travelers",
-        image: "images/pasaporte2.jpg",
+        image: "images/south-america.jpg",
         shortDesc: "Comprehensive guide for PH passport holders visiting visa-free nations, consular visa requirements, and US/Schengen transit rules.",
         quickBadges: [
             "🇧🇷 Brazil, 🇨🇴 Colombia, 🇵🇪 Peru, 🇧🇴 Bolivia: Visa-Free (Up to 90 Days)",
@@ -746,3 +746,5 @@ const guides = [
         ]
     }
 ];
+
+window.guides = guides;
