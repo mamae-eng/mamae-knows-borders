@@ -628,5 +628,107 @@
             if (e.target === this) closeAboutModal();
         });
     </script>
+        <!-- Non-destructive tab opener for Featured Guides, Essential Checklists, and Travel Updates -->
+<div id="updatesModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 class="text-xl font-extrabold text-slate-900">Travel Updates &amp; News</h3>
+            <button type="button" onclick="closeUpdatesModal()" class="text-slate-500 hover:text-slate-900 text-xl font-bold px-2">&times;</button>
+        </div>
+        <p class="text-sm text-slate-600">
+            Verify live entry rules, arrival forms, and advisories directly on official portals before departure:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold">
+            <li><a href="https://etravel.gov.ph/entry-guidelines" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-200 hover:bg-blue-50 text-blue-700">eTravel Entry Guidelines</a></li>
+            <li><a href="https://philippinetourismusa.com/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-200 hover:bg-blue-50 text-blue-700">Philippine Tourism USA</a></li>
+            <li><a href="directory.html" class="block p-3 rounded-xl border border-slate-200 hover:bg-blue-50 text-blue-700">Global Destinations Directory</a></li>
+            <li><a href="qa-board.html" class="block p-3 rounded-xl border border-slate-200 hover:bg-blue-50 text-blue-700">Maritess Board Q&amp;A</a></li>
+        </ul>
+    </div>
+</div>
+
+<div id="checklistsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 class="text-xl font-extrabold text-slate-900">Essential Pre-Departure Checklists</h3>
+            <button type="button" onclick="closeChecklistsModal()" class="text-slate-500 hover:text-slate-900 text-xl font-bold px-2">&times;</button>
+        </div>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+            <li><strong>Passport validity:</strong> At least 6 months remaining and undamaged pages.</li>
+            <li><strong>Travel proofs:</strong> Printed return/onward ticket, hotel/host details, and insurance if required.</li>
+            <li><strong>Ties to PH:</strong> COE, approved leave, company ID, or business/school proof.</li>
+        </ul>
+        <div class="pt-2 flex justify-end gap-2">
+            <a href="#essential-checklists" onclick="closeChecklistsModal()" class="bg-[#0d3b66] text-white text-xs font-bold px-4 py-2 rounded-xl">Jump to Section</a>
+            <button type="button" onclick="closeChecklistsModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2 rounded-xl">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    function showModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("hidden");
+        el.classList.add("flex");
+        document.body.style.overflow = "hidden";
+    }
+    function hideModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("flex");
+        el.classList.add("hidden");
+        document.body.style.overflow = "";
+    }
+    if (typeof window.openUpdatesModal !== "function") {
+        window.openUpdatesModal = () => showModal("updatesModal");
+    }
+    if (typeof window.closeUpdatesModal !== "function") {
+        window.closeUpdatesModal = () => hideModal("updatesModal");
+    }
+    if (typeof window.openChecklistsModal !== "function") {
+        window.openChecklistsModal = () => showModal("checklistsModal");
+    }
+    if (typeof window.closeChecklistsModal !== "function") {
+        window.closeChecklistsModal = () => hideModal("checklistsModal");
+    }
+
+    document.addEventListener("click", function (e) {
+        const link = e.target.closest("header a, header button, #mobileMenu a, #mobileMenu button");
+        if (!link) return;
+        const label = (link.textContent || "").toLowerCase();
+        const href = link.getAttribute("href") || "";
+
+        if (label.includes("featured guides") || href === "#featured-guides" || href === "#categories") {
+            const target = document.getElementById("featured-guides") || document.getElementById("categories");
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        } else if (label.includes("essential checklists")) {
+            e.preventDefault();
+            const section = document.getElementById("essential-checklists");
+            if (section) {
+                section.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+                window.openChecklistsModal();
+            }
+        } else if (label.includes("travel updates")) {
+            e.preventDefault();
+            window.openUpdatesModal();
+        }
+    });
+
+    ["updatesModal", "checklistsModal"].forEach((id) => {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) hideModal(id);
+            });
+        }
+    });
+})();
+</script>
 </body>
 </html>
